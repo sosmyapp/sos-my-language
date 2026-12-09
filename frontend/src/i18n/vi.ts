@@ -336,6 +336,16 @@ const vi: Record<keyof typeof en, string> = {
   'words.intro': 'Những từ bạn đã lưu, mỗi từ kèm câu bạn gặp nó và nghĩa của nó trong câu đó.',
   'words.none': 'Chưa có từ nào được lưu. Chạm vào một từ trong câu rồi nhấn “Lưu” để giữ nó ở đây.',
   'words.remove': 'Xóa “{word}”',
+  'settings.level': 'Trình độ của bạn',
+  'settings.levelBody': 'Bài đọc được viết ở trình độ {language} này. Bạn có thể chọn trình độ khác cho mỗi bài.',
+  'settings.levelNone': 'Chưa chọn',
+  'settings.levelFailed': 'Không lưu được trình độ: {error}',
+  'level.A1': 'A1 · Mới bắt đầu',
+  'level.A2': 'A2 · Sơ cấp',
+  'level.B1': 'B1 · Trung cấp',
+  'level.B2': 'B2 · Trung cao cấp',
+  'level.C1': 'C1 · Cao cấp',
+  'level.C2': 'C2 · Thành thạo',
 }
 
 export default vi

@@ -328,6 +328,16 @@ const ko: Record<keyof typeof en, string> = {
   'words.intro': '저장한 단어를 찾은 문장과 그 문장에서의 뜻과 함께 모아 둡니다.',
   'words.none': '아직 저장한 단어가 없습니다. 문장 속 단어를 누르고 “저장”을 누르면 여기에 모입니다.',
   'words.remove': '“{word}” 삭제',
+  'settings.level': '내 수준',
+  'settings.levelBody': '읽기 자료를 {language}의 이 수준에 맞춰 씁니다. 글마다 다른 수준을 고를 수도 있습니다.',
+  'settings.levelNone': '정하지 않음',
+  'settings.levelFailed': '수준을 저장하지 못했습니다: {error}',
+  'level.A1': 'A1 · 입문',
+  'level.A2': 'A2 · 초급',
+  'level.B1': 'B1 · 중급',
+  'level.B2': 'B2 · 중상급',
+  'level.C1': 'C1 · 고급',
+  'level.C2': 'C2 · 최상급',
 }
 
 export default ko

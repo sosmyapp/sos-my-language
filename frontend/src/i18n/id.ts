@@ -339,6 +339,16 @@ const id: Record<keyof typeof en, string> = {
   'words.intro': 'Kata-kata yang kamu simpan, masing-masing dengan kalimat tempat kamu menemukannya dan artinya di sana.',
   'words.none': 'Belum ada kata yang disimpan. Ketuk kata dalam kalimat lalu tekan “Simpan” untuk menyimpannya di sini.',
   'words.remove': 'Hapus “{word}”',
+  'settings.level': 'Level Anda',
+  'settings.levelBody': 'Bacaan ditulis dalam {language} pada level ini. Anda bisa memilih level lain untuk tiap bacaan.',
+  'settings.levelNone': 'Belum dipilih',
+  'settings.levelFailed': 'Tidak dapat menyimpan level Anda: {error}',
+  'level.A1': 'A1 · Pemula',
+  'level.A2': 'A2 · Dasar',
+  'level.B1': 'B1 · Menengah',
+  'level.B2': 'B2 · Menengah atas',
+  'level.C1': 'C1 · Mahir',
+  'level.C2': 'C2 · Sangat mahir',
 }
 
 export default id

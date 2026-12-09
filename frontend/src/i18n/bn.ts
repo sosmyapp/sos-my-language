@@ -338,6 +338,16 @@ const bn: Record<keyof typeof en, string> = {
   'words.intro': 'আপনার সংরক্ষিত শব্দগুলো, প্রতিটি যে বাক্যে পেয়েছেন সেটি এবং সেখানে তার অর্থসহ।',
   'words.none': 'এখনো কোনো শব্দ সংরক্ষণ করা হয়নি। বাক্যের কোনো শব্দে ট্যাপ করে “সংরক্ষণ” চাপুন, শব্দটি এখানে থাকবে।',
   'words.remove': '“{word}” সরান',
+  'settings.level': 'আপনার স্তর',
+  'settings.levelBody': 'পড়ার লেখাগুলো {language}-এর এই স্তরে লেখা হয়। প্রতিটি লেখার জন্য অন্য স্তরও বেছে নিতে পারেন।',
+  'settings.levelNone': 'ঠিক করা হয়নি',
+  'settings.levelFailed': 'আপনার স্তর সংরক্ষণ করা যায়নি: {error}',
+  'level.A1': 'A1 · প্রারম্ভিক',
+  'level.A2': 'A2 · প্রাথমিক',
+  'level.B1': 'B1 · মধ্যম',
+  'level.B2': 'B2 · উচ্চ মধ্যম',
+  'level.C1': 'C1 · উন্নত',
+  'level.C2': 'C2 · দক্ষ',
 }
 
 export default bn

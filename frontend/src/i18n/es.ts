@@ -339,6 +339,16 @@ const es: Record<keyof typeof en, string> = {
   'words.intro': 'Las palabras que guardaste, cada una con la frase donde la encontraste y lo que significa allí.',
   'words.none': 'Aún no hay palabras guardadas. Toca una palabra en una frase y pulsa «Guardar» para tenerla aquí.',
   'words.remove': 'Quitar «{word}»',
+  'settings.level': 'Tu nivel',
+  'settings.levelBody': 'Los textos para leer se escriben en este nivel de {language}. Puedes elegir otro para cada texto.',
+  'settings.levelNone': 'Sin elegir',
+  'settings.levelFailed': 'No se pudo guardar tu nivel: {error}',
+  'level.A1': 'A1 · Principiante',
+  'level.A2': 'A2 · Elemental',
+  'level.B1': 'B1 · Intermedio',
+  'level.B2': 'B2 · Intermedio alto',
+  'level.C1': 'C1 · Avanzado',
+  'level.C2': 'C2 · Maestría',
 }
 
 export default es

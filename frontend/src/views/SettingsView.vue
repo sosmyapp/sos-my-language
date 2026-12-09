@@ -6,8 +6,8 @@ import { isNative } from '../native'
 import { shareAddress, shareLink, tagged } from '../share'
 import { megabytes, useModelsStore } from '../stores/models'
 import { useOtherAppsStore } from '../stores/otherApps'
-import { LANGUAGES, useSettingsStore } from '../stores/settings'
-import type { LLMSettings, Theme } from '../types'
+import { LANGUAGES, LEVELS, useSettingsStore } from '../stores/settings'
+import type { Level, LLMSettings, Theme } from '../types'
 import { languageName, t, voiceLabel } from '../i18n'
 
 // `prefix` is the provider name LiteLLM expects in front of the model.
@@ -225,6 +225,24 @@ onMounted(async () => {
             {{ t('settings.practiseNote') }}
           </span>
         </label>
+      </div>
+    </section>
+
+    <section class="card mt-4 bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div>
+          <h2 class="card-title">{{ t('settings.level') }}</h2>
+          <p class="text-sm text-base-content/70">{{ t('settings.levelBody', { language: store.learningName }) }}</p>
+        </div>
+        <select
+          class="select w-full"
+          :aria-label="t('settings.level')"
+          :value="store.level"
+          @change="store.setLevel(($event.target as HTMLSelectElement).value as Level | '')"
+        >
+          <option value="">{{ t('settings.levelNone') }}</option>
+          <option v-for="l in LEVELS" :key="l" :value="l">{{ t(`level.${l}`) }}</option>
+        </select>
       </div>
     </section>
 

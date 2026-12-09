@@ -346,6 +346,16 @@ const de: Record<keyof typeof en, string> = {
   'words.intro': 'Die Wörter, die du gespeichert hast, jeweils mit dem Satz, in dem du es gefunden hast, und seiner Bedeutung dort.',
   'words.none': 'Noch keine Wörter gespeichert. Tippe in einem Satz auf ein Wort und drücke „Speichern“, um es hier zu sammeln.',
   'words.remove': '„{word}“ entfernen',
+  'settings.level': 'Dein Niveau',
+  'settings.levelBody': 'Lesetexte werden auf diesem Niveau in {language} geschrieben. Für jeden Text kannst du ein anderes wählen.',
+  'settings.levelNone': 'Nicht festgelegt',
+  'settings.levelFailed': 'Dein Niveau konnte nicht gespeichert werden: {error}',
+  'level.A1': 'A1 · Anfänger',
+  'level.A2': 'A2 · Grundlagen',
+  'level.B1': 'B1 · Mittelstufe',
+  'level.B2': 'B2 · Gute Mittelstufe',
+  'level.C1': 'C1 · Fortgeschritten',
+  'level.C2': 'C2 · Kompetent',
 }
 
 export default de

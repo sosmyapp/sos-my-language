@@ -339,6 +339,16 @@ const it: Record<keyof typeof en, string> = {
   'words.intro': 'Le parole che hai salvato, ognuna con la frase in cui l’hai trovata e il significato che ha lì.',
   'words.none': 'Nessuna parola salvata per ora. Tocca una parola in una frase e premi «Salva» per tenerla qui.',
   'words.remove': 'Rimuovi «{word}»',
+  'settings.level': 'Il tuo livello',
+  'settings.levelBody': 'I testi da leggere sono scritti a questo livello di {language}. Puoi sceglierne un altro per ogni testo.',
+  'settings.levelNone': 'Non impostato',
+  'settings.levelFailed': 'Impossibile salvare il tuo livello: {error}',
+  'level.A1': 'A1 · Principiante',
+  'level.A2': 'A2 · Elementare',
+  'level.B1': 'B1 · Intermedio',
+  'level.B2': 'B2 · Intermedio superiore',
+  'level.C1': 'C1 · Avanzato',
+  'level.C2': 'C2 · Padronanza',
 }
 
 export default it

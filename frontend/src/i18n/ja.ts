@@ -337,6 +337,16 @@ const ja: Record<keyof typeof en, string> = {
   'words.intro': '保存した単語を、見つけた文とその文での意味と一緒にまとめています。',
   'words.none': '保存した単語はまだありません。文の中の単語をタップして「保存」を押すと、ここにたまります。',
   'words.remove': '「{word}」を削除',
+  'settings.level': 'あなたのレベル',
+  'settings.levelBody': '読み物はこのレベルの{language}で書かれます。読み物ごとに別のレベルを選ぶこともできます。',
+  'settings.levelNone': '未設定',
+  'settings.levelFailed': 'レベルを保存できませんでした: {error}',
+  'level.A1': 'A1 · 入門',
+  'level.A2': 'A2 · 初級',
+  'level.B1': 'B1 · 中級',
+  'level.B2': 'B2 · 中上級',
+  'level.C1': 'C1 · 上級',
+  'level.C2': 'C2 · 最上級',
 }
 
 export default ja

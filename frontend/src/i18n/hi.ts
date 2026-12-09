@@ -338,6 +338,16 @@ const hi: Record<keyof typeof en, string> = {
   'words.intro': 'आपके सहेजे गए शब्द, हर एक उस वाक्य के साथ जिसमें आपको वह मिला और वहाँ उसका अर्थ।',
   'words.none': 'अभी तक कोई शब्द सहेजा नहीं गया। किसी वाक्य में शब्द पर टैप करें और उसे यहाँ रखने के लिए “सहेजें” दबाएँ।',
   'words.remove': '“{word}” हटाएँ',
+  'settings.level': 'आपका स्तर',
+  'settings.levelBody': 'पढ़ने के पाठ {language} के इस स्तर पर लिखे जाते हैं। हर पाठ के लिए दूसरा स्तर भी चुन सकते हैं।',
+  'settings.levelNone': 'तय नहीं',
+  'settings.levelFailed': 'आपका स्तर सहेजा नहीं जा सका: {error}',
+  'level.A1': 'A1 · शुरुआती',
+  'level.A2': 'A2 · प्राथमिक',
+  'level.B1': 'B1 · मध्यम',
+  'level.B2': 'B2 · उच्च मध्यम',
+  'level.C1': 'C1 · उन्नत',
+  'level.C2': 'C2 · निपुण',
 }
 
 export default hi

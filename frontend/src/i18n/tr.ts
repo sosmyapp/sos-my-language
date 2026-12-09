@@ -339,6 +339,16 @@ const tr: Record<keyof typeof en, string> = {
   'words.intro': 'Kaydettiğin kelimeler; her biri bulduğun cümle ve orada taşıdığı anlamla birlikte.',
   'words.none': 'Henüz kaydedilmiş kelime yok. Bir cümlede bir kelimeye dokun ve burada tutmak için “Kaydet”e bas.',
   'words.remove': '“{word}” kaldır',
+  'settings.level': 'Seviyeniz',
+  'settings.levelBody': 'Okuma metinleri bu {language} seviyesinde yazılır. Her metin için başka bir seviye seçebilirsiniz.',
+  'settings.levelNone': 'Seçilmedi',
+  'settings.levelFailed': 'Seviyeniz kaydedilemedi: {error}',
+  'level.A1': 'A1 · Başlangıç',
+  'level.A2': 'A2 · Temel',
+  'level.B1': 'B1 · Orta',
+  'level.B2': 'B2 · Orta üstü',
+  'level.C1': 'C1 · İleri',
+  'level.C2': 'C2 · Ustalık',
 }
 
 export default tr

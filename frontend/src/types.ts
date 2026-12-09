@@ -219,6 +219,9 @@ export interface VideoTranslation {
 /** A theme of the pages by its daisyUI name; empty follows the system's light or dark mode. */
 export type Theme = '' | 'sos' | 'sos-night'
 
+/** A CEFR level, from beginner to mastery. */
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+
 export type Phase = 'idle' | 'transcribing' | 'thinking' | 'reviewing'
 
 /** A model the app downloads on first use, and how far its download is. */

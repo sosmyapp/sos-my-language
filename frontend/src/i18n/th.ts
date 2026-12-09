@@ -336,6 +336,16 @@ const th: Record<keyof typeof en, string> = {
   'words.intro': 'คำที่คุณบันทึกไว้ แต่ละคำพร้อมประโยคที่คุณพบและความหมายในประโยคนั้น',
   'words.none': 'ยังไม่มีคำที่บันทึกไว้ แตะคำในประโยคแล้วกด “บันทึก” เพื่อเก็บไว้ที่นี่',
   'words.remove': 'ลบ “{word}”',
+  'settings.level': 'ระดับของคุณ',
+  'settings.levelBody': 'บทอ่านจะเขียนด้วย{language}ระดับนี้ เลือกระดับอื่นสำหรับแต่ละบทได้',
+  'settings.levelNone': 'ยังไม่ได้เลือก',
+  'settings.levelFailed': 'บันทึกระดับไม่ได้: {error}',
+  'level.A1': 'A1 · เริ่มต้น',
+  'level.A2': 'A2 · พื้นฐาน',
+  'level.B1': 'B1 · กลาง',
+  'level.B2': 'B2 · กลางค่อนสูง',
+  'level.C1': 'C1 · สูง',
+  'level.C2': 'C2 · เชี่ยวชาญ',
 }
 
 export default th

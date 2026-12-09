@@ -341,6 +341,16 @@ const pl: Record<keyof typeof en, string> = {
   'words.intro': 'Zapisane słówka, każde ze zdaniem, w którym je znalazłeś, i znaczeniem, jakie ma w nim.',
   'words.none': 'Nie zapisano jeszcze żadnych słówek. Dotknij słowa w zdaniu i naciśnij „Zapisz”, aby je tu zachować.',
   'words.remove': 'Usuń „{word}”',
+  'settings.level': 'Twój poziom',
+  'settings.levelBody': 'Teksty do czytania są pisane na tym poziomie języka: {language}. Dla każdego tekstu możesz wybrać inny.',
+  'settings.levelNone': 'Nie ustawiono',
+  'settings.levelFailed': 'Nie udało się zapisać poziomu: {error}',
+  'level.A1': 'A1 · Początkujący',
+  'level.A2': 'A2 · Podstawowy',
+  'level.B1': 'B1 · Średnio zaawansowany',
+  'level.B2': 'B2 · Wyższy średnio zaawansowany',
+  'level.C1': 'C1 · Zaawansowany',
+  'level.C2': 'C2 · Biegły',
 }
 
 export default pl

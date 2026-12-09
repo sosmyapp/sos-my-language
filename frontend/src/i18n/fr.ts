@@ -338,6 +338,16 @@ const fr: Record<keyof typeof en, string> = {
   'words.intro': 'Les mots que vous avez enregistrés, chacun avec la phrase où vous l’avez trouvé et son sens dans cette phrase.',
   'words.none': 'Aucun mot enregistré pour l’instant. Touchez un mot dans une phrase et appuyez sur « Enregistrer » pour le garder ici.',
   'words.remove': 'Retirer « {word} »',
+  'settings.level': 'Votre niveau',
+  'settings.levelBody': 'Les textes à lire sont écrits à ce niveau de {language}. Vous pouvez en choisir un autre pour chaque texte.',
+  'settings.levelNone': 'Non défini',
+  'settings.levelFailed': 'Impossible d’enregistrer votre niveau : {error}',
+  'level.A1': 'A1 · Débutant',
+  'level.A2': 'A2 · Élémentaire',
+  'level.B1': 'B1 · Intermédiaire',
+  'level.B2': 'B2 · Intermédiaire avancé',
+  'level.C1': 'C1 · Avancé',
+  'level.C2': 'C2 · Maîtrise',
 }
 
 export default fr

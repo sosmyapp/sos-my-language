@@ -328,6 +328,16 @@ const zhHans: Record<keyof typeof en, string> = {
   'words.intro': '你保存的单词，每个都附有你发现它的句子以及它在句中的意思。',
   'words.none': '还没有保存的单词。点按句子中的单词，再按“保存”即可收藏到这里。',
   'words.remove': '删除“{word}”',
+  'settings.level': '你的水平',
+  'settings.levelBody': '阅读材料按这个{language}水平来写。每篇也可以另选水平。',
+  'settings.levelNone': '未设置',
+  'settings.levelFailed': '无法保存你的水平：{error}',
+  'level.A1': 'A1 · 入门',
+  'level.A2': 'A2 · 初级',
+  'level.B1': 'B1 · 中级',
+  'level.B2': 'B2 · 中高级',
+  'level.C1': 'C1 · 高级',
+  'level.C2': 'C2 · 精通',
 }
 
 export default zhHans

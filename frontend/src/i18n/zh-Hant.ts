@@ -330,6 +330,16 @@ const zhHant: Record<keyof typeof en, string> = {
   'words.intro': '你儲存的單字，每個都附有你發現它的句子以及它在句中的意思。',
   'words.none': '還沒有儲存的單字。點按句子中的單字，再按「儲存」即可收藏到這裡。',
   'words.remove': '刪除「{word}」',
+  'settings.level': '你的程度',
+  'settings.levelBody': '閱讀材料依這個{language}程度來寫。每篇也可以另選程度。',
+  'settings.levelNone': '未設定',
+  'settings.levelFailed': '無法儲存你的程度：{error}',
+  'level.A1': 'A1 · 入門',
+  'level.A2': 'A2 · 初級',
+  'level.B1': 'B1 · 中級',
+  'level.B2': 'B2 · 中高級',
+  'level.C1': 'C1 · 高級',
+  'level.C2': 'C2 · 精通',
 }
 
 export default zhHant
