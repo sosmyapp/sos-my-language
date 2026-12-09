@@ -26,7 +26,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **40 topics in 9 categories**: everyday chat, work, school, shopping, food, travel, services, home, and giving your opinion.
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
-- **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type or pick from suggestions. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Texts are kept to read again.
+- **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type or pick from suggestions. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence. Texts are kept to read again.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video or a text leads back to its place in it.
@@ -350,6 +350,10 @@ Every text is kept with its title, topic, and level, sentence by sentence, and l
 first. Tap a word (or hold it on a phone) to see what it means and save it, as anywhere else; a
 word saved from a text leads back from the Words page to its sentence, which is shown marked.
 Deleting a text keeps the words saved from it, without the link.
+
+"Read aloud" reads the text with your partner's voice, one sentence after another, and marks
+the sentence being read; "Stop" ends it. Like your partner's lines, it uses the local voice on
+the desktop (the browser's while it is being downloaded) and the phone's own voice on Android.
 
 - How well a text keeps to its level depends on the model. A text may come out somewhat shorter
   or longer than asked for.
