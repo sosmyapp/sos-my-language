@@ -20,7 +20,7 @@ function tap(event: MouseEvent, piece: number) {
   event.stopPropagation()
   if (tapped.value === piece) return lookup.close()
   const { left, right, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
-  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece, props.line)
+  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece, { line: props.line })
 }
 
 // A finger held on a word looks it up as well: no click follows a long press.

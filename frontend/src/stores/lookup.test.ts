@@ -104,7 +104,7 @@ describe('lookup', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({ id: 7, headword: 'cortex' }), { status: 201 }))
     vi.stubGlobal('fetch', fetch)
     const store = useLookupStore()
-    await store.lookUp('cortex', SENTENCE, AT, 3, 42)
+    await store.lookUp('cortex', SENTENCE, AT, 3, { line: 42 })
     await store.toggleSaved()
     expect(JSON.parse((fetch.mock.calls[1] as unknown as [string, RequestInit])[1].body as string)).toEqual({
       word: 'cortex',
