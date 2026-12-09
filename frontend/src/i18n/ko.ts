@@ -351,6 +351,7 @@ const ko: Record<keyof typeof en, string> = {
   'reading.words': '익힐 단어',
   'reading.tapHint': '단어를 누르면(휴대폰에서는 길게 누르면) 뜻을 보고 단어장에 저장할 수 있습니다.',
   'words.inReading': '읽기 글',
+  'reading.readAloud': '읽어 주기',
 }
 
 export default ko

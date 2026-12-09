@@ -360,6 +360,7 @@ const ja: Record<keyof typeof en, string> = {
   'reading.words': '覚える単語',
   'reading.tapHint': '単語をタップ(スマホでは長押し)すると、意味を見て保存できます。',
   'words.inReading': '文章',
+  'reading.readAloud': '読み上げ',
 }
 
 export default ja

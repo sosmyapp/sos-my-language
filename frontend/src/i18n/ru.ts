@@ -361,6 +361,7 @@ const ru: Record<keyof typeof en, string> = {
   'reading.words': 'Слова для изучения',
   'reading.tapHint': 'Нажмите на слово (на телефоне — удерживайте), чтобы увидеть значение и сохранить его.',
   'words.inReading': 'В тексте',
+  'reading.readAloud': 'Прочитать вслух',
 }
 
 export default ru

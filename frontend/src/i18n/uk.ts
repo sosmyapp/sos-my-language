@@ -363,6 +363,7 @@ const uk: Record<keyof typeof en, string> = {
   'reading.words': 'Слова для вивчення',
   'reading.tapHint': 'Торкніться слова (на телефоні — утримуйте), щоб побачити значення і зберегти його.',
   'words.inReading': 'У тексті',
+  'reading.readAloud': 'Прочитати вголос',
 }
 
 export default uk
