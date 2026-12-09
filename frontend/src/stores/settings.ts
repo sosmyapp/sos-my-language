@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import { languageName, t } from '../i18n'
-import type { LearningLanguage, LLMSettings, Theme, VoiceStatus } from '../types'
+import type { LearningLanguage, Level, LLMSettings, Theme, VoiceStatus } from '../types'
 import { useModelsStore } from './models'
 
 /** The languages a learner's own can be: corrections are explained in it, and the pages are shown
@@ -37,10 +37,21 @@ function browserLanguage(): string {
   return match?.name ?? 'English'
 }
 
+/** The CEFR levels, from beginner to mastery. */
+export const LEVELS: readonly Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+
+interface Saved {
+  feedback_language: string | null
+  theme: Theme
+  level?: Level | ''
+}
+
 export const useSettingsStore = defineStore('settings', {
   state: () => ({
     feedbackLanguage: 'English' as string,
     theme: '' as Theme,
+    // The learner's level in the language being practised; '' until they give one.
+    level: '' as Level | '',
     error: null as string | null,
     // null until loaded.
     llm: null as LLMSettings | null,
@@ -61,8 +72,9 @@ export const useSettingsStore = defineStore('settings', {
   actions: {
     async load() {
       try {
-        const saved = await api<{ feedback_language: string | null; theme: Theme }>('/settings')
+        const saved = await api<Saved>('/settings')
         this.theme = saved.theme
+        this.level = saved.level ?? ''
         if (saved.feedback_language) this.feedbackLanguage = saved.feedback_language
         // First visit: start from the browser's language; the user can change it any time.
         else await this.setFeedbackLanguage(browserLanguage())
@@ -88,6 +100,12 @@ export const useSettingsStore = defineStore('settings', {
         return false
       }
       void useModelsStore().start()
+      // Each language has a level of its own.
+      try {
+        this.level = (await api<Saved>('/settings')).level ?? ''
+      } catch {
+        this.level = ''
+      }
       // The voices are those of the language.
       if (this.voices.length) await this.loadVoices()
       return true
@@ -131,6 +149,16 @@ export const useSettingsStore = defineStore('settings', {
         this.theme = theme
       } catch (e) {
         this.error = t('settings.themeFailed', { error: (e as Error).message })
+      }
+    },
+    /** Keeps the learner's level in the language being practised, or forgets it for ''. */
+    async setLevel(level: Level | '') {
+      this.error = null
+      try {
+        await api('/settings', { method: 'PUT', json: { level } })
+        this.level = level
+      } catch (e) {
+        this.error = t('settings.levelFailed', { error: (e as Error).message })
       }
     },
     async setFeedbackLanguage(language: string) {

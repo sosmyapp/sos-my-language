@@ -53,3 +53,23 @@ export function markPart(text: string, part: string): Marked[] {
 export function findWord(pieces: Piece[], word: string): number {
   return pieces.findIndex((piece) => piece.word && piece.text.toLowerCase() === word.toLowerCase())
 }
+
+/** The places among the pieces of a sentence of each of the words or phrases, wherever they
+ * stand, whatever their case: a phrase only where its words stand one after another. */
+export function findWords(pieces: Piece[], wanted: string[]): Set<number> {
+  const places = pieces.flatMap((piece, i) => (piece.word ? [i] : []))
+  const said = places.map((i) => pieces[i].text.toLowerCase())
+  const found = new Set<number>()
+  for (const phrase of wanted) {
+    const parts = splitWords(phrase)
+      .filter((piece) => piece.word)
+      .map((piece) => piece.text.toLowerCase())
+    if (!parts.length) continue
+    for (let start = 0; start + parts.length <= said.length; start++) {
+      if (parts.every((part, k) => said[start + k] === part)) {
+        for (let k = 0; k < parts.length; k++) found.add(places[start + k])
+      }
+    }
+  }
+  return found
+}

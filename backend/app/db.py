@@ -420,7 +420,7 @@ CREATE TABLE IF NOT EXISTS word_lookups (
 -- words of that translation that stand for the word. `headword` is the phrase it belongs to, or else its
 -- dictionary form, as shown. One row for each word in each sentence, as for `word_lookups`: the
 -- same word in another sentence may mean something else. `line` is the sentence of a video it
--- was saved from; the word outlives the video.
+-- was saved from, and `reading_line` the sentence of a reading; the word outlives either.
 CREATE TABLE IF NOT EXISTS saved_words (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     target TEXT NOT NULL,
@@ -437,6 +437,7 @@ CREATE TABLE IF NOT EXISTS saved_words (
     in_translation TEXT NOT NULL,
     saved_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     line INTEGER REFERENCES video_lines(id) ON DELETE SET NULL,
+    reading_line INTEGER REFERENCES reading_sentences(id) ON DELETE SET NULL,
     UNIQUE (target, word, sentence)
 );
 
@@ -498,6 +499,30 @@ CREATE TABLE IF NOT EXISTS shadowing_attempts (
     accuracy INTEGER NOT NULL,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
+
+-- A text the model wrote for the learner to read, at a CEFR level, on a topic they gave or chose.
+-- `kind` is what sort of text it is ("a short story"); `words` is a JSON list of the words of it
+-- worth learning at its level, as they are written in it.
+CREATE TABLE IF NOT EXISTS readings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    target TEXT NOT NULL,
+    level TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    topic TEXT NOT NULL,
+    title TEXT NOT NULL,
+    words TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+-- A sentence of a reading, by its paragraph and its place in it.
+CREATE TABLE IF NOT EXISTS reading_sentences (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    reading INTEGER NOT NULL REFERENCES readings(id) ON DELETE CASCADE,
+    paragraph INTEGER NOT NULL,
+    position INTEGER NOT NULL,
+    text TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS reading_sentences_by_reading ON reading_sentences (reading, paragraph, position);
 """
 
 
@@ -517,6 +542,14 @@ def _add_lines_to_saved_words(conn: sqlite3.Connection) -> None:
     )
 
 
+def _add_reading_lines_to_saved_words(conn: sqlite3.Connection) -> None:
+    """For a database from before there were readings to save words from."""
+    if "reading_line" not in [column["name"] for column in conn.execute("PRAGMA table_info(saved_words)")]:
+        conn.execute(
+            "ALTER TABLE saved_words ADD COLUMN reading_line INTEGER REFERENCES reading_sentences(id) ON DELETE SET NULL"
+        )
+
+
 def init_db() -> None:
     global _chosen
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -525,6 +558,7 @@ def init_db() -> None:
     with get_connection() as conn:
         conn.executescript(SCHEMA)
         _add_lines_to_saved_words(conn)
+        _add_reading_lines_to_saved_words(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
         # learner already used for a topic of their own is left to them.

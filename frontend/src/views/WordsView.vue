@@ -74,7 +74,7 @@ watch(() => useLookupStore().savedChanges, load)
               </button>
             </div>
             <p class="font-medium">{{ w.meaning }}</p>
-            <p class="text-sm italic text-base-content/70"><LookupText :text="w.sentence" :mark="w.word" :line="w.line ?? undefined" /></p>
+            <p class="text-sm italic text-base-content/70"><LookupText :text="w.sentence" :mark="w.word" :line="w.line ?? undefined" :reading-line="w.reading_line ?? undefined" /></p>
             <MarkedText v-if="w.translation" tag="p" class="text-sm text-base-content/60" :text="w.translation" :part="w.in_translation" />
             <!-- The video it was saved from, at its sentence. -->
             <RouterLink
@@ -85,6 +85,15 @@ watch(() => useLookupStore().savedChanges, load)
               <span class="shrink-0">{{ t('patterns.inVideo') }}:</span>
               <span class="line-clamp-1">{{ w.video_title }}</span>
               <span v-if="w.start !== null" class="shrink-0 tabular-nums">· {{ clock(w.start) }}</span>
+            </RouterLink>
+            <!-- The reading it was saved from, at its sentence. -->
+            <RouterLink
+              v-if="w.reading !== null && w.reading_line !== null"
+              class="link flex items-baseline gap-1 self-start py-1 text-sm text-base-content/70"
+              :to="{ name: 'reading', params: { id: w.reading }, query: { sentence: w.reading_line } }"
+            >
+              <span class="shrink-0">{{ t('words.inReading') }}:</span>
+              <span class="line-clamp-1">{{ w.reading_title }}</span>
             </RouterLink>
           </div>
         </li>

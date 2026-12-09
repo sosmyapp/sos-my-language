@@ -11,10 +11,10 @@ import { isNative } from '../native'
 import { useLookupStore } from '../stores/lookup'
 import { usePatternsStore } from '../stores/patterns'
 import { useShadowStore } from '../stores/shadow'
-import { LEVELS, useVideosStore } from '../stores/videos'
+import { useVideosStore } from '../stores/videos'
 import type { PatternStatus, Video } from '../types'
 import { clock, lineAt, pick, resumeFrom, stepFrom } from '../video'
-import { useSettingsStore } from '../stores/settings'
+import { LEVELS, useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
 
 const settings = useSettingsStore()

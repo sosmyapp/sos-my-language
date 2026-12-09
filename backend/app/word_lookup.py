@@ -26,8 +26,9 @@ class LookupRequest(BaseModel):
 
 
 class WordToSave(LookupRequest):
-    # The sentence of a saved video it is in, when it was found there.
+    # The sentence of a saved video it is in, when it was found there, or of a reading.
     line: int | None = None
+    reading_line: int | None = None
 
 
 class Explained(BaseModel):
@@ -164,12 +165,18 @@ class SavedWord(Explained):
     video_title: str | None = None
     position: int | None = None
     start: float | None = None
+    # The sentence of a reading it was saved from, and that reading, while it is still kept.
+    reading_line: int | None = None
+    reading: int | None = None
+    reading_title: str | None = None
 
 
 SAVED = """
     SELECT w.id, w.headword, w.word, w.sentence, w.lemma, w.forms, w.pronunciation, w.phrase, w.part_of_speech,
-        w.meaning, w.translation, w.in_translation, w.saved_at, w.line, l.video, v.title AS video_title, l.position, l.start
+        w.meaning, w.translation, w.in_translation, w.saved_at, w.line, l.video, v.title AS video_title, l.position, l.start,
+        w.reading_line, rs.reading, r.title AS reading_title
     FROM saved_words w LEFT JOIN video_lines l ON l.id = w.line LEFT JOIN videos v ON v.id = l.video
+        LEFT JOIN reading_sentences rs ON rs.id = w.reading_line LEFT JOIN readings r ON r.id = rs.reading
 """
 
 
@@ -187,24 +194,27 @@ def list_words() -> list[SavedWord]:
 @router.post("/words", response_model=SavedWord, status_code=201)
 def save_word(body: WordToSave) -> SavedWord:
     """Saves a word with its sentence and what it means there; saved again from the same
-    sentence, it is kept once. A sentence of a video that is gone, or is not the one given, is
-    left out."""
+    sentence, it is kept once. A sentence of a video or a reading that is gone, or is not the one
+    given, is left out."""
     found = explanation(body.word, body.sentence)
     headword = found.phrase or found.lemma
     with get_connection() as conn:
         conn.execute(
             """INSERT INTO saved_words
                    (target, headword, word, sentence, lemma, forms, pronunciation, phrase, part_of_speech, meaning, translation,
-                    in_translation, line)
+                    in_translation, line, reading_line)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                    (SELECT l.id FROM video_lines l JOIN videos v ON v.id = l.video
-                    WHERE l.id = ? AND v.target = ? AND l.text = ?))
+                    WHERE l.id = ? AND v.target = ? AND l.text = ?),
+                   (SELECT s.id FROM reading_sentences s JOIN readings r ON r.id = s.reading
+                    WHERE s.id = ? AND r.target = ? AND s.text = ?))
                ON CONFLICT (target, word, sentence) DO UPDATE SET
                    headword = excluded.headword, lemma = excluded.lemma, forms = excluded.forms,
                    pronunciation = excluded.pronunciation,
                    phrase = excluded.phrase, part_of_speech = excluded.part_of_speech,
                    meaning = excluded.meaning, translation = excluded.translation,
-                   in_translation = excluded.in_translation, line = COALESCE(excluded.line, line)""",
+                   in_translation = excluded.in_translation, line = COALESCE(excluded.line, line),
+                   reading_line = COALESCE(excluded.reading_line, reading_line)""",
             (
                 current_language().code,
                 headword,
@@ -219,6 +229,9 @@ def save_word(body: WordToSave) -> SavedWord:
                 found.translation,
                 found.in_translation,
                 body.line,
+                current_language().code,
+                body.sentence,
+                body.reading_line,
                 current_language().code,
                 body.sentence,
             ),

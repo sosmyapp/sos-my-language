@@ -6,6 +6,8 @@ import HomeView from '../views/HomeView.vue'
 import PatternDrillView from '../views/PatternDrillView.vue'
 import PatternsView from '../views/PatternsView.vue'
 import PracticeView from '../views/PracticeView.vue'
+import ReadingsView from '../views/ReadingsView.vue'
+import ReadingView from '../views/ReadingView.vue'
 import SettingsView from '../views/SettingsView.vue'
 import VideosView from '../views/VideosView.vue'
 import VideoView from '../views/VideoView.vue'
@@ -25,6 +27,8 @@ export default createRouter({
     { path: '/patterns/:id', name: 'pattern', component: PatternDrillView, props: true },
     { path: '/videos', name: 'videos', component: VideosView },
     { path: '/videos/:id(\\d+)', name: 'video', component: VideoView, props: idProp },
+    { path: '/readings', name: 'readings', component: ReadingsView },
+    { path: '/readings/:id(\\d+)', name: 'reading', component: ReadingView, props: idProp },
     { path: '/corrections', name: 'corrections', component: CorrectionsView },
     { path: '/settings', name: 'settings', component: SettingsView },
     { path: '/:pathMatch(.*)*', redirect: '/' },

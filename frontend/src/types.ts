@@ -219,6 +219,9 @@ export interface VideoTranslation {
 /** A theme of the pages by its daisyUI name; empty follows the system's light or dark mode. */
 export type Theme = '' | 'sos' | 'sos-night'
 
+/** A CEFR level, from beginner to mastery. */
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+
 export type Phase = 'idle' | 'transcribing' | 'thinking' | 'reviewing'
 
 /** A model the app downloads on first use, and how far its download is. */
@@ -305,6 +308,10 @@ export interface SavedWord {
   video_title: string | null
   position: number | null
   start: number | null
+  // The sentence of a reading it was saved from, and that reading, while it is still kept.
+  reading_line: number | null
+  reading: number | null
+  reading_title: string | null
 }
 
 /** Another app of the SOS series, as the site describes it. */
@@ -324,4 +331,27 @@ declare global {
     /** What the desktop app does for the page (see desktop/src/preload.ts); missing in a browser. */
     desktop?: { savePdf(name: string): Promise<boolean> }
   }
+}
+
+/** A text written for the learner to read, as listed. */
+export interface ReadingSummary {
+  id: number
+  title: string
+  // What the learner asked it to be about, in any language.
+  topic: string
+  level: Level
+  created_at: string
+}
+
+/** A sentence of a reading; a word saved from it leads back to it by its id. */
+export interface ReadingSentence {
+  id: number
+  text: string
+}
+
+export interface Reading extends ReadingSummary {
+  // The sentences of each paragraph, in order.
+  paragraphs: ReadingSentence[][]
+  // The words of it worth learning at its level, as they are written in it.
+  words: string[]
 }

@@ -11,14 +11,19 @@ export interface Place {
   bottom: number
 }
 
-export interface Tapped {
+/** What the sentence of a tapped word is part of, which a word saved from it leads back to. */
+export interface From {
+  // The sentence of a saved video it is in, or of a reading.
+  line?: number
+  readingLine?: number
+}
+
+export interface Tapped extends From {
   word: string
   sentence: string
   at: Place
   // Which of the sentence's words it is, where the same word is in it twice.
   piece?: number
-  // The sentence of a saved video it is in, when it is in one.
-  line?: number
 }
 
 // The word the learner tapped last and its explanation. One is shown at a time.
@@ -34,9 +39,9 @@ export const useLookupStore = defineStore('lookup', () => {
   // Bumped on every tap and on close, so an answer to an earlier tap is not shown.
   let request = 0
 
-  async function lookUp(word: string, sentence: string, at: Place, piece?: number, line?: number) {
+  async function lookUp(word: string, sentence: string, at: Place, piece?: number, from: From = {}) {
     const mine = ++request
-    tapped.value = { word, sentence, at, piece, line }
+    tapped.value = { word, sentence, at, piece, ...from }
     found.value = null
     error.value = ''
     saveError.value = ''
@@ -60,7 +65,8 @@ export const useLookupStore = defineStore('lookup', () => {
     saveError.value = ''
     try {
       if (word.saved === null) {
-        const saved = await api<SavedWord>('/words', { method: 'POST', json: { word: at.word, sentence: at.sentence, line: at.line } })
+        const json = { word: at.word, sentence: at.sentence, line: at.line, reading_line: at.readingLine }
+        const saved = await api<SavedWord>('/words', { method: 'POST', json })
         word.saved = saved.id
       } else {
         await api(`/words/${word.saved}`, { method: 'DELETE' })

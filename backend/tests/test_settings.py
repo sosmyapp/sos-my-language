@@ -30,10 +30,11 @@ def test_a_chosen_theme_is_saved_and_leaves_the_language_alone(client):
     assert client.put("/api/settings", json={"theme": "sos-night"}).json() == {
         "feedback_language": "Korean",
         "theme": "sos-night",
+        "level": "",
     }
     # Choosing the language again keeps the theme.
     client.put("/api/settings", json={"feedback_language": "Japanese"})
-    assert client.get("/api/settings").json() == {"feedback_language": "Japanese", "theme": "sos-night"}
+    assert client.get("/api/settings").json() == {"feedback_language": "Japanese", "theme": "sos-night", "level": ""}
 
 
 def test_an_unknown_theme_is_refused(client):
@@ -145,3 +146,29 @@ def test_json_reply_in_the_wrong_shape_is_an_error():
 def test_conversation_is_rendered_one_line_per_message():
     messages = [("Tutor", "How was your weekend?"), ("Learner", "I go to the beach.")]
     assert format_conversation(messages) == "Tutor: How was your weekend?\nLearner: I go to the beach."
+
+
+def test_no_level_is_set_at_first(client):
+    assert client.get("/api/settings").json()["level"] == ""
+
+
+def test_the_level_is_kept_for_each_language_being_learned(client):
+    assert client.put("/api/settings", json={"level": "B1"}).json()["level"] == "B1"
+    client.put("/api/language", json={"language": "de"})
+    assert client.get("/api/settings").json()["level"] == ""
+    client.put("/api/settings", json={"level": "A2"})
+    client.put("/api/language", json={"language": "en"})
+    assert client.get("/api/settings").json()["level"] == "B1"
+
+
+def test_a_level_is_cleared_and_leaves_the_other_settings_alone(client):
+    client.put("/api/settings", json={"feedback_language": "Korean", "level": "C1"})
+    assert client.put("/api/settings", json={"level": ""}).json() == {
+        "feedback_language": "Korean",
+        "theme": "",
+        "level": "",
+    }
+
+
+def test_a_level_that_is_not_one_is_refused(client):
+    assert client.put("/api/settings", json={"level": "B3"}).status_code == 422

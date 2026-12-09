@@ -4,7 +4,7 @@ import os
 from typing import Literal
 
 from . import llm
-from .db import choose_language, get_connection, learning_language
+from .db import choose_language, current_language, get_connection, learning_language
 from .languages import LANGUAGES
 from .llm import LLMError, complete, llm_config
 from .web import APIRouter, BaseModel, Field, HTTPException
@@ -18,12 +18,25 @@ class Settings(BaseModel):
     feedback_language: str | None = Field(default=None, min_length=1, max_length=40)
     # The theme of the pages by its daisyUI name; empty follows the system's light or dark mode.
     theme: Literal["", "sos", "sos-night"] = ""
+    # The learner's CEFR level in the language being learned, kept for each language; empty
+    # while they have not given one.
+    level: Literal["", "A1", "A2", "B1", "B2", "C1", "C2"] = ""
 
 
 def _get(key: str) -> str | None:
     with get_connection() as conn:
         row = conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
     return row["value"] if row else None
+
+
+def _key(name: str) -> str:
+    """What a setting is kept under: the level is kept for each language being learned."""
+    return f"level.{current_language().code}" if name == "level" else name
+
+
+def learner_level() -> str:
+    """The learner's level in the language being learned, A1 to C2; empty while not given."""
+    return _get(_key("level")) or ""
 
 
 def feedback_language() -> str:
@@ -33,7 +46,7 @@ def feedback_language() -> str:
 
 @router.get("/settings", response_model=Settings)
 def get_settings() -> Settings:
-    return Settings(feedback_language=_get("feedback_language"), theme=_get("theme") or "")
+    return Settings(feedback_language=_get("feedback_language"), theme=_get("theme") or "", level=learner_level())
 
 
 @router.put("/settings", response_model=Settings)
@@ -43,9 +56,9 @@ def save_settings(body: Settings) -> Settings:
         for key in body.model_fields_set:
             value = getattr(body, key)
             if value is None or value == "":
-                conn.execute("DELETE FROM settings WHERE key = ?", (key,))
+                conn.execute("DELETE FROM settings WHERE key = ?", (_key(key),))
             else:
-                conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, value.strip()))
+                conn.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (_key(key), value.strip()))
     return get_settings()
 
 

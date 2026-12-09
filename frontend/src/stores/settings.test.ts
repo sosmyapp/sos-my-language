@@ -228,3 +228,56 @@ describe('language to practise', () => {
     expect(store.error).toBe('Could not change the language: Unknown language: tlh')
   })
 })
+
+describe('level', () => {
+  // Keeps a level for each language, like the real `/api/settings`.
+  function levelBackend(fail = false) {
+    const state = { chosen: 'en', levels: { en: 'B1' } as Record<string, string> }
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      if (url === '/api/language') state.chosen = JSON.parse(init?.body as string).language
+      if (url === '/api/settings' && init?.method === 'PUT') {
+        if (fail) return new Response(JSON.stringify({ detail: 'disk full' }), { status: 500 })
+        const sent = JSON.parse(init.body as string)
+        if ('level' in sent) state.levels[state.chosen] = sent.level
+      }
+      if (url === '/api/settings') {
+        const settings = { feedback_language: 'English', theme: '', level: state.levels[state.chosen] ?? '' }
+        return new Response(JSON.stringify(settings), { status: 200 })
+      }
+      return new Response(JSON.stringify([]), { status: 200 })
+    })
+    return state
+  }
+
+  it('is the one saved for the language being practised', async () => {
+    levelBackend()
+    const store = useSettingsStore()
+    await store.load()
+    expect(store.level).toBe('B1')
+  })
+
+  it('is saved for the language being practised', async () => {
+    const backend = levelBackend()
+    const store = useSettingsStore()
+    await store.setLevel('C1')
+    expect(store.level).toBe('C1')
+    expect(backend.levels.en).toBe('C1')
+  })
+
+  it('is that of the language chosen next', async () => {
+    levelBackend()
+    const store = useSettingsStore()
+    await store.load()
+    await store.chooseLanguage('de')
+    expect(store.level).toBe('')
+  })
+
+  it('stays as it was and says why when saving fails', async () => {
+    levelBackend(true)
+    const store = useSettingsStore()
+    await store.load()
+    await store.setLevel('C1')
+    expect(store.level).toBe('B1')
+    expect(store.error).toBe('Could not save your level: disk full')
+  })
+})
