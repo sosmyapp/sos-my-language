@@ -127,3 +127,38 @@ def test_a_reading_is_deleted(client, model):
     assert client.get("/api/readings").json() == []
     assert client.get(f"/api/readings/{written['id']}").status_code == 404
     assert client.delete(f"/api/readings/{written['id']}").status_code == 404
+
+
+SUGGESTED = {"topics": ["주말 시장 구경", "새로 생긴 카페", "비 오는 날의 산책", "이웃과의 대화", "기차 여행"]}
+
+
+def suggest(client, model, level="A2"):
+    model.reply = SUGGESTED
+    return client.post("/api/readings/suggestions", json={"level": level})
+
+
+def test_topics_for_the_level_are_suggested_in_the_learners_language(client, model):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    response = suggest(client, model, "B2")
+    assert response.status_code == 200, response.text
+    assert response.json() == SUGGESTED
+    system, _ = model.calls[0]
+    assert "B2" in system and "Korean" in system and "English" in system
+
+
+def test_the_topics_of_earlier_readings_are_not_suggested_again(client, model):
+    write(client)
+    suggest(client, model)
+    assert "A market on Saturday" in model.calls[-1][1]
+
+
+def test_empty_suggestions_are_left_out(client, model):
+    model.reply = {"topics": [" Cats ", "", "  "]}
+    assert client.post("/api/readings/suggestions", json={"level": "A1"}).json() == {"topics": ["Cats"]}
+
+
+def test_failed_suggestions_are_reported(client, model):
+    model.reply = LLMError("The model is busy.")
+    response = client.post("/api/readings/suggestions", json={"level": "A1"})
+    assert response.status_code == 502
+    assert "The model is busy." in response.json()["detail"]
