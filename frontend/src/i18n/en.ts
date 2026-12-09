@@ -357,4 +357,5 @@ export default {
   'reading.words': 'Words to learn',
   'reading.tapHint': 'Tap a word (or hold it on a phone) to see what it means and save it.',
   'words.inReading': 'In the text',
+  'reading.readAloud': 'Read aloud',
 }

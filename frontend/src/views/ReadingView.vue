@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import LookupText from '../components/LookupText.vue'
 import MorseSignal from '../components/MorseSignal.vue'
+import { useSpeech } from '../composables/useSpeech'
 import { startedOn } from '../history'
 import { t } from '../i18n'
+import { useReadAloud } from '../readAloud'
 import { useLookupStore } from '../stores/lookup'
 import { useReadingsStore } from '../stores/readings'
 
@@ -20,6 +22,21 @@ const reading = computed(() => (store.current?.id === props.id ? store.current :
 // The sentence a saved word was found in, when the page was opened from the word.
 const wanted = computed(() => Number(route.query.sentence))
 const sentences = computed(() => reading.value?.paragraphs.flat() ?? [])
+// The text read aloud sentence by sentence, with the one being read marked.
+const reader = useReadAloud(useSpeech())
+const saying = computed(() => (reader.current.value === null ? null : sentences.value[reader.current.value]?.id))
+
+// The sentence being read is kept in sight.
+watch(saying, async (id) => {
+  if (id === null || id === undefined) return
+  await nextTick()
+  text.value?.querySelector(`[data-sentence="${id}"]`)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+})
+
+function readAloud() {
+  if (reader.current.value !== null) return reader.stop()
+  reader.start(sentences.value.map((s) => s.text))
+}
 
 /** Looks up a word to learn in the first sentence it is in. */
 function explain(event: MouseEvent, word: string) {
@@ -28,6 +45,8 @@ function explain(event: MouseEvent, word: string) {
   const { left, right, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
   void lookup.lookUp(word, sentence.text, { left, right, top, bottom }, undefined, { readingLine: sentence.id })
 }
+
+onBeforeUnmount(() => reader.stop())
 
 onMounted(async () => {
   await store.open(props.id)
@@ -71,13 +90,18 @@ onMounted(async () => {
         </div>
       </section>
 
-      <p class="mt-3 text-xs text-base-content/60">{{ t('reading.tapHint') }}</p>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" class="btn btn-sm" :class="reader.current.value === null ? 'btn-primary' : 'btn-outline'" @click="readAloud">
+          {{ reader.current.value === null ? t('reading.readAloud') : t('common.stop') }}
+        </button>
+        <p class="text-xs text-base-content/60">{{ t('reading.tapHint') }}</p>
+      </div>
 
       <div ref="text" class="card card-border mt-2 bg-base-100">
         <div class="card-body gap-4 text-lg leading-relaxed">
           <p v-for="(paragraph, p) in reading.paragraphs" :key="p">
             <template v-for="(s, i) in paragraph" :key="s.id"
-              ><span :data-sentence="s.id" :class="s.id === wanted ? 'rounded bg-primary/10' : ''"
+              ><span :data-sentence="s.id" :class="s.id === saying ? 'rounded bg-secondary/15' : s.id === wanted ? 'rounded bg-primary/10' : ''"
                 ><LookupText :text="s.text" :reading-line="s.id" :learn="reading.words" /></span
               >{{ i < paragraph.length - 1 ? ' ' : '' }}</template
             >

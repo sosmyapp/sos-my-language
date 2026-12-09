@@ -362,6 +362,7 @@ const tr: Record<keyof typeof en, string> = {
   'reading.words': 'Öğrenilecek kelimeler',
   'reading.tapHint': 'Anlamını görmek ve kaydetmek için bir kelimeye dokunun (telefonda basılı tutun).',
   'words.inReading': 'Metinde',
+  'reading.readAloud': 'Sesli oku',
 }
 
 export default tr

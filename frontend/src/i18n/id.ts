@@ -362,6 +362,7 @@ const id: Record<keyof typeof en, string> = {
   'reading.words': 'Kata untuk dipelajari',
   'reading.tapHint': 'Ketuk kata (atau tahan di ponsel) untuk melihat artinya dan menyimpannya.',
   'words.inReading': 'Dalam teks',
+  'reading.readAloud': 'Bacakan',
 }
 
 export default id

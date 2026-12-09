@@ -353,6 +353,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'reading.words': '要學的詞',
   'reading.tapHint': '點一個詞（手機上長按）可以查看意思並儲存。',
   'words.inReading': '文章中',
+  'reading.readAloud': '朗讀',
 }
 
 export default zhHant

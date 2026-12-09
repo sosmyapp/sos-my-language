@@ -361,6 +361,7 @@ const hi: Record<keyof typeof en, string> = {
   'reading.words': 'सीखने के शब्द',
   'reading.tapHint': 'किसी शब्द पर टैप करें (फ़ोन पर दबाए रखें) ताकि उसका अर्थ देखें और सहेजें।',
   'words.inReading': 'पाठ में',
+  'reading.readAloud': 'पढ़कर सुनाएँ',
 }
 
 export default hi

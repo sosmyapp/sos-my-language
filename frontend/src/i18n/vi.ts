@@ -359,6 +359,7 @@ const vi: Record<keyof typeof en, string> = {
   'reading.words': 'Từ cần học',
   'reading.tapHint': 'Chạm vào một từ (hoặc giữ trên điện thoại) để xem nghĩa và lưu lại.',
   'words.inReading': 'Trong bài đọc',
+  'reading.readAloud': 'Đọc to',
 }
 
 export default vi

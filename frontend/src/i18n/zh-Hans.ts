@@ -351,6 +351,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'reading.words': '要学的词',
   'reading.tapHint': '点一个词（手机上长按）可以查看意思并保存。',
   'words.inReading': '文章中',
+  'reading.readAloud': '朗读',
 }
 
 export default zhHans

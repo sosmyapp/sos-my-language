@@ -359,6 +359,7 @@ const th: Record<keyof typeof en, string> = {
   'reading.words': 'คำที่ควรเรียน',
   'reading.tapHint': 'แตะคำ (หรือกดค้างบนโทรศัพท์) เพื่อดูความหมายและบันทึกไว้',
   'words.inReading': 'ในบทอ่าน',
+  'reading.readAloud': 'อ่านออกเสียง',
 }
 
 export default th

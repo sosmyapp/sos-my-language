@@ -362,6 +362,7 @@ const pt: Record<keyof typeof en, string> = {
   'reading.words': 'Palavras para aprender',
   'reading.tapHint': 'Toque numa palavra (ou mantenha pressionada no celular) para ver o que significa e salvá-la.',
   'words.inReading': 'No texto',
+  'reading.readAloud': 'Ler em voz alta',
 }
 
 export default pt

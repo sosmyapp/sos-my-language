@@ -361,6 +361,7 @@ const bn: Record<keyof typeof en, string> = {
   'reading.words': 'শেখার শব্দ',
   'reading.tapHint': 'অর্থ দেখতে ও সংরক্ষণ করতে কোনো শব্দে ট্যাপ করুন (ফোনে চেপে ধরুন)।',
   'words.inReading': 'লেখায়',
+  'reading.readAloud': 'পড়ে শোনান',
 }
 
 export default bn
