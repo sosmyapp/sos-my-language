@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import type { Video, VideoHit, VideoSuggestion, VideoSummary, VideoTranslation } from '../types'
+import { LEVELS } from './settings'
 
-export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 /** What the videos without a level are listed under, and the choice that shows every video. */
 export const NO_LEVEL = 'No level'
 export const ALL = 'All'
