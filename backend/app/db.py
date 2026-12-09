@@ -420,7 +420,7 @@ CREATE TABLE IF NOT EXISTS word_lookups (
 -- words of that translation that stand for the word. `headword` is the phrase it belongs to, or else its
 -- dictionary form, as shown. One row for each word in each sentence, as for `word_lookups`: the
 -- same word in another sentence may mean something else. `line` is the sentence of a video it
--- was saved from; the word outlives the video.
+-- was saved from, and `reading_line` the sentence of a reading; the word outlives either.
 CREATE TABLE IF NOT EXISTS saved_words (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     target TEXT NOT NULL,
@@ -437,6 +437,7 @@ CREATE TABLE IF NOT EXISTS saved_words (
     in_translation TEXT NOT NULL,
     saved_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     line INTEGER REFERENCES video_lines(id) ON DELETE SET NULL,
+    reading_line INTEGER REFERENCES reading_sentences(id) ON DELETE SET NULL,
     UNIQUE (target, word, sentence)
 );
 
@@ -541,6 +542,14 @@ def _add_lines_to_saved_words(conn: sqlite3.Connection) -> None:
     )
 
 
+def _add_reading_lines_to_saved_words(conn: sqlite3.Connection) -> None:
+    """For a database from before there were readings to save words from."""
+    if "reading_line" not in [column["name"] for column in conn.execute("PRAGMA table_info(saved_words)")]:
+        conn.execute(
+            "ALTER TABLE saved_words ADD COLUMN reading_line INTEGER REFERENCES reading_sentences(id) ON DELETE SET NULL"
+        )
+
+
 def init_db() -> None:
     global _chosen
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -549,6 +558,7 @@ def init_db() -> None:
     with get_connection() as conn:
         conn.executescript(SCHEMA)
         _add_lines_to_saved_words(conn)
+        _add_reading_lines_to_saved_words(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
         # learner already used for a topic of their own is left to them.
