@@ -348,6 +348,19 @@ const bn: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · উচ্চ মধ্যম',
   'level.C1': 'C1 · উন্নত',
   'level.C2': 'C2 · দক্ষ',
+  'nav.reading': 'পড়া',
+  'readings.intro': 'আপনার স্তরে লেখা {language} লেখা, আপনার দেওয়া বা বেছে নেওয়া বিষয়ে। প্রতিটি লেখা এখানে রাখা থাকে যাতে আবার পড়তে পারেন।',
+  'readings.topic': 'বিষয়',
+  'readings.topicPlaceholder': 'কী নিয়ে পড়তে চান (যেকোনো ভাষায়)',
+  'readings.write': 'লিখুন',
+  'readings.suggest': 'বিষয় সুপারিশ',
+  'readings.writing': 'লেখাটি লেখা হচ্ছে… এক মিনিট পর্যন্ত লাগতে পারে।',
+  'readings.none': 'এখনও কোনো লেখা নেই।',
+  'readings.delete': '“{title}” মুছুন',
+  'reading.all': '‹ সব লেখা',
+  'reading.words': 'শেখার শব্দ',
+  'reading.tapHint': 'অর্থ দেখতে ও সংরক্ষণ করতে কোনো শব্দে ট্যাপ করুন (ফোনে চেপে ধরুন)।',
+  'words.inReading': 'লেখায়',
 }
 
 export default bn

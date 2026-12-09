@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findWord, markPart, splitWords } from './words'
+import { findWord, findWords, markPart, splitWords } from './words'
 
 const words = (text: string) => splitWords(text).filter((p) => p.word).map((p) => p.text)
 
@@ -57,5 +57,26 @@ describe('findWord', () => {
 
   it('does not find a word that is not in the sentence', () => {
     expect(findWord(splitWords('Der Film fängt an.'), 'fangen')).toBe(-1)
+  })
+})
+
+describe('findWords', () => {
+  // The words of the pieces found, in order.
+  const found = (text: string, wanted: string[]) => {
+    const pieces = splitWords(text)
+    return [...findWords(pieces, wanted)].sort((a, b) => a - b).map((i) => pieces[i].text)
+  }
+
+  it('finds each word wherever it stands, whatever its case', () => {
+    expect(found('The market is busy. Markets and the market.', ['market'])).toEqual(['market', 'market'])
+    expect(found('Fresh bread, fresh cheese.', ['fresh', 'bread'])).toEqual(['Fresh', 'bread', 'fresh'])
+  })
+
+  it('finds a phrase only where its words stand together', () => {
+    expect(found('She looks after it. Look, after all.', ['looks after'])).toEqual(['looks', 'after'])
+  })
+
+  it('finds nothing of what is not there', () => {
+    expect(found('A quiet park.', ['volcano', '', 'quiet park lake'])).toEqual([])
   })
 })

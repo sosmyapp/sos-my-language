@@ -338,6 +338,19 @@ const zhHans: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · 中高级',
   'level.C1': 'C1 · 高级',
   'level.C2': 'C2 · 精通',
+  'nav.reading': '阅读',
+  'readings.intro': '按你的水平写的{language}文章。主题可以自己写，也可以从推荐中选。写好的文章都保存在这里，可以再读。',
+  'readings.topic': '主题',
+  'readings.topicPlaceholder': '想读什么内容（任何语言都行）',
+  'readings.write': '写一篇',
+  'readings.suggest': '推荐主题',
+  'readings.writing': '正在写文章……可能需要一分钟左右。',
+  'readings.none': '还没有文章。',
+  'readings.delete': '删除“{title}”',
+  'reading.all': '‹ 所有文章',
+  'reading.words': '要学的词',
+  'reading.tapHint': '点一个词（手机上长按）可以查看意思并保存。',
+  'words.inReading': '文章中',
 }
 
 export default zhHans

@@ -346,6 +346,19 @@ const vi: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · Trung cao cấp',
   'level.C1': 'C1 · Cao cấp',
   'level.C2': 'C2 · Thành thạo',
+  'nav.reading': 'Đọc',
+  'readings.intro': 'Bài đọc bằng {language} viết theo trình độ của bạn, về chủ đề bạn nhập hoặc chọn. Mỗi bài được giữ lại ở đây để đọc lại.',
+  'readings.topic': 'Chủ đề',
+  'readings.topicPlaceholder': 'Bạn muốn đọc về điều gì (bằng bất kỳ ngôn ngữ nào)',
+  'readings.write': 'Viết',
+  'readings.suggest': 'Gợi ý chủ đề',
+  'readings.writing': 'Đang viết bài… có thể mất khoảng một phút.',
+  'readings.none': 'Chưa có bài đọc nào.',
+  'readings.delete': 'Xóa “{title}”',
+  'reading.all': '‹ Tất cả bài đọc',
+  'reading.words': 'Từ cần học',
+  'reading.tapHint': 'Chạm vào một từ (hoặc giữ trên điện thoại) để xem nghĩa và lưu lại.',
+  'words.inReading': 'Trong bài đọc',
 }
 
 export default vi

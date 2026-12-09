@@ -338,6 +338,19 @@ const ko: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · 중상급',
   'level.C1': 'C1 · 고급',
   'level.C2': 'C2 · 최상급',
+  'nav.reading': '읽기',
+  'readings.intro': '내 수준에 맞춰 쓴 {language} 글입니다. 주제를 직접 적거나 추천에서 고르세요. 쓴 글은 여기에 남아 다시 읽을 수 있습니다.',
+  'readings.topic': '주제',
+  'readings.topicPlaceholder': '무엇에 관한 글을 읽을까요? (어느 언어로든)',
+  'readings.write': '글 쓰기',
+  'readings.suggest': '주제 추천',
+  'readings.writing': '글을 쓰는 중입니다… 1분쯤 걸릴 수 있습니다.',
+  'readings.none': '아직 글이 없습니다.',
+  'readings.delete': '“{title}” 삭제',
+  'reading.all': '‹ 모든 글',
+  'reading.words': '익힐 단어',
+  'reading.tapHint': '단어를 누르면(휴대폰에서는 길게 누르면) 뜻을 보고 단어장에 저장할 수 있습니다.',
+  'words.inReading': '읽기 글',
 }
 
 export default ko

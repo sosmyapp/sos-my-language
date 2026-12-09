@@ -346,6 +346,19 @@ const th: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · กลางค่อนสูง',
   'level.C1': 'C1 · สูง',
   'level.C2': 'C2 · เชี่ยวชาญ',
+  'nav.reading': 'การอ่าน',
+  'readings.intro': 'บทอ่าน{language}ที่เขียนตามระดับของคุณ ในหัวข้อที่คุณพิมพ์เองหรือเลือกจากที่แนะนำ ทุกบทจะเก็บไว้ที่นี่ให้อ่านซ้ำได้',
+  'readings.topic': 'หัวข้อ',
+  'readings.topicPlaceholder': 'อยากอ่านเรื่องอะไร (ภาษาใดก็ได้)',
+  'readings.write': 'เขียน',
+  'readings.suggest': 'แนะนำหัวข้อ',
+  'readings.writing': 'กำลังเขียนบทอ่าน… อาจใช้เวลาราวหนึ่งนาที',
+  'readings.none': 'ยังไม่มีบทอ่าน',
+  'readings.delete': 'ลบ “{title}”',
+  'reading.all': '‹ บทอ่านทั้งหมด',
+  'reading.words': 'คำที่ควรเรียน',
+  'reading.tapHint': 'แตะคำ (หรือกดค้างบนโทรศัพท์) เพื่อดูความหมายและบันทึกไว้',
+  'words.inReading': 'ในบทอ่าน',
 }
 
 export default th

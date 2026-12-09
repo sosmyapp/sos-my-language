@@ -347,6 +347,19 @@ const ja: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · 中上級',
   'level.C1': 'C1 · 上級',
   'level.C2': 'C2 · 最上級',
+  'nav.reading': '読む',
+  'readings.intro': 'あなたのレベルに合わせて書かれた{language}の文章です。トピックは自分で書くか、おすすめから選べます。書いた文章はここに残り、何度でも読めます。',
+  'readings.topic': 'トピック',
+  'readings.topicPlaceholder': '何について読みたいか(どの言語でも)',
+  'readings.write': '書く',
+  'readings.suggest': 'トピックを提案',
+  'readings.writing': '文章を書いています… 1分ほどかかることがあります。',
+  'readings.none': 'まだ文章がありません。',
+  'readings.delete': '「{title}」を削除',
+  'reading.all': '‹ すべての文章',
+  'reading.words': '覚える単語',
+  'reading.tapHint': '単語をタップ(スマホでは長押し)すると、意味を見て保存できます。',
+  'words.inReading': '文章',
 }
 
 export default ja

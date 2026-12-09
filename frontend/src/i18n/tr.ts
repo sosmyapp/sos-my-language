@@ -349,6 +349,19 @@ const tr: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · Orta üstü',
   'level.C1': 'C1 · İleri',
   'level.C2': 'C2 · Ustalık',
+  'nav.reading': 'Okuma',
+  'readings.intro': 'Seviyenize göre yazılmış {language} metinler; konuyu siz yazar ya da önerilerden seçersiniz. Her metin yeniden okumak için burada saklanır.',
+  'readings.topic': 'Konu',
+  'readings.topicPlaceholder': 'Ne hakkında okumak istersiniz (herhangi bir dilde)',
+  'readings.write': 'Yaz',
+  'readings.suggest': 'Konu öner',
+  'readings.writing': 'Metin yazılıyor… bir dakika kadar sürebilir.',
+  'readings.none': 'Henüz metin yok.',
+  'readings.delete': '“{title}” metnini sil',
+  'reading.all': '‹ Tüm metinler',
+  'reading.words': 'Öğrenilecek kelimeler',
+  'reading.tapHint': 'Anlamını görmek ve kaydetmek için bir kelimeye dokunun (telefonda basılı tutun).',
+  'words.inReading': 'Metinde',
 }
 
 export default tr

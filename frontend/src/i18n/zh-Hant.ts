@@ -340,6 +340,19 @@ const zhHant: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · 中高級',
   'level.C1': 'C1 · 高級',
   'level.C2': 'C2 · 精通',
+  'nav.reading': '閱讀',
+  'readings.intro': '依你的程度寫的{language}文章。主題可以自己寫，也可以從推薦中選。寫好的文章都保存在這裡，可以再讀。',
+  'readings.topic': '主題',
+  'readings.topicPlaceholder': '想讀什麼內容（任何語言都行）',
+  'readings.write': '寫一篇',
+  'readings.suggest': '推薦主題',
+  'readings.writing': '正在寫文章……可能需要一分鐘左右。',
+  'readings.none': '還沒有文章。',
+  'readings.delete': '刪除「{title}」',
+  'reading.all': '‹ 所有文章',
+  'reading.words': '要學的詞',
+  'reading.tapHint': '點一個詞（手機上長按）可以查看意思並儲存。',
+  'words.inReading': '文章中',
 }
 
 export default zhHant

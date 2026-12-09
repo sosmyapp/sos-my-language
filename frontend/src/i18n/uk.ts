@@ -350,6 +350,19 @@ const uk: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · Вищий за середній',
   'level.C1': 'C1 · Просунутий',
   'level.C2': 'C2 · Вільний',
+  'nav.reading': 'Читання',
+  'readings.intro': 'Тексти мовою «{language}», написані під ваш рівень, на тему, яку ви задасте або виберете. Кожен зберігається тут, щоб перечитати.',
+  'readings.topic': 'Тема',
+  'readings.topicPlaceholder': 'Про що почитати, будь-якою мовою',
+  'readings.write': 'Написати',
+  'readings.suggest': 'Запропонувати теми',
+  'readings.writing': 'Пишу текст… це може тривати до хвилини.',
+  'readings.none': 'Текстів ще немає.',
+  'readings.delete': 'Видалити «{title}»',
+  'reading.all': '‹ Усі тексти',
+  'reading.words': 'Слова для вивчення',
+  'reading.tapHint': 'Торкніться слова (на телефоні — утримуйте), щоб побачити значення і зберегти його.',
+  'words.inReading': 'У тексті',
 }
 
 export default uk

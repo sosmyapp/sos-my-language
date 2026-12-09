@@ -348,6 +348,19 @@ const hi: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · उच्च मध्यम',
   'level.C1': 'C1 · उन्नत',
   'level.C2': 'C2 · निपुण',
+  'nav.reading': 'पढ़ना',
+  'readings.intro': 'आपके स्तर पर लिखे {language} के पाठ, उस विषय पर जो आप लिखें या चुनें। हर पाठ यहाँ रखा जाता है ताकि आप उसे फिर से पढ़ सकें।',
+  'readings.topic': 'विषय',
+  'readings.topicPlaceholder': 'किस बारे में पढ़ना है (किसी भी भाषा में)',
+  'readings.write': 'लिखें',
+  'readings.suggest': 'विषय सुझाएँ',
+  'readings.writing': 'पाठ लिखा जा रहा है… इसमें एक मिनट तक लग सकता है।',
+  'readings.none': 'अभी कोई पाठ नहीं है।',
+  'readings.delete': '“{title}” हटाएँ',
+  'reading.all': '‹ सभी पाठ',
+  'reading.words': 'सीखने के शब्द',
+  'reading.tapHint': 'किसी शब्द पर टैप करें (फ़ोन पर दबाए रखें) ताकि उसका अर्थ देखें और सहेजें।',
+  'words.inReading': 'पाठ में',
 }
 
 export default hi

@@ -351,6 +351,19 @@ const pl: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · Wyższy średnio zaawansowany',
   'level.C1': 'C1 · Zaawansowany',
   'level.C2': 'C2 · Biegły',
+  'nav.reading': 'Czytanie',
+  'readings.intro': 'Teksty w języku: {language}, pisane na Twoim poziomie, na temat, który podasz lub wybierzesz. Każdy zostaje tutaj, by przeczytać go ponownie.',
+  'readings.topic': 'Temat',
+  'readings.topicPlaceholder': 'O czym chcesz czytać, w dowolnym języku',
+  'readings.write': 'Napisz',
+  'readings.suggest': 'Zaproponuj tematy',
+  'readings.writing': 'Piszę tekst… może to potrwać do minuty.',
+  'readings.none': 'Nie ma jeszcze tekstów.',
+  'readings.delete': 'Usuń „{title}”',
+  'reading.all': '‹ Wszystkie teksty',
+  'reading.words': 'Słowa do nauki',
+  'reading.tapHint': 'Stuknij słowo (lub przytrzymaj je na telefonie), aby zobaczyć, co znaczy, i je zapisać.',
+  'words.inReading': 'W tekście',
 }
 
 export default pl

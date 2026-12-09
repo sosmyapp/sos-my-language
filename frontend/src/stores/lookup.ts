@@ -13,8 +13,9 @@ export interface Place {
 
 /** What the sentence of a tapped word is part of, which a word saved from it leads back to. */
 export interface From {
-  // The sentence of a saved video it is in.
+  // The sentence of a saved video it is in, or of a reading.
   line?: number
+  readingLine?: number
 }
 
 export interface Tapped extends From {
@@ -64,7 +65,8 @@ export const useLookupStore = defineStore('lookup', () => {
     saveError.value = ''
     try {
       if (word.saved === null) {
-        const saved = await api<SavedWord>('/words', { method: 'POST', json: { word: at.word, sentence: at.sentence, line: at.line } })
+        const json = { word: at.word, sentence: at.sentence, line: at.line, reading_line: at.readingLine }
+        const saved = await api<SavedWord>('/words', { method: 'POST', json })
         word.saved = saved.id
       } else {
         await api(`/words/${word.saved}`, { method: 'DELETE' })

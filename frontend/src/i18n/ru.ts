@@ -348,6 +348,19 @@ const ru: Record<keyof typeof en, string> = {
   'level.B2': 'B2 · Выше среднего',
   'level.C1': 'C1 · Продвинутый',
   'level.C2': 'C2 · Свободный',
+  'nav.reading': 'Чтение',
+  'readings.intro': 'Тексты на языке «{language}», написанные под ваш уровень, на тему, которую вы зададите или выберете. Каждый сохраняется здесь, чтобы перечитать.',
+  'readings.topic': 'Тема',
+  'readings.topicPlaceholder': 'О чём почитать, на любом языке',
+  'readings.write': 'Написать',
+  'readings.suggest': 'Предложить темы',
+  'readings.writing': 'Пишу текст… это может занять до минуты.',
+  'readings.none': 'Текстов пока нет.',
+  'readings.delete': 'Удалить «{title}»',
+  'reading.all': '‹ Все тексты',
+  'reading.words': 'Слова для изучения',
+  'reading.tapHint': 'Нажмите на слово (на телефоне — удерживайте), чтобы увидеть значение и сохранить его.',
+  'words.inReading': 'В тексте',
 }
 
 export default ru

@@ -3,15 +3,17 @@ import { computed } from 'vue'
 import { t } from '../i18n'
 import { isLongPress } from '../press'
 import { useLookupStore } from '../stores/lookup'
-import { findWord, splitWords } from '../words'
+import { findWord, findWords, splitWords } from '../words'
 
 // A sentence in the language being learned whose words the learner can tap to see what they mean.
 // `mark` is a word of it shown in the accent color: the one saved from it. `line` is the id of the
-// sentence when it is one of a saved video, which a word saved from it leads back to.
-const props = defineProps<{ text: string; mark?: string; line?: number }>()
+// sentence when it is one of a saved video, and `readingLine` when it is one of a reading, which a
+// word saved from it leads back to. `learn` are words of it worth learning, which are underlined.
+const props = defineProps<{ text: string; mark?: string; line?: number; readingLine?: number; learn?: string[] }>()
 const lookup = useLookupStore()
 const pieces = computed(() => splitWords(props.text))
 const marked = computed(() => (props.mark ? findWord(pieces.value, props.mark) : -1))
+const toLearn = computed(() => findWords(pieces.value, props.learn ?? []))
 // The tapped word, by its place among the pieces, while its explanation is open.
 const tapped = computed(() => (lookup.tapped?.sentence === props.text ? lookup.tapped.piece : null))
 
@@ -20,7 +22,7 @@ function tap(event: MouseEvent, piece: number) {
   event.stopPropagation()
   if (tapped.value === piece) return lookup.close()
   const { left, right, top, bottom } = (event.currentTarget as HTMLElement).getBoundingClientRect()
-  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece, { line: props.line })
+  void lookup.lookUp(pieces.value[piece].text, props.text, { left, right, top, bottom }, piece, { line: props.line, readingLine: props.readingLine })
 }
 
 // A finger held on a word looks it up as well: no click follows a long press.
@@ -39,7 +41,11 @@ function hold(event: MouseEvent, piece: number) {
         type="button"
         data-lookup
         class="cursor-pointer pointer-coarse:select-none rounded-sm decoration-current/30 decoration-dotted underline-offset-4 hover:bg-primary/15 hover:underline"
-        :class="[tapped === i ? 'bg-primary/20' : '', marked === i ? 'font-semibold text-primary' : '']"
+        :class="[
+          tapped === i ? 'bg-primary/20' : '',
+          marked === i ? 'font-semibold text-primary' : '',
+          toLearn.has(i) ? 'underline decoration-secondary! decoration-solid! decoration-2' : '',
+        ]"
         :aria-label="t('lookup.word', { word: piece.text })"
         :aria-expanded="tapped === i"
         @click="tap($event, i)"

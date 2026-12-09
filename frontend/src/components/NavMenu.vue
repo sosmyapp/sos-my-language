@@ -9,6 +9,7 @@ const LINKS = [
   { to: '/', text: 'nav.conversation' },
   { to: '/patterns', text: 'nav.patterns' },
   { to: '/videos', text: 'nav.videos' },
+  { to: '/readings', text: 'nav.reading' },
   { to: '/corrections', text: 'nav.corrections' },
   { to: '/words', text: 'nav.words' },
   { to: '/history', text: 'nav.history' },

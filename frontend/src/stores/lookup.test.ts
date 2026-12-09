@@ -113,6 +113,22 @@ describe('lookup', () => {
     })
   })
 
+  it('saves a word found in a reading with the sentence of the reading it is in', async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify(CORTEX)))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ id: 7, headword: 'cortex' }), { status: 201 }))
+    vi.stubGlobal('fetch', fetch)
+    const store = useLookupStore()
+    await store.lookUp('cortex', SENTENCE, AT, 3, { readingLine: 21 })
+    await store.toggleSaved()
+    expect(JSON.parse((fetch.mock.calls[1] as unknown as [string, RequestInit])[1].body as string)).toEqual({
+      word: 'cortex',
+      sentence: SENTENCE,
+      reading_line: 21,
+    })
+  })
+
   it('takes a saved word off the list', async () => {
     const fetch = vi
       .fn()
