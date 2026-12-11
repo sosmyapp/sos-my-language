@@ -333,8 +333,10 @@ search asks the LLM up to seven times and takes about ten seconds.
 The Reading page has the LLM write a text in the language you practise, on a topic you type (in
 any language) at a CEFR level. The level starts as the one set under Settings, "Your level",
 which is kept for each language, and can be changed for each text. "Suggest topics" asks for
-five topics that suit the level, in your own language and unlike those you have read about;
-choose one, or type your own.
+five topics that suit the level, taken from what the reading texts of the language's exam of
+that level are often about (at German B1: everyday mishaps, the environment, tourism, learning
+languages, ...), in your own language and unlike those you have read about; choose one, or type
+your own.
 
 What a text of each level is like is taken from the reading texts of the exams of the language
 practised, as their sample papers show them: the Goethe-Zertifikat for German, Cambridge English
@@ -347,13 +349,14 @@ without a dictionary, in the words and grammar of the level and below, and simpl
 harder when in doubt. The lengths are those of an exam's main texts, shortened where a paper's
 texts are very long (English from B2) and lengthened where they are very short (Korean, whose
 texts are a few sentences). A language without a guide of its own uses one taken from the German
-exams. The kind of text is taken in turn from a list (a short story, a news article, an email,
-a dialogue, a blog post, instructions, an opinion piece, a diary entry, an interview, a
-description), and with each text the LLM picks 8 to 12 words or phrases of it that a learner at
+exams. The kind of text is taken in turn from those of the exam of the level (at German A2: an
+email to a friend, a newspaper article about a person, an information board, adverts, a blog
+post about a trip; at B2: posts in a forum, a magazine article, ...), and with each text the LLM picks 8 to 12 words or phrases of it that a learner at
 that level should learn. They are listed above the text and underlined in it. The words picked
 for the last ten texts are sent with the next request, so that it picks others: reading after
-reading brings new words. No published word list of a level is used; most of them may not be
-copied.
+reading brings new words. No published word list of a level is copied (most of them may not
+be): the prompt names the exam's list and its size (about 1300 words for the Goethe A2) and
+leaves the words to the LLM's knowledge of it.
 
 Every text is kept with its title, topic, and level, sentence by sentence, and listed newest
 first. Tap a word (or hold it on a phone) to see what it means and save it, as anywhere else; a

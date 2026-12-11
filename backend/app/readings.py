@@ -6,7 +6,7 @@ not asked for again, so that reading after reading brings other words."""
 import json
 from typing import Annotated, Literal
 
-from .db import CATEGORIES, current_language, get_connection
+from .db import current_language, get_connection
 from .llm import LLMError, complete, parse_json_reply
 from .settings import feedback_language
 from .web import APIRouter, BaseModel, Field, HTTPException, Response, StringConstraints
@@ -89,9 +89,9 @@ Reply with a single JSON object matching this schema, and nothing else:
 SUGGEST_PROMPT = """\
 You are a teacher of {target} who suggests what a learner could read about. Suggest 5 topics
 for short texts in {target} that suit a learner at CEFR level {level}: topics whose words and
-ideas they can handle at that level and that are worth learning the words of. Make them
-different from each other, from different areas of life such as {areas}, and from the topics
-the learner read about before.
+ideas they can handle at that level and that are worth learning the words of. Take them from
+what the reading texts of the {target} exam of the level are often about: {areas}. Make them
+different from each other and from the topics the learner read about before.
 
 Write each topic as a short phrase of at most 8 words in {language}, the learner's own language.
 
@@ -175,7 +175,7 @@ def suggest_topics(body: ForLevel) -> Suggestions:
             SUGGEST_PROMPT.format(
                 target=current_language().name,
                 level=body.level,
-                areas=", ".join(category.lower() for category in CATEGORIES),
+                areas=", ".join(current_language().reading_levels[body.level].topics),
                 language=feedback_language(),
                 schema=Suggestions.model_json_schema(),
             ),
