@@ -8,6 +8,8 @@ from .conversation import Correction, Message, TutorReply, tutor_reply
 from .db import current_language, get_connection
 from .llm import LLMError
 from .review import Review, write_review
+from .languages.base import Card
+from .settings import learner_level
 from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
 router = APIRouter(prefix="/api")
@@ -43,6 +45,8 @@ class Conversation(BaseModel):
     review: Review | None = None
     # What the two know besides the situation, for a topic made from a text; None otherwise.
     background: str | None = None
+    # The CEFR level it is held at; None for one held slightly above the learner.
+    level: str | None = None
 
     def setting(self) -> str:
         """The situation as the tutor is told it, with the background when there is one."""
@@ -64,6 +68,8 @@ class ConversationSummary(BaseModel):
 
 class StartRequest(BaseModel):
     topic_id: int
+    # The CEFR level to hold it at; the learner's level when left out.
+    level: Literal["A1", "A2", "B1", "B2", "C1", "C2"] | None = None
 
 
 class SayRequest(BaseModel):
@@ -118,6 +124,19 @@ def list_conversations() -> list[ConversationSummary]:
     return [ConversationSummary(**dict(row)) for row in rows]
 
 
+CARDS = {
+    "scene": "The learner's card shows a picture (they see it described in their own language):",
+    "data": "The learner's card shows these figures:",
+    "text": "The learner's card has this text to read:",
+    "points": "The learner's card has these points:",
+}
+
+
+def _card(card: Card) -> str:
+    """What a card of the exam shows, as the tutor is told it."""
+    return "\n".join([CARDS[card.kind], *(f"- {line}" for line in card.lines)])
+
+
 @router.post("/conversations", response_model=Conversation, status_code=201)
 def start_conversation(body: StartRequest) -> Conversation:
     """Start a conversation on a topic; the topic's opening line is its first message."""
@@ -127,13 +146,28 @@ def start_conversation(body: StartRequest) -> Conversation:
         ).fetchone()
         if topic is None:
             raise HTTPException(status_code=404, detail="Topic not found")
+        level = body.level or learner_level() or None
+        # A task of the exam opens with its line at the level, as the topics list it, and the
+        # tutor is told what the card of the task shows the learner.
+        speaking = current_language().speaking_levels.get(level) if level else None
+        task = speaking.tasks.get(topic["title"]) if speaking else None
+        opener = task.opener if task else topic["opener"]
+        background = "\n\n".join(filter(None, [topic["background"], _card(task.card) if task and task.card else None]))
         created = conn.execute(
-            "INSERT INTO conversations (target, topic_id, title, situation, background) VALUES (?, ?, ?, ?, ?)",
-            (topic["target"], body.topic_id, topic["title"], topic["situation"], topic["background"]),
+            "INSERT INTO conversations (target, topic_id, title, situation, background, level)"
+            " VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                topic["target"],
+                body.topic_id,
+                topic["title"],
+                topic["situation"],
+                background or None,
+                level,
+            ),
         )
         conn.execute(
             "INSERT INTO messages (conversation_id, role, text) VALUES (?, 'tutor', ?)",
-            (created.lastrowid, topic["opener"]),
+            (created.lastrowid, opener),
         )
         return _load(conn, created.lastrowid)
 
@@ -189,7 +223,9 @@ def reply(conversation_id: int) -> TutorReply:
     if saved.messages[-1].role != "learner":
         raise HTTPException(status_code=409, detail="There is nothing new to reply to.")
     try:
-        result = tutor_reply(saved.setting(), [Message(role=m.role, text=m.text) for m in saved.messages])
+        result = tutor_reply(
+            saved.setting(), [Message(role=m.role, text=m.text) for m in saved.messages], saved.level
+        )
     except LLMError as e:
         raise HTTPException(status_code=502, detail=str(e)) from e
     fix = result.correction

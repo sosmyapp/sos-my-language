@@ -27,6 +27,12 @@ const vi: Record<keyof typeof en, string> = {
   'common.sentences': '{n} câu',
   'common.pickTopic': 'Chọn chủ đề',
   'common.levels': 'Trình độ',
+  'exam.scene': 'Cảnh',
+  'exam.data': 'Số liệu',
+  'exam.text': 'Bài đọc',
+  'exam.points': 'Thẻ',
+  'exam.seconds': '{n} giây',
+  'exam.minutes': '{n} phút',
   'common.adding': 'Đang thêm…',
 
   'nav.conversation': 'Trò chuyện',

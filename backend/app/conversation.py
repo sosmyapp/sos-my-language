@@ -43,7 +43,7 @@ similar-sounding word would) as the learner's mistake.
 
 reply: stay in the situation and respond to what the learner just said, then keep the
 conversation going, usually with one question.{address} Keep it easy to follow by ear: one or two
-short sentences in natural, everyday {target} at a level slightly above the learner's.
+short sentences in natural, everyday {target} {level}
 Plain text only, with no formatting, because it is read aloud to the learner as-is. Do not
 correct the learner here.
 
@@ -77,10 +77,25 @@ def alike(words: list[str], other: list[str]) -> bool:
     return "".join(words) == "".join(other)
 
 
-def tutor_reply(situation: str, messages: list[Message]) -> TutorReply:
-    """Return the tutor's next line and a correction for the learner's latest message."""
+# How the tutor speaks in a conversation held at no level.
+ABOVE = "at a level slightly above the learner's."
+
+
+def _at(level: str) -> str:
+    """How the tutor speaks at a level: as the examiner of the speaking part of the exam of it."""
+    return (
+        f"at CEFR level {level}: words and grammar of {level} and below, so that a learner at "
+        f"{level} follows by ear.\n\n{current_language().speaking_levels[level].guide}\nWhere the "
+        "situation is a task of that exam, hold it as the exam does; otherwise only speak at the level.\n"
+    )
+
+
+def tutor_reply(situation: str, messages: list[Message], level: str | None = None) -> TutorReply:
+    """Return the tutor's next line and a correction for the learner's latest message; at a CEFR
+    level, the tutor speaks as the examiner of the speaking part of the exam of the level does."""
     target, language = current_language(), feedback_language()
     system = SYSTEM_PROMPT.format(
+        level=_at(level) if level else ABOVE,
         situation=situation,
         target=target.name,
         # The languages that have no rule for it leave no gap in the sentence.

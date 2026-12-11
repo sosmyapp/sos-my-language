@@ -1,9 +1,9 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Topic } from '../types'
+import type { ExamTask, Topic } from '../types'
 import { usePracticeStore } from './practice'
 
-const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null }
+const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null, levels: [], tasks: {} }
 const CORRECTION = { original: 'I go', improved: 'I went', explanation: 'Past tense.' }
 const AUDIO = new Blob(['audio'])
 
@@ -64,6 +64,44 @@ describe('practice', () => {
       delivery: { clarity: 80, unclear_words: ['beach'], words_per_minute: null },
     })
     expect(store.phase).toBe('idle')
+  })
+
+  it('starts a conversation at the level a task of the exam was chosen at', async () => {
+    const backend = fakeBackend({
+      '/transcribe': [200, heard('Hello.')],
+      '/conversations/7/reply': [200, { reply: 'Fine.', correction: null }],
+    })
+    const store = usePracticeStore()
+    store.begin({ ...TOPIC, category: 'Exam', levels: ['A2', 'B1'] }, 'B1')
+    expect(store.level).toBe('B1')
+    await store.say(AUDIO)
+    expect(backend.sent['/conversations']).toEqual({ topic_id: 1, level: 'B1' })
+  })
+
+  const task = (opener: string, card: ExamTask['card'] = null): ExamTask => ({ exam: 'B1 Preliminary', part: 'Part 2', seconds: 60, opener, card })
+  const EXAM_TOPIC: Topic = {
+    ...TOPIC,
+    category: 'Exam',
+    levels: ['A2', 'B1'],
+    tasks: { A2: task('Easy?'), B1: task('Harder?', { kind: 'points', lines: ['Ideas', 'a gym'] }) },
+  }
+
+  it('opens a task of the exam with its line at the level chosen, and shows its card', () => {
+    const store = usePracticeStore()
+    store.begin(EXAM_TOPIC, 'B1')
+    expect(store.messages).toEqual([{ role: 'tutor', text: 'Harder?' }])
+    expect(store.card).toEqual({ kind: 'points', lines: ['Ideas', 'a gym'] })
+    store.begin(TOPIC)
+    expect(store.card).toBeNull()
+  })
+
+  it('shows the scene of a card in the learner’s own language once it is written', async () => {
+    const { sent } = fakeBackend({ '/topics/scene': [200, { lines: ['공원'] }] })
+    const store = usePracticeStore()
+    store.begin({ ...EXAM_TOPIC, tasks: { B1: task('Look.', { kind: 'scene', lines: ['A park'] }) } }, 'B1')
+    expect(store.card?.lines).toEqual(['A park'])
+    await vi.waitFor(() => expect(store.card?.lines).toEqual(['공원']))
+    expect(sent['/topics/scene']).toEqual({ lines: ['A park'] })
   })
 
   it('asks to try again when no speech was recognized', async () => {

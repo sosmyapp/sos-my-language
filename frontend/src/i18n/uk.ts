@@ -29,6 +29,12 @@ const uk: Record<keyof typeof en, string> = {
   'common.sentences': 'Речень: {n}',
   'common.pickTopic': 'Обрати тему',
   'common.levels': 'Рівні',
+  'exam.scene': 'Сцена',
+  'exam.data': 'Дані',
+  'exam.text': 'Текст',
+  'exam.points': 'Картка',
+  'exam.seconds': '{n} с',
+  'exam.minutes': '{n} хв',
   'common.adding': 'Додаємо…',
 
   'nav.conversation': 'Розмова',

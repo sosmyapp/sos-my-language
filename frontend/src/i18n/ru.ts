@@ -29,6 +29,12 @@ const ru: Record<keyof typeof en, string> = {
   'common.sentences': 'Предложений: {n}',
   'common.pickTopic': 'Выбрать тему',
   'common.levels': 'Уровни',
+  'exam.scene': 'Сцена',
+  'exam.data': 'Данные',
+  'exam.text': 'Текст',
+  'exam.points': 'Карточка',
+  'exam.seconds': '{n} с',
+  'exam.minutes': '{n} мин',
   'common.adding': 'Добавляем…',
 
   'nav.conversation': 'Разговор',

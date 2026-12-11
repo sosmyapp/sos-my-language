@@ -159,6 +159,50 @@ READING_LEVELS = MappingProxyType(
 
 
 @dataclass(frozen=True)
+class Card:
+    """What the exam shows the learner for a task, shown next to the conversation."""
+
+    # "scene": what a picture shows, in English, to be shown in the learner's own language, so
+    # that the words for it are theirs to find; "data": a caption, then rows of "label | value";
+    # "text": the paragraphs of a text to read; "points": a heading, then the points under it.
+    # All but a scene are in the language being practised, as the exam prints them.
+    kind: str
+    lines: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ExamTask:
+    """A task of the speaking part of the exam at a level."""
+
+    # The part of the exam, as the exam names it ("Part 2", "Teil 1", "Tarea 3").
+    part: str
+    # The examiner's first line, on a theme the exam of the level would give.
+    opener: str
+    # How long the learner speaks in it, where the exam's own papers say; 0 where they do not.
+    seconds: int = 0
+    # What the exam shows the learner for it, if anything.
+    card: Card | None = None
+
+
+@dataclass(frozen=True)
+class SpeakingLevel:
+    """How the speaking part of the language's exam of a level goes, so that a conversation at
+    the level, and later a mock exam, is held as it is."""
+
+    # The exam of the level, by its own name ("Cambridge English B2 First").
+    exam: str
+    # Told to the tutor: the exam and its parts at the level, how the examiner speaks, and what
+    # the learner is expected to say.
+    guide: str
+    # The exam's tasks at the level, by titles of `db.EXAM_TASKS`, in the order of its parts.
+    tasks: Mapping[str, ExamTask]
+
+    @property
+    def openers(self) -> dict[str, str]:
+        return {title: task.opener for title, task in self.tasks.items()}
+
+
+@dataclass(frozen=True)
 class Pattern:
     id: str
     level: str
@@ -231,6 +275,8 @@ class Language:
     # What a drill's sentence is shown as when the learner's own language is this one: an
     # instruction, since there is nothing to translate from.
     instruction_example: str
+    # How the speaking part of the language's exam goes at each level.
+    speaking_levels: Mapping[str, SpeakingLevel]
     # How the partner addresses the learner, where the language makes a difference of it: in a
     # conversation, in the first line of the learner's own topic, and in that of a text's topic.
     # Whether the spaces between words can be taken from what speech recognition writes. Where

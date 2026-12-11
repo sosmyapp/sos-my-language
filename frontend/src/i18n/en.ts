@@ -25,6 +25,12 @@ export default {
   'common.sentences': '{n} sentence | {n} sentences',
   'common.pickTopic': 'Pick a topic',
   'common.levels': 'Levels',
+  'exam.scene': 'Scene',
+  'exam.data': 'Figures',
+  'exam.text': 'Text',
+  'exam.points': 'Card',
+  'exam.seconds': '{n} sec',
+  'exam.minutes': '{n} min',
   'common.adding': 'Adding…',
 
   'nav.conversation': 'Conversation',

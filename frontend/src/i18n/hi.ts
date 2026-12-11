@@ -29,6 +29,12 @@ const hi: Record<keyof typeof en, string> = {
   'common.sentences': '{n} वाक्य',
   'common.pickTopic': 'टॉपिक चुनें',
   'common.levels': 'लेवल',
+  'exam.scene': 'दृश्य',
+  'exam.data': 'आँकड़े',
+  'exam.text': 'लेख',
+  'exam.points': 'कार्ड',
+  'exam.seconds': '{n} सेकंड',
+  'exam.minutes': '{n} मिनट',
   'common.adding': 'जोड़ा जा रहा है…',
 
   'nav.conversation': 'बातचीत',

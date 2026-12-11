@@ -4,6 +4,8 @@ from ..base import Language, piper
 from .openers import OPENERS
 from .patterns import PATTERNS
 from .reading import READING_LEVELS
+from .speaking import OPENERS as EXAM_OPENERS
+from .speaking import SPEAKING_LEVELS
 
 # Words are compared with "ß" spelled "ss", so "dreißig" is listed as "dreissig".
 NUMBERS = dict(
@@ -51,7 +53,7 @@ GERMAN = Language(
         piper("de_DE-pavoque-low", "Pavoque · male", 63_104_526 + 4_158),
     ),
     sample="Hallo! Schön, dich zu sehen. Wie war deine Woche bisher?",
-    openers=OPENERS,
+    openers={**OPENERS, **EXAM_OPENERS},
     patterns=PATTERNS,
     pattern_slots='"+ infinitive", "+ past participle", "+ noun", "+ dative", "verb at the end", or "…"',
     pattern_example=(
@@ -65,4 +67,5 @@ GERMAN = Language(
     opener_address='Use "du" or "Sie" as the situation calls for.',
     text_address='Say "du" to the learner.',
     reading_levels=READING_LEVELS,
+    speaking_levels=SPEAKING_LEVELS,
 )

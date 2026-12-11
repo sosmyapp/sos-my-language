@@ -28,6 +28,12 @@ const id: Record<keyof typeof en, string> = {
   'common.sentences': '{n} kalimat',
   'common.pickTopic': 'Pilih topik',
   'common.levels': 'Level',
+  'exam.scene': 'Adegan',
+  'exam.data': 'Data',
+  'exam.text': 'Teks',
+  'exam.points': 'Kartu',
+  'exam.seconds': '{n} dtk',
+  'exam.minutes': '{n} mnt',
   'common.adding': 'Menambahkan…',
 
   'nav.conversation': 'Percakapan',

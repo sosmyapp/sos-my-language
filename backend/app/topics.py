@@ -4,6 +4,7 @@ import sqlite3
 from typing import Annotated
 
 from .db import CATEGORIES, current_language, get_connection
+from .settings import feedback_language
 from .llm import LLMError, complete, parse_json_reply
 from .page_text import MAX_SOURCE, MIN_SOURCE, page_text
 from .web import APIRouter, BaseModel, Field, HTTPException, model_validator, Response, StringConstraints
@@ -11,6 +12,23 @@ from .web import APIRouter, BaseModel, Field, HTTPException, model_validator, Re
 router = APIRouter(prefix="/api")
 
 Typed = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class CardShown(BaseModel):
+    """What the exam shows the learner for a task (`languages.base.Card`)."""
+
+    kind: str
+    lines: list[str]
+
+
+class ExamTaskShown(BaseModel):
+    """A task of the exam at a level (`languages.base.ExamTask`), with the exam's name."""
+
+    exam: str
+    part: str
+    seconds: int
+    opener: str
+    card: CardShown | None = None
 
 
 class Topic(BaseModel):
@@ -26,6 +44,25 @@ class Topic(BaseModel):
     # What the tutor knows besides the situation: the summary of the text the topic was made
     # from. None for every other topic.
     background: str | None = None
+    # For a task of the speaking part of the language's exam: the levels the exam asks it at.
+    # Empty for every other topic.
+    levels: list[str] = []
+    # How the task goes at each of those levels; empty for every other topic.
+    tasks: dict[str, ExamTaskShown] = {}
+
+
+def _tasks(title: str, category: str | None) -> dict[str, ExamTaskShown]:
+    """How a task of the exam goes at each level the exam asks it at, from A1 up."""
+    if category != "Exam":
+        return {}
+    shown = {}
+    for level, speaking in current_language().speaking_levels.items():
+        task = speaking.tasks.get(title)
+        if task is None:
+            continue
+        card = CardShown(kind=task.card.kind, lines=list(task.card.lines)) if task.card else None
+        shown[level] = ExamTaskShown(exam=speaking.exam, part=task.part, seconds=task.seconds, opener=task.opener, card=card)
+    return shown
 
 
 class NewTopic(BaseModel):
@@ -153,7 +190,10 @@ def list_topics() -> list[Topic]:
             "SELECT id, title, situation, opener, custom, category, background FROM topics WHERE target = ? ORDER BY id",
             (current_language().code,),
         ).fetchall()
-    topics = [Topic(**dict(row)) for row in rows]
+    topics = []
+    for row in rows:
+        tasks = _tasks(row["title"], row["category"])
+        topics.append(Topic(**dict(row), levels=list(tasks), tasks=tasks))
     place = {category: i for i, category in enumerate(CATEGORIES)}
     return sorted(topics, key=lambda t: (t.custom, place.get(t.category, len(place)), t.id))
 
@@ -212,3 +252,46 @@ def delete_topic(topic_id: int) -> Response:
             raise HTTPException(status_code=403, detail="A built-in topic cannot be removed.")
         conn.execute("DELETE FROM topics WHERE id = ?", (topic_id,))
     return Response(status_code=204)
+
+
+class Scene(BaseModel):
+    lines: list[Annotated[str, StringConstraints(max_length=300)]] = Field(max_length=12)
+
+
+SCENE_PROMPT = """\
+You get the lines that say what a picture in a {target} speaking exam shows. Translate them into
+{language}, the learner's own language: the learner sees the picture in their own words and has
+to find the {target} words for it themselves. Keep each line as short as it is, and keep their
+number and their order.
+
+Reply with a single JSON object matching this schema, and nothing else:
+{schema}"""
+
+# A scene once written in a language, kept while the app runs: the same card is opened again.
+_scenes: dict[tuple[str, tuple[str, ...]], list[str]] = {}
+
+
+@router.post("/topics/scene", response_model=Scene)
+def scene_in_own_language(body: Scene) -> Scene:
+    """What the picture of a task of the exam shows, in the learner's own language. As it came
+    when that is English, or when it cannot be written again."""
+    language = feedback_language()
+    if not body.lines or language.strip().lower() == "english":
+        return body
+    key = (language, tuple(body.lines))
+    if key not in _scenes:
+        try:
+            reply = complete(
+                SCENE_PROMPT.format(target=current_language().name, language=language, schema=Scene.model_json_schema()),
+                "\n".join(body.lines),
+                max_tokens=1000,
+                response_format={"type": "json_object"},
+                reasoning_effort="low",
+            )
+            lines = [line.strip() for line in parse_json_reply(reply, Scene).lines]
+        except LLMError:
+            return body
+        if len(lines) != len(body.lines) or not all(lines):
+            return body
+        _scenes[key] = lines
+    return Scene(lines=_scenes[key])

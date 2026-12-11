@@ -28,6 +28,12 @@ const bn: Record<keyof typeof en, string> = {
   'common.sentences': '{n}টি বাক্য',
   'common.pickTopic': 'বিষয় বেছে নিন',
   'common.levels': 'লেভেল',
+  'exam.scene': 'দৃশ্য',
+  'exam.data': 'তথ্য',
+  'exam.text': 'লেখা',
+  'exam.points': 'কার্ড',
+  'exam.seconds': '{n} সেকেন্ড',
+  'exam.minutes': '{n} মিনিট',
   'common.adding': 'যোগ করা হচ্ছে…',
 
   'nav.conversation': 'কথোপকথন',

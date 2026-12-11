@@ -27,6 +27,12 @@ const de: Record<keyof typeof en, string> = {
   'common.sentences': '{n} Satz | {n} Sätze',
   'common.pickTopic': 'Thema wählen',
   'common.levels': 'Niveaus',
+  'exam.scene': 'Szene',
+  'exam.data': 'Zahlen',
+  'exam.text': 'Text',
+  'exam.points': 'Karte',
+  'exam.seconds': '{n} Sek.',
+  'exam.minutes': '{n} Min.',
   'common.adding': 'Wird hinzugefügt…',
 
   'nav.conversation': 'Gespräch',

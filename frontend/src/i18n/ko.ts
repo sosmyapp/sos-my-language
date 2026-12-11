@@ -27,6 +27,12 @@ const ko: Record<keyof typeof en, string> = {
   'common.sentences': '문장 {n}개',
   'common.pickTopic': '주제 고르기',
   'common.levels': '레벨',
+  'exam.scene': '장면',
+  'exam.data': '자료',
+  'exam.text': '지문',
+  'exam.points': '카드',
+  'exam.seconds': '{n}초',
+  'exam.minutes': '{n}분',
   'common.adding': '추가하는 중…',
 
   'nav.conversation': '대화',

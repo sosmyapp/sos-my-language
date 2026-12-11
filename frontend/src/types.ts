@@ -10,6 +10,30 @@ export interface Topic {
   category: string | null
   /** For a topic made from a text: the summary of it that the partner knows. Null otherwise. */
   background: string | null
+  /** For a task of the speaking part of the language's exam: the levels the exam asks it at. */
+  levels: string[]
+  /** How it goes at each of those levels; empty for every other topic. */
+  tasks: Record<string, ExamTask>
+}
+
+/** What the exam shows the learner for a task: what a picture shows (in the learner's own
+ * language), figures (a caption, then rows of "label | value"), a text to read, or points under a
+ * heading. */
+export interface Card {
+  kind: 'scene' | 'data' | 'text' | 'points'
+  lines: string[]
+}
+
+/** A task of the speaking part of the exam at a level. */
+export interface ExamTask {
+  /** The exam of the level, by its own name. */
+  exam: string
+  /** The part of the exam, as the exam names it ("Part 2", "Teil 1"). */
+  part: string
+  /** How long the learner speaks in it; 0 where the exam does not say. */
+  seconds: number
+  opener: string
+  card: Card | null
 }
 
 /** How a line was spoken, measured from the audio by the local Whisper model. */

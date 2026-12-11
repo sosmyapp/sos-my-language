@@ -23,7 +23,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **Corrections as you go**: after each thing you say, the most valuable fix is shown with the better sentence and why, and you can hear the better sentence.
 - **How clearly you spoke**: each line shows a clarity score, the words that were hard to recognize, and your pace.
 - **A summary at the end**: wrap a conversation up to see how it went: what you did well, what to work on next, and a few expressions worth trying next time.
-- **40 topics in 9 categories**: everyday chat, work, school, shopping, food, travel, services, home, and giving your opinion.
+- **53 topics in 10 categories**: everyday chat, work, school, shopping, food, travel, services, home, giving your opinion, and exam practice: the tasks of the speaking part of the language's exam (Goethe, Cambridge, DELE, ТРКИ, TOPIK), level by level.
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type or pick from suggestions. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
@@ -208,6 +208,20 @@ Each topic sets a situation (small talk, ordering at a café, a meeting at work,
 opening line. The home page shows the built-in topics one category at a time; the ones under
 Opinions have no role to play and ask you to talk at more length about what you think. After each thing you say, the LLM gets the conversation so far and returns your
 partner's next line together with at most one correction of what you just said.
+
+Under Exam are the tasks of the speaking part of the language's exam (Goethe-Zertifikat,
+Cambridge English, DELE, ТРКИ, TOPIK): questions about you, planning something together, a short
+talk, a discussion, explaining data, and others. They are shown one level at a time, at your
+level to begin with, and only those the exam of that level asks for (in German, planning
+something together at A2 and B1). A conversation is held at the level it was started at: your
+partner speaks as the examiner of that exam does, with the words and grammar of the level, and
+holds the task as the exam does (`speaking.py` of each language). Each task names the exam, its
+part, and how long you speak in it, where the exam's papers say, and shows its first line. What
+the exam shows you is on a card next to the conversation: a scene in your own language (so the
+words for it are yours to find), figures, a short text, or the points to talk about, in the
+language you practise. Every other conversation is
+held at your level when you gave one in Settings, and slightly above you when you did not. The
+same description of each exam is meant for a mock exam later.
 
 Besides the built-in topics you can add your own on the home page: a title and the situation
 (who your partner is and what you talk about, in any language). Your partner's first line can be
@@ -534,8 +548,9 @@ Everything that differs from one language to the next is in one place,
    subtitle codes, its abbreviations, how short forms and number words are heard
    (`spell_out`, `numbers`), its voices (Kokoro, Piper, or Supertonic), the opening line of each built-in topic
    (`openers.py`), its sentence patterns by level (`patterns.py`), what a text to read is like at each
-   level, from the reading texts of the language's exams (`reading.py`), and the examples its
-   prompts use.
+   level, from the reading texts of the language's exams (`reading.py`), how the speaking part of
+   its exam goes at each level and the opening line of each of its tasks (`speaking.py`), and the
+   examples its prompts use.
 2. List it in `backend/app/languages/__init__.py`.
 3. Run `cd backend && uv run pytest`: `tests/test_languages.py` checks every listed language for
    what is missing (an opening line for each topic, patterns at every level, a text to read at
