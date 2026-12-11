@@ -57,7 +57,7 @@ SPEAKING_LEVELS = {
         {
             "Negotiating a decision": "En muchas ciudades los jóvenes no encuentran vivienda. Se proponen alquileres públicos más baratos, ayudas a los jóvenes y limitar los pisos turísticos. ¿Qué ventajas e inconvenientes ve en cada propuesta?",
             "Describing a picture": "En la foto, varias personas trabajan juntas en una oficina con mucho ruido. Imagine la situación: ¿qué ha pasado y cómo se sienten? ¿Le ha pasado algo así a usted?",
-            "Explaining data": "Según una encuesta, el 45 % de los españoles teletrabaja al menos un día a la semana, y el 70 % dice que no quiere volver a la oficina todos los días. ¿Qué le parecen estos datos?",
+            "Explaining data": "Imagine una encuesta en una gran empresa: el 45 % de los empleados teletrabaja al menos un día a la semana, y el 70 % no quiere volver a la oficina todos los días. ¿Qué le parecen estos datos?",
         },
     ),
     "C1": SpeakingLevel(

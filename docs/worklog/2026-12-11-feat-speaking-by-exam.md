@@ -15,22 +15,22 @@ Align the conversation topics and the level of the conversation with each langua
   - `db.EXAM_TASKS` holds 13 tasks of the speaking parts of the exams, worded so that every language can share them: questions about you, asking and answering on a theme, making requests, telling about your life, describing a picture, planning something together, a role play, quick replies, giving a short talk, discussing a question, explaining data, talking about a text, and negotiating a decision.
   - They are built-in topics under a new category, "Exam". Sharing them keeps the page texts to translate at 27, not one set for each language.
 - **Per-language `speaking.py`**
-  - Each language package gets a `speaking.py` (`SpeakingLevel`) that gives, for every level:
-    - the exam's parts as the exam names them;
-    - how the examiner speaks;
-    - which of the shared tasks the exam asks at that level.
-  - It also has the opening line of each task in that language.
-  - Sources:
-    - German: the Goethe model papers.
-    - Spanish: the DELE specifications.
-    - Russian: the ТРКИ typical tests.
-    - Korean: the TOPIK speaking questions 1–6, with the TOPIK–CEFR alignment.
-    - English: the published Cambridge formats, since the materials could not be downloaded.
+  - Each language package gets a `speaking.py` (`SpeakingLevel`) that gives, for every level, the exam's parts as the exam names them, how the examiner speaks, and the exam's tasks in the order of its parts, each with the examiner's first line at that level, on a theme the exam of the level would give.
+  - Every level was checked against first-hand sources, at the request to work from primary sources:
+    - German: the Goethe-Institut's model papers (Modellsätze) A1 to C2. This put "Negotiating a decision" at C1 (Teil 2: Aushandeln einer Entscheidung), not a discussion.
+    - Spanish: the Instituto Cervantes' DELE specifications (2018) and model papers. This gave A1 no picture role play, B2 Tarea 2 no role play, and C2 Tarea 3 an open conversation on press headlines rather than a negotiation.
+    - Russian: the demo versions and typical tests of the ТЭУ, ТБУ, and ТРКИ-1 to ТРКИ-4. B1 Задание 4 tells about one's interests; B2 has an account of a video clip and no retelling of a text; C1 Задание 13 is a reasoned monologue; C2 is reactions, role plays, an explanation of a concept, and a radio talk.
+    - English: Cambridge English's own exam format pages (A1 Movers to C2 Proficiency). This made A2 Key Part 2 a discussion of likes and dislikes, not a picture task.
+    - Korean: NIIED's own pages on topik.go.kr: six questions, 1–2 for beginners, 3–4 intermediate, 5–6 advanced, with their times, official samples, and the descriptions of 1급–6급. Every candidate answers all six and gets one grade, so each CEFR level practises the questions of its band (1–2급 = A1–A2, 3–4급 = B1–B2, 5–6급 = C1–C2, by the TOPIK–CEFR alignment). This removed the picture story from A2 and the data question from B2.
+  - DELE A1 has three tasks, as the local specification says. The official site could not be reached to confirm the current version, but the snippets of its official PDFs agree.
+  - A figure in a first line that is not from a real survey is framed as an imagined one.
 - **Topics and conversations**
   - A topic now has `levels`: the levels its language's exam asks it at, and none for other topics.
+  - An exam task also lists its first line at each level (`openers`), and a conversation at a level opens with it.
   - A conversation keeps the level it was started at in a new `conversations.level` column, added to existing databases at startup.
   - A conversation's level is the one chosen for an exam task, otherwise the learner's level from Settings, otherwise none.
   - The tutor prompt now speaks at the conversation's CEFR level and adds the exam guide of that level. It holds an exam task as the exam does. With no level it stays "slightly above the learner's", as before.
+- **Android**: `plain.py`, which stands in for Pydantic on Android, now reads and writes `dict` fields, for the topics' first lines by level.
 - **Frontend**
   - The home page shows the Exam category one level at a time, at the learner's level to begin with.
   - The practice page starts the conversation at the level chosen and shows it as a badge.

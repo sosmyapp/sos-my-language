@@ -1,10 +1,11 @@
 """How the TOPIK speaking test (한국어능력시험 말하기 평가) goes at each level, and the first line of
 each task of it as a built-in topic.
 
-Taken from the NIIED's sample questions of the TOPIK speaking test, whose six questions rise from
-beginner (1-2) to intermediate (3-4) and advanced (5-6), and from the TOPIK-CEFR alignment, which
-puts levels 1 to 6 at A1 to C2. The questions are numbered as the test numbers them, so that the
-tutor, and later a mock exam, holds them as they are.
+Taken from NIIED's own pages on topik.go.kr (read in December 2026): six questions in 30 minutes,
+1-2 for beginners (초급), 3-4 intermediate (중급), 5-6 advanced (고급), with the preparation and
+answer time of each, the official samples, and the description of each grade (1급-6급, from a score
+of 0-200). Every candidate answers all six and gets one grade; a level here practises the
+questions of its band, with the TOPIK-CEFR alignment putting 1급-6급 at A1-C2.
 """
 
 from ..base import SpeakingLevel
@@ -28,47 +29,72 @@ OPENERS = {
 
 SPEAKING_LEVELS = {
     "A1": SpeakingLevel(
-        "As in the beginner questions of the TOPIK speaking test, at level 1: 질문에 대답하기 (1), "
-        "answering a simple question about oneself or daily life in two or three sentences, and "
-        "그림 보고 역할 수행하기 (2), playing one side of an everyday exchange from a picture (a shop, a "
-        "restaurant). Speak slowly in 해요체, in very short sentences with the most common words; one "
-        "simple question at a time.",
-        {t: OPENERS[t] for t in ("Questions about you", "A role play")},
+        "As in the beginner questions of the TOPIK speaking test, at 1급 (answering simple questions "
+        "on familiar daily topics): 1 질문에 대답하기, answering in 30 seconds a simple question about "
+        "oneself, people close to one, one's daily routine, or plans; 2 그림 보고 역할 수행하기, "
+        "taking a role in a pictured everyday situation (housing, shopping, public facilities, "
+        "transport) for 40 seconds. Speak slowly in 해요체, in very short sentences with the most "
+        "common words; one simple question at a time.",
+        {
+            "Questions about you": "안녕하세요. 주말에 보통 뭐 해요? 누구하고 같이 해요?",
+            "A role play": "여기는 편의점이에요. 저는 점원이에요. 물하고 빵을 사고 싶어요. 저한테 말해 보세요.",
+        },
     ),
     "A2": SpeakingLevel(
-        "As in the beginner and first intermediate questions of the TOPIK speaking test, at level 2: "
-        "질문에 대답하기 (1), 그림 보고 역할 수행하기 (2), and the start of 그림 보고 이야기하기 (3), "
-        "telling what happens in a few pictures in order. Short sentences in 해요체 with past and "
-        "future tenses and -고, -아서/어서, -(으)면; everyday words of the beginner word list.",
-        {t: OPENERS[t] for t in ("Questions about you", "A role play", "Describing a picture")},
+        "As in the beginner questions of the TOPIK speaking test, at 2급 (asking and answering on "
+        "everyday topics in common social situations): 1 질문에 대답하기, a question about one's plans "
+        "or experiences answered in 30 seconds; 2 그림 보고 역할 수행하기, a role of 40 seconds in an "
+        "everyday situation, such as telling a taxi driver where to stop. Short sentences in 해요체 "
+        "with past and future tenses and -고, -아서/어서, -(으)면; everyday words of the beginner list.",
+        {
+            "Questions about you": "안녕하세요. 여행을 간다면 어디에 가고 싶어요? 거기에서 뭘 하고 싶어요?",
+            "A role play": "지금 택시를 타고 있어요. 저는 기사예요. 한국대학교 정문에 왔는데, 기숙사 앞에서 내리고 싶어요. 길을 설명해 주세요.",
+        },
     ),
     "B1": SpeakingLevel(
-        "As in the intermediate questions of the TOPIK speaking test, at level 3: 그림 보고 이야기하기 "
-        "(3), telling a story from a series of pictures with connected sentences, and 대화 완성하기 "
-        "(4), listening to a short exchange and going on with it, giving one's view with a reason. "
-        "Connected sentences with the grammar of the intermediate list (-는데, -(으)니까, -기 때문에).",
-        {t: OPENERS[t] for t in ("Describing a picture", "Quick replies")},
+        "As in the intermediate questions of the TOPIK speaking test, at 3급 (speaking fairly "
+        "concretely on familiar social topics): 3 그림 보고 이야기하기, telling in order for 60 seconds "
+        "what happens in a series of pictures on school, work, or cultural life; 4 대화 완성하기, "
+        "taking one side of a conversation in a social situation and answering the other's last "
+        "line (suggesting, advising, refusing) for 60 seconds. Connected sentences with the grammar "
+        "of the intermediate list (-는데, -(으)니까, -기 때문에).",
+        {
+            "Describing a picture": "민수 씨가 회사 체육 대회에 나갔어요. 처음에는 준비를 많이 했는데, 그날 비가 왔어요. 그다음에 무슨 일이 있었는지 순서대로 이야기해 주세요.",
+            "Quick replies": "제가 친구예요. \"이번 주말에 같이 등산 갈래? 아침 6시에 출발하자.\" 이 말에 대답해 보세요. 가고 싶지 않으면 이유를 말하고 다른 걸 제안해도 돼요.",
+        },
     ),
     "B2": SpeakingLevel(
-        "As in the intermediate questions of the TOPIK speaking test, at level 4: 그림 보고 이야기하기 "
-        "(3) with the feelings and reasons of the people, and 대화 완성하기 (4) on social themes, "
-        "giving and supporting an opinion; with the first of 자료 해석하기 (5), explaining a chart. "
+        "As in the intermediate questions of the TOPIK speaking test, at 4급 (speaking concretely and "
+        "coherently on some social topics): 3 그림 보고 이야기하기, a story from a series of pictures "
+        "with the people's feelings and reasons, and 4 대화 완성하기, answering the other side's last "
+        "line in a conversation on a social issue and arguing for one's own view, each in 60 seconds. "
         "Natural speech at normal pace, in formal and informal styles, with precise words.",
-        {t: OPENERS[t] for t in ("Describing a picture", "Quick replies", "Explaining data")},
+        {
+            "Describing a picture": "그림에서 지수 씨가 춤 대회에 나갔습니다. 연습하다가 다리를 다쳤지만 포기하지 않았습니다. 그림의 내용을 순서대로, 지수 씨의 마음과 함께 이야기해 주세요.",
+            "Quick replies": "제가 여자 역할입니다. \"인주숲에 놀이공원이 생기면 관광객도 많이 오고 지역 경제에도 좋을 것 같아요.\" 남자가 되어 반대하는 입장에서 대답해 주세요.",
+        },
     ),
     "C1": SpeakingLevel(
-        "As in the advanced questions of the TOPIK speaking test, at level 5: 자료 해석하기 (5), "
-        "explaining the figures of a chart, their causes, and what follows from them, and 의견 "
-        "제시하기 (6), giving a structured opinion on a social question with reasons and examples. "
-        "Fluent, precise speech in the formal style (-습니다, -ㄴ다), with Sino-Korean words of "
-        "society and science.",
-        {t: OPENERS[t] for t in ("Explaining data", "Discussing a question")},
+        "As in the advanced questions of the TOPIK speaking test, at 5급 (speaking fairly logically "
+        "and consistently on social topics and some abstract ones): 5 자료 해석하기, explaining for 80 "
+        "seconds a chart, graph, poster, or headline: what it shows, its reasons, and the outlook or "
+        "a critical view; 6 의견 제시하기, giving for 80 seconds a logical opinion, or a stance for or "
+        "against, on a social, abstract, or specialist issue. Fluent, precise speech in the formal "
+        "style (-습니다, -ㄴ다), with Sino-Korean words of society and science.",
+        {
+            "Explaining data": "뉴스에 따르면 전기 자동차 판매량이 2015년 6천 대에서 2020년 4만 7천 대로 늘었습니다. 이 변화와 그 이유, 앞으로의 전망을 설명해 주십시오.",
+            "Discussing a question": "사과란 무엇이고, 인간관계에서 사과가 왜 중요하며, 사과할 때는 어떤 태도가 필요하다고 생각하십니까?",
+        },
     ),
     "C2": SpeakingLevel(
-        "As in the advanced questions of the TOPIK speaking test, at level 6: 자료 해석하기 (5) and "
-        "의견 제시하기 (6) answered fully, logically, and in the register of a public talk, weighing "
-        "both sides and drawing a conclusion. Speak as an educated native speaker, with idioms and "
-        "nuance; challenge the learner's arguments.",
-        {t: OPENERS[t] for t in ("Explaining data", "Discussing a question")},
+        "As in the advanced questions of the TOPIK speaking test, at 6급 (speaking logically and "
+        "persuasively on social and abstract topics): 5 자료 해석하기 and 6 의견 제시하기 answered fully "
+        "in 80 seconds each, in the register of a public talk, weighing both sides and drawing a "
+        "conclusion. Speak as an educated native speaker, with idioms and nuance; challenge the "
+        "learner's arguments.",
+        {
+            "Explaining data": "어느 나라의 조사 결과라고 가정해 봅시다. 1인 가구 비율이 20년 사이에 15%에서 31%로 두 배가 되었습니다. 원인과 사회적 영향, 대응 방안을 설명해 주십시오.",
+            "Discussing a question": "인공지능이 쓴 글이나 그림에도 저작권을 인정해야 한다는 주장이 있습니다. 이에 대한 찬반 입장을 정하고 논리적으로 말씀해 주십시오.",
+        },
     ),
 }
