@@ -344,8 +344,11 @@ practised, as their sample papers show them: the Goethe-Zertifikat for German, C
 and TOPIK for Korean (levels 1 to 6 taken as A1 to C2). For each level the prompt names the exam
 and gives the length, the sentences and grammar, and the words of its texts: from a German email
 of 50 to 90 words with sentences of about eight words, in the words of the Goethe A1 word list, to
-an article of 400 to 500 words at C1. It asks for a text a learner at the level understands
-without a dictionary, in the words and grammar of the level and below, and simpler rather than
+an article of 400 to 500 words at C1. Where the exam publishes word lists (Goethe A1 to B1,
+the TOPIK beginner and intermediate lists), the guide names their size and keeps the grammar to
+what they hold. The prompt also says what a reader of the level can read, after the CEFR's scale
+of overall reading comprehension (in other words: the scale may not be copied). It asks for a
+text a learner at the level understands without a dictionary, in the words and grammar of the level and below, and simpler rather than
 harder when in doubt. The lengths are those of an exam's main texts, shortened where a paper's
 texts are very long (English from B2) and lengthened where they are very short (Korean, whose
 texts are a few sentences). A language without a guide of its own uses one taken from the German

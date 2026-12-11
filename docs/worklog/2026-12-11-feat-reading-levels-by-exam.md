@@ -44,22 +44,37 @@ word lists such as the Goethe A2 Wortliste.
 - **Lengths** follow the exams' main texts, with two adjustments:
   - shortened where a paper's texts are very long: English from B2, Spanish C1–C2, Russian A1–A2;
   - lengthened where they are very short: Korean, whose TOPIK texts are a few sentences.
+- **Word lists analysed.** The Goethe lists for A1, A2 and B1 (Goethe publishes none above B1)
+  and the TOPIK beginner and intermediate lists were analysed.
+  - Goethe: about 650, 1300 and 2400 words. Each level repeats about 80% of the one below.
+  - Goethe's example sentences average 5.6, 6.4 and 7.3 words; the Perfekt, subordinate clauses
+    and zu-infinitives grow with the level.
+  - TOPIK: 1560 words and 110 grammar items for levels 1–2; 2870 more words and 187 grammar
+    items for levels 3–4.
+  - What went into the app:
+    - the German guide states the list sizes and takes its A1 topics from the A1 list's
+      inventory;
+    - the Korean guide keeps A1–A2 to the beginner list's grammar, B1 to the easier
+      intermediate items, and B2 to the whole intermediate list.
+- **CEFR.** The prompt says what a reader of the level can read, from the CEFR's overall reading
+  comprehension scale (Companion Volume, 2020). It is in our own words: the volume forbids
+  reproduction without written permission.
 - **No word list is copied.** The Goethe Wortliste, for instance, forbids storing it; its size and
   scope were only used to word the guide.
 - **Two structural commits come first** (Tidy First): the level guide moved into `Language`, then
   the kinds moved into `ReadingLevel`.
 - **Not done here:**
   - Calibrating the sentence patterns on the exams: a separate change.
-  - Attaching the CEFR level descriptions: coe.int refuses automated downloads, and its terms of
-    reproduction have not been checked yet.
+  - Attaching the CEFR text itself: its terms forbid reproduction.
 
 ## Verification
 
-- `cd backend && uv run pytest`: 563 passed. New tests:
+- `cd backend && uv run pytest`: 564 passed. New tests:
   - every language has a guide, at least three kinds of its own, and five topics for each level;
   - a German A2 prompt names the Goethe-Zertifikat A2;
   - the kinds of a level are taken in turn;
-  - suggestions draw on the topics of the level's exam.
+  - suggestions draw on the topics of the level's exam;
+  - the prompt says what a reader of the level can read.
 - A German A2 and B1 text were written once with the live model on the same topic:
   - A2: 129 words, 6.1 words a sentence, Perfekt only.
   - B1: 193 words, 12.9 words a sentence, with weil/dass/obwohl clauses and the Konjunktiv II.

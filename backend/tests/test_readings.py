@@ -58,6 +58,12 @@ def test_a_text_is_written_like_the_reading_texts_of_the_exam_of_its_level(clien
     system, _ = model.calls[0]
     assert "Goethe-Zertifikat A2" in system
 
+
+def test_the_prompt_says_what_a_reader_of_the_level_can_read(client, model):
+    write(client, level="A1")
+    system, _ = model.calls[0]
+    assert readings.READERS["A1"] in system and readings.READERS["B1"] not in system
+
 def test_a_reading_is_kept_to_be_read_again(client, model):
     written = write(client).json()
     assert client.get(f"/api/readings/{written['id']}").json() == written

@@ -16,6 +16,21 @@ router = APIRouter(prefix="/api")
 Level = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
 Topic = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 
+# What a reader at each level can read, after the CEFR's scale of overall reading comprehension
+# (Council of Europe, Companion Volume, 2020), in our own words: the scale itself may not be copied.
+READERS = {
+    "A1": "reads very short, simple texts a phrase at a time, picking out familiar names, words, and "
+    "basic phrases, and reads them again as needed",
+    "A2": "understands short, simple texts about familiar, concrete things, written in the most "
+    "frequent everyday words",
+    "B1": "understands straightforward texts of facts about subjects they know or care about",
+    "B2": "reads largely on their own, with a broad vocabulary, but may struggle with rare idioms",
+    "C1": "understands long, complex texts in detail, literary, press, and specialist ones among "
+    "them, when they can reread the difficult parts",
+    "C2": "understands virtually any text, however abstract, complex, or colloquial, with its "
+    "subtleties of style and its implicit meaning",
+}
+
 # How many readings back the words to learn are not asked for again.
 RECENT = 10
 
@@ -68,9 +83,10 @@ facts. Keep to the level:
 
 {guide}
 
-A learner at {level} should understand it without a dictionary: use the words and the grammar of
-the level and of the levels below it, never those of a higher one. A few words above the level
-are allowed only where the text cannot do without them, and the context must make them clear.
+A reader at {level} {reader}. A learner at {level} should understand it without a dictionary:
+use the words and the grammar of the level and of the levels below it, never those of a higher
+one. A few words above the level are allowed only where the text cannot do without them, and the
+context must make them clear.
 When unsure, write it simpler and shorter: a text below the level is far better than one above.
 Where the kind of text is not one a learner at {level} reads, write a simple form of it.
 
@@ -124,6 +140,7 @@ def _write(topic: str, level: str, kind: str, avoid: list[str]) -> Written:
             kind=kind,
             level=level,
             guide=target.reading_levels[level].guide,
+            reader=READERS[level],
             schema=Written.model_json_schema(),
         ),
         request,
