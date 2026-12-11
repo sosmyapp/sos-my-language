@@ -1,11 +1,12 @@
-"""The sentences of a saved video in the learner's own language, written by the model when the
-learner asks for them and kept, so each sentence is translated once for each language."""
+"""The sentences of a saved video or of a text to read in the learner's own language, written by
+the model when the learner asks for them and kept, so each sentence is translated once for each
+language."""
 
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from typing import Protocol, TypeVar
 
-from . import videos
+from . import readings, videos
 from .db import current_language, get_connection
 from .llm import LLMError, complete, parse_json_reply
 from .settings import feedback_language
@@ -63,11 +64,23 @@ Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
 
 
-def _translate(target: str, language: str, title: str, part: list[videos.SavedLine]) -> dict[int, str]:
-    """Translations of some sentences by their line id; a sentence the model left out is missing."""
+READING_PROMPT = """\
+You translate a text written in {target} for a learner of {target} into {language}, for the
+learner to read the translation of each sentence under it. You get the text's title and its
+sentences in order, each after its number in square brackets.
+
+Translate each sentence on its own into natural {language}, as close to it as natural {language}
+allows, so that the learner can tell which words stand for which. Keep its meaning and its tone;
+do not merge, split, explain, or add anything. Give each translation the number of its sentence.
+
+Reply with a single JSON object matching this schema, and nothing else:
+{schema}"""
+
+def _translate(prompt: str, target: str, language: str, title: str, part: list[T]) -> dict[int, str]:
+    """Translations of some sentences by their id; a sentence the model left out is missing."""
     sentences = "\n".join(f"[{line.id}] {line.text}" for line in part)
     reply = complete(
-        PROMPT.format(target=target, language=language, schema=Translations.model_json_schema()),
+        prompt.format(target=target, language=language, schema=Translations.model_json_schema()),
         f"Title: {title}\n\n{sentences}",
         max_tokens=8000,
         response_format={"type": "json_object"},
@@ -138,7 +151,7 @@ def translate(video: int) -> VideoTranslation:
     kept = {row["line"]: row["text"] for row in rows}
 
     def write(part: list[videos.SavedLine]) -> dict[int, str]:
-        written = _translate(target.name, language, found.title, part)
+        written = _translate(PROMPT, target.name, language, found.title, part)
         # Kept part by part, so what was translated before a failure is not asked for again.
         _save(language, written)
         return written
@@ -150,4 +163,41 @@ def translate(video: int) -> VideoTranslation:
         language=language,
         lines=[LineTranslation(line=line.id, text=kept[line.id]) for line in found.lines if line.id in kept],
         missing=sum(1 for line in found.lines if line.id not in kept),
+    )
+
+
+@router.post("/readings/{reading_id}/translations", response_model=VideoTranslation)
+def translate_reading(reading_id: int) -> VideoTranslation:
+    """Every sentence of a text to read in the learner's language, as for a video."""
+    language = feedback_language()
+    target = current_language()
+    found = readings.get_reading(reading_id)
+    _nothing_to_translate_into(target, language)
+    with get_connection() as conn:
+        rows = conn.execute(
+            """
+            SELECT t.sentence, t.text FROM reading_translations t JOIN reading_sentences s ON s.id = t.sentence
+            WHERE s.reading = ? AND t.language = ?
+            """,
+            (reading_id, language),
+        ).fetchall()
+    kept = {row["sentence"]: row["text"] for row in rows}
+    sentences = [sentence for paragraph in found.paragraphs for sentence in paragraph]
+
+    def write(part: list[readings.Sentence]) -> dict[int, str]:
+        written = _translate(READING_PROMPT, target.name, language, found.title, part)
+        with get_connection() as conn:
+            conn.executemany(
+                "INSERT OR REPLACE INTO reading_translations (sentence, language, text) VALUES (?, ?, ?)",
+                [(sentence, language, text) for sentence, text in written.items()],
+            )
+        return written
+
+    error = _fill(sentences, kept, write)
+    if error and not any(sentence.id in kept for sentence in sentences):
+        raise HTTPException(status_code=502, detail=f"Could not translate the sentences: {error}")
+    return VideoTranslation(
+        language=language,
+        lines=[LineTranslation(line=s.id, text=kept[s.id]) for s in sentences if s.id in kept],
+        missing=sum(1 for s in sentences if s.id not in kept),
     )

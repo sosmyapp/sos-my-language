@@ -523,6 +523,15 @@ CREATE TABLE IF NOT EXISTS reading_sentences (
     text TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS reading_sentences_by_reading ON reading_sentences (reading, paragraph, position);
+
+-- A sentence of a reading in the learner's own language, written when the learner asks for the
+-- translation; one for each language it was asked in.
+CREATE TABLE IF NOT EXISTS reading_translations (
+    sentence INTEGER NOT NULL REFERENCES reading_sentences(id) ON DELETE CASCADE,
+    language TEXT NOT NULL,
+    text TEXT NOT NULL,
+    PRIMARY KEY (sentence, language)
+);
 """
 
 
