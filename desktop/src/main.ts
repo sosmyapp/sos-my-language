@@ -290,6 +290,8 @@ function setMenu() {
 
 /** The page asks for itself as a PDF; a page embedded in it (YouTube's player) may not. */
 function offerPdf() {
+  // "Check for updates" in Settings does what the menu item does.
+  ipcMain.handle('check-for-updates', () => checkForUpdates(true))
   ipcMain.handle('save-pdf', async (event, name: unknown) => {
     const owner = window
     if (!owner || event.senderFrame !== owner.webContents.mainFrame || typeof name !== 'string') return false

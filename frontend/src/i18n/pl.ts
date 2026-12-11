@@ -329,6 +329,13 @@ const pl: Record<keyof typeof en, string> = {
   'settings.otherApps': 'Więcej aplikacji SOS',
   'settings.otherAppsBody': 'Inne aplikacje z serii, które też działają na Twoim komputerze.',
   'settings.otherAppsOpen': 'Dowiedz się więcej',
+  'settings.version': 'Wersja {version}',
+  'settings.checkUpdates': 'Sprawdź aktualizacje',
+  'settings.checking': 'Sprawdzanie…',
+  'settings.upToDate': 'Masz najnowszą wersję.',
+  'settings.newVersion': 'Dostępna jest wersja {version}.',
+  'settings.download': 'Pobierz',
+  'settings.checkFailed': 'Nie udało się sprawdzić aktualizacji: {error}',
   'settings.openSource': 'Otwarte oprogramowanie',
   'settings.openSourceBody':
     'SOS My Language to otwarte oprogramowanie na licencji MIT. Powstało dzięki projektom wymienionym poniżej.',

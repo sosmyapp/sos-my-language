@@ -3,4 +3,5 @@ import { contextBridge, ipcRenderer } from 'electron'
 
 contextBridge.exposeInMainWorld('desktop', {
   savePdf: (name: string): Promise<boolean> => ipcRenderer.invoke('save-pdf', name),
+  checkForUpdates: (): Promise<void> => ipcRenderer.invoke('check-for-updates'),
 })

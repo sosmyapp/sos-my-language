@@ -327,6 +327,13 @@ const id: Record<keyof typeof en, string> = {
   'settings.otherApps': 'Aplikasi SOS lainnya',
   'settings.otherAppsBody': 'Aplikasi lain dalam seri ini, yang juga berjalan di komputermu sendiri.',
   'settings.otherAppsOpen': 'Selengkapnya',
+  'settings.version': 'Versi {version}',
+  'settings.checkUpdates': 'Periksa pembaruan',
+  'settings.checking': 'Memeriksa…',
+  'settings.upToDate': 'Kamu memakai versi terbaru.',
+  'settings.newVersion': 'Versi {version} sudah tersedia.',
+  'settings.download': 'Unduh',
+  'settings.checkFailed': 'Tidak dapat memeriksa pembaruan: {error}',
   'settings.openSource': 'Open source',
   'settings.openSourceBody':
     'SOS My Language adalah perangkat lunak open source berlisensi MIT, dan dibuat dengan karya-karya di bawah ini.',

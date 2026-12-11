@@ -327,6 +327,13 @@ const tr: Record<keyof typeof en, string> = {
   'settings.otherApps': 'Diğer SOS uygulamaları',
   'settings.otherAppsBody': 'Serinin yine kendi bilgisayarında çalışan diğer uygulamaları.',
   'settings.otherAppsOpen': 'Daha fazla bilgi',
+  'settings.version': 'Sürüm {version}',
+  'settings.checkUpdates': 'Güncellemeleri denetle',
+  'settings.checking': 'Denetleniyor…',
+  'settings.upToDate': 'En son sürümü kullanıyorsun.',
+  'settings.newVersion': '{version} sürümü çıktı.',
+  'settings.download': 'İndir',
+  'settings.checkFailed': 'Güncellemeler denetlenemedi: {error}',
   'settings.openSource': 'Açık kaynak',
   'settings.openSourceBody':
     'SOS My Language, MIT Lisansı altında açık kaynaklı bir uygulamadır. Aşağıdaki çalışmalar kullanılarak geliştirilmiştir.',

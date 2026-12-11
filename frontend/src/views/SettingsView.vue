@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { APP_VERSION, checkForUpdate, type Release } from '../version'
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import { useSpeech } from '../composables/useSpeech'
@@ -192,6 +193,32 @@ onMounted(async () => {
   await store.loadLLM()
   if (store.llm) show(store.llm)
 })
+
+// The version of the app, and a newer one when the learner looked for it. The desktop app looks
+// for it itself, as its menu does, and offers to install it; elsewhere the page asks GitHub.
+const checking = ref(false)
+const update = ref<Release | null>(null)
+const upToDate = ref(false)
+const updateError = ref('')
+
+async function checkUpdates() {
+  checking.value = true
+  update.value = null
+  upToDate.value = false
+  updateError.value = ''
+  try {
+    if (window.desktop?.checkForUpdates) await window.desktop.checkForUpdates()
+    else {
+      update.value = await checkForUpdate()
+      upToDate.value = !update.value
+    }
+  } catch (e) {
+    updateError.value = (e as Error).message
+  } finally {
+    checking.value = false
+  }
+}
+
 </script>
 
 <template>
@@ -440,6 +467,21 @@ onMounted(async () => {
             </a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="card mt-4 bg-base-100 shadow-sm">
+      <div class="card-body items-start gap-4">
+        <h2 class="card-title">{{ t('settings.version', { version: APP_VERSION }) }}</h2>
+        <button class="btn" :disabled="checking" @click="checkUpdates">
+          {{ checking ? t('settings.checking') : t('settings.checkUpdates') }}
+        </button>
+        <p v-if="update" class="flex flex-wrap items-center gap-3 text-sm">
+          {{ t('settings.newVersion', { version: update.version }) }}
+          <a class="btn btn-primary btn-sm" :href="update.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
+        </p>
+        <p v-else-if="upToDate" class="text-sm text-base-content/70">{{ t('settings.upToDate') }}</p>
+        <p v-if="updateError" class="text-sm text-error">{{ t('settings.checkFailed', { error: updateError }) }}</p>
       </div>
     </section>
 

@@ -328,6 +328,13 @@ const uk: Record<keyof typeof en, string> = {
   'settings.otherApps': 'Інші застосунки SOS',
   'settings.otherAppsBody': 'Інші застосунки серії, які теж працюють на вашому комп’ютері.',
   'settings.otherAppsOpen': 'Докладніше',
+  'settings.version': 'Версія {version}',
+  'settings.checkUpdates': 'Перевірити оновлення',
+  'settings.checking': 'Перевірка…',
+  'settings.upToDate': 'У вас найновіша версія.',
+  'settings.newVersion': 'Доступна версія {version}.',
+  'settings.download': 'Завантажити',
+  'settings.checkFailed': 'Не вдалося перевірити оновлення: {error}',
   'settings.openSource': 'Відкритий код',
   'settings.openSourceBody':
     'SOS My Language — програма з відкритим кодом за ліцензією MIT. Її створено з використанням перелічених нижче розробок.',
