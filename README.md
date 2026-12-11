@@ -336,9 +336,18 @@ which is kept for each language, and can be changed for each text. "Suggest topi
 five topics that suit the level, in your own language and unlike those you have read about;
 choose one, or type your own.
 
-The prompt describes what a text of each level is like (from 80 to 120 words of short sentences
-in the present at A1 to 400 to 550 words at C2) and asks for a broad range of words for the
-level. The kind of text is taken in turn from a list (a short story, a news article, an email,
+What a text of each level is like is taken from the reading texts of the exams of the language
+practised, as their sample papers show them: the Goethe-Zertifikat for German, Cambridge English
+(A1 Movers to C2 Proficiency) for English, the DELE for Spanish, the ТРКИ (TORFL) for Russian,
+and TOPIK for Korean (levels 1 to 6 taken as A1 to C2). For each level the prompt names the exam
+and gives the length, the sentences and grammar, and the words of its texts: from a German email
+of 50 to 90 words with sentences of about eight words, in the words of the Goethe A1 word list, to
+an article of 400 to 500 words at C1. It asks for a text a learner at the level understands
+without a dictionary, in the words and grammar of the level and below, and simpler rather than
+harder when in doubt. The lengths are those of an exam's main texts, shortened where a paper's
+texts are very long (English from B2) and lengthened where they are very short (Korean, whose
+texts are a few sentences). A language without a guide of its own uses one taken from the German
+exams. The kind of text is taken in turn from a list (a short story, a news article, an email,
 a dialogue, a blog post, instructions, an opinion piece, a diary entry, an interview, a
 description), and with each text the LLM picks 8 to 12 words or phrases of it that a learner at
 that level should learn. They are listed above the text and underlined in it. The words picked
@@ -502,10 +511,13 @@ Everything that differs from one language to the next is in one place,
 1. Copy one of the packages and fill it in: the language's code and names, its Whisper model and
    subtitle codes, its abbreviations, how short forms and number words are heard
    (`spell_out`, `numbers`), its voices (Kokoro, Piper, or Supertonic), the opening line of each built-in topic
-   (`openers.py`), its sentence patterns by level (`patterns.py`), and the examples its prompts use.
+   (`openers.py`), its sentence patterns by level (`patterns.py`), what a text to read is like at each
+   level, from the reading texts of the language's exams (`reading.py`), and the examples its
+   prompts use.
 2. List it in `backend/app/languages/__init__.py`.
 3. Run `cd backend && uv run pytest`: `tests/test_languages.py` checks every listed language for
-   what is missing (an opening line for each topic, patterns at every level, voices, ...).
+   what is missing (an opening line for each topic, patterns at every level, a text to read at
+   every level, voices, ...).
 
 Nothing else changes: the first start, the selector, and Settings offer whatever is listed, and
 each row in the database says which language it belongs to (the `target` column), so a new

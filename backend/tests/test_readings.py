@@ -50,6 +50,13 @@ def test_a_reading_is_written_at_the_level_asked_for(client, model):
     assert "A market on Saturday" in user
 
 
+
+def test_a_text_is_written_like_the_reading_texts_of_the_exam_of_its_level(client, model):
+    client.put("/api/language", json={"language": "de"})
+    write(client, level="A2")
+    system, _ = model.calls[0]
+    assert "Goethe-Zertifikat A2" in system
+
 def test_a_reading_is_kept_to_be_read_again(client, model):
     written = write(client).json()
     assert client.get(f"/api/readings/{written['id']}").json() == written

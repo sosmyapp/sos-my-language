@@ -3,6 +3,7 @@
 from ..base import Language, kokoro
 from .openers import OPENERS
 from .patterns import PATTERNS
+from .reading import READING_LEVELS
 
 # Short forms that are spelled differently from their words, and the ones that follow no rule.
 IRREGULAR = {"won't": "will not", "can't": "can not", "cannot": "can not", "shan't": "shall not", "let's": "let us"}
@@ -68,4 +69,5 @@ ENGLISH = Language(
         'from "I should have left earlier" with "should have left" marked: "should have + past participle"'
     ),
     instruction_example="Say that you regret not leaving earlier.",
+    reading_levels=READING_LEVELS,
 )

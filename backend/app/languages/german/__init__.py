@@ -3,6 +3,7 @@
 from ..base import Language, piper
 from .openers import OPENERS
 from .patterns import PATTERNS
+from .reading import READING_LEVELS
 
 # Words are compared with "ß" spelled "ss", so "dreißig" is listed as "dreissig".
 NUMBERS = dict(
@@ -63,4 +64,5 @@ GERMAN = Language(
     ),
     opener_address='Use "du" or "Sie" as the situation calls for.',
     text_address='Say "du" to the learner.',
+    reading_levels=READING_LEVELS,
 )

@@ -13,21 +13,41 @@ KOKORO_BYTES = 325_532_387 + 28_214_398
 SUPERTONIC_BYTES = 3_700_147 + 36_416_150 + 256_534_781 + 101_424_195 + 8_253 + 277_676
 
 # What a text to read of each level is like, so that the model keeps to it: the guide of a
-# language that has none of its own.
-READING_LEVELS = MappingProxyType({
-    "A1": "80 to 120 words. Very short, simple sentences in the present tense. Only the most common "
-    "everyday words, and concrete things the reader can picture.",
-    "A2": "120 to 180 words. Short sentences joined with and, but, because. The present, the past, "
-    "and the near future. Common words of everyday life, work, and travel.",
-    "B1": "180 to 260 words. Sentences of ordinary length with some subordinate clauses. All common "
-    "tenses. Words of familiar topics, with a few less common ones the context explains.",
-    "B2": "250 to 350 words. Varied sentences, the passive and conditionals where natural. A wider "
-    "range of words, some idioms, and abstract ideas.",
-    "C1": "350 to 450 words. Complex sentences, nuance, and implied meaning. Precise and idiomatic "
-    "words, as in a quality newspaper or a good novel.",
-    "C2": "400 to 550 words. Any structure a skilled writer uses. Rare and subtle words, wordplay, "
-    "and the register of the kind of text.",
-})
+# language that has none of its own, taken from the reading texts of the Goethe-Institut's German
+# exams (see languages/german/reading.py), without what is German in them.
+READING_LEVELS = MappingProxyType(
+    {
+        "A1": "Like the reading texts of an exam of the level: a short email, note, or notice. 50 to 90 "
+        "words. Sentences of about 8 words, main clauses only, and now and then one with because or "
+        "that. The present, and the past of a few common verbs at most. Only the most common words of "
+        "daily life, about 650: people, family, numbers and times, food, shopping, home, travel. "
+        "Concrete facts a reader can act on: who, when, where, what to bring.",
+        "A2": "Like the reading texts of an exam of the level: a personal email or a short newspaper "
+        "article about a person. 150 to 250 words. Sentences of about 10 words, rarely over 20: main "
+        "clauses joined with and, but, or, and simple because, that, if, and although clauses, now and "
+        "then a short relative clause. The present, the past, and the future. Only common words of "
+        "everyday life, about 1300: work and studying, food, free time, travel, health. Concrete "
+        "events, told in order.",
+        "B1": "Like the reading texts of an exam of the level: a blog post, a newspaper report, readers' "
+        "letters, or house rules. 200 to 350 words. Sentences of about 15 words, a few up to 30, with "
+        "subordinate and relative clauses. All common tenses, the passive, and the conditional. Words "
+        "of everyday life, work, and familiar news, about 2400; a few less common words the context "
+        "makes clear. Opinions are said plainly, with their reasons.",
+        "B2": "Like the reading texts of an exam of the level: a magazine or newspaper article, or "
+        "people's posts in a forum. 300 to 450 words. Sentences of about 19 words, some up to 40, with "
+        "the passive, reported speech, and varied connectors. Words of society, work, health, travel, "
+        "and technology, and some everyday idioms. Opinions are weighed, and the reader has to follow "
+        "who thinks what.",
+        "C1": "Like the reading texts of an exam of the level: an article from a magazine or a newspaper, "
+        "or a personal account. 400 to 500 words. Sentences of about 21 words, some up to 45, with "
+        "nested clauses and the nominal style. Precise, varied words, terms of a field the context "
+        "explains, and idiomatic and colloquial phrases. Feelings, attitudes, and what is meant "
+        "without being said.",
+        "C2": "Like the reading texts of an exam of the level: an essay, a commentary, or literary prose. "
+        "450 to 600 words. Any structure a skilled writer uses. Rare and subtle words, wordplay, and "
+        "the register of the kind of text.",
+    }
+)
 
 
 @dataclass(frozen=True)

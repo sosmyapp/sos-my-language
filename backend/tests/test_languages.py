@@ -13,6 +13,7 @@ import youtube_transcript_api
 from app import conversation, patterns, speech, topics, transcribe, videos
 from app.db import SEED_TOPICS, choose_language, current_language, get_connection, init_db
 from app.languages import LANGUAGES, LEVELS
+from app.languages.base import READING_LEVELS
 from app.videos import Snippet, sentences
 from tests.test_transcribe import FakeWhisperModel
 
@@ -38,6 +39,14 @@ def test_a_language_has_everything_the_app_teaches_with(language):
     assert len({voice.id for voice in language.voices}) == len(language.voices) >= 1
     assert all(voice.label and voice.size > 0 and voice.engine in ("kokoro", "piper", "supertonic") for voice in language.voices)
 
+
+
+@pytest.mark.parametrize("language", LANGUAGES.values(), ids=lambda language: language.code)
+def test_a_language_says_what_a_text_to_read_is_like_at_every_level(language):
+    # Each from the reading texts of the exams of the language.
+    assert language.reading_levels is not READING_LEVELS
+    assert list(language.reading_levels) == LEVELS
+    assert all(guide.strip() for guide in language.reading_levels.values())
 
 @pytest.mark.parametrize("language", LANGUAGES.values(), ids=lambda language: language.code)
 def test_a_language_has_patterns_at_every_level(language):
