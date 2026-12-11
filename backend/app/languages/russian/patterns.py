@@ -1,8 +1,11 @@
 """The built-in sentence patterns, by CEFR level.
 
-There is no official CEFR level for a Russian pattern; each one is placed where the grammar it
-needs is usually taught (the ТРКИ levels, from ТЭУ to ТРКИ-4, and their lexical minimums were the
-reference, read as A1 to C2). An id is kept for good: saved progress points at it.
+Each one is placed at the level where the state standards and requirements of the ТРКИ levels
+(ТЭУ to ТРКИ-3, as the testing centre of Moscow State University publishes them, read in
+December 2026) first list the grammar it needs. The ТРКИ-3 standard names no constructions and no
+ТРКИ-4 standard could be read, so a pattern they do not list is placed where its grammar is
+usually taught.
+An id is kept for good: saved progress points at it.
 
 A formula names a case by its English name ("+ genitive") and a verb's aspect as "perfective"
 or "imperfective".
@@ -33,42 +36,43 @@ PATTERNS: tuple[Pattern, ...] = (
         ("net", "не + verb / нет + genitive", "Saying no to something", "Сегодня у меня нет времени."),
         ("chasto", "всегда / часто / иногда / никогда не", "Saying how often you do something", "Утром я всегда пью чай."),
         ("budu", "Я буду + imperfective infinitive", "Saying what you plan to do", "Завтра я буду работать дома."),
+        ("potomu-chto", "…, потому что …", "Giving a reason", "Я сегодня дома, потому что болею."),
+        ("dumayu-chto", "Я думаю / знаю / надеюсь, что …", "Saying what you think, know, or hope", "Я надеюсь, что ты скоро приедешь."),
+        ("perfective-future", "perfective verb: Я сделаю …", "Deciding on the spot, offering, or promising", "Не волнуйся, я позвоню тебе вечером."),
+        ("dolzhen", "Я должен / должна + infinitive", "Saying what you are expected to do", "Я должен закончить отчёт до пятницы."),
+        ("kotoryy", "…, который + …", "Saying which person or thing you mean", "Это друг, который живёт в Москве."),
+        ("uzhe-time", "уже + time + present tense", "Saying how long something has been going on", "Я живу здесь уже три года."),
+        ("khochu-chtoby", "Я хочу, чтобы + past", "Saying what you wish another person to do", "Я хочу, чтобы ты мне позвонил."),
+        ("poetomu", "…, поэтому …", "Giving the result of something", "Я опоздал на автобус, поэтому пришёл пешком."),
+        ("skazal-chto", "Он сказал, что …", "Passing on what someone said", "Она сказала, что опоздает."),
+        ("ne-tolko-no-i", "не только …, но и …", "Adding a second, stronger point", "Она не только поёт, но и сама пишет песни."),
     ),
     *level(
         "A2",
-        ("potomu-chto", "…, потому что …", "Giving a reason", "Я сегодня дома, потому что болею."),
-        ("dumayu-chto", "Я думаю / знаю / надеюсь, что …", "Saying what you think, know, or hope", "Я надеюсь, что ты скоро приедешь."),
         ("esli", "Если + future, + future", "Saying what will happen if something does", "Если пойдёт дождь, мы останемся дома."),
         ("comparative", "comparative + , чем …", "Comparing two things", "Эта сумка дешевле, чем та."),
         ("samyy", "самый + adjective", "Saying which one stands out from all", "Это самый уютный ресторан в городе."),
-        ("perfective-future", "perfective verb: Я сделаю …", "Deciding on the spot, offering, or promising", "Не волнуйся, я позвоню тебе вечером."),
         ("sobirayus", "Я собираюсь + infinitive", "Saying what you intend to do", "Я собираюсь поменять работу."),
-        ("khotel-by", "Я хотел бы / хотела бы + infinitive", "Saying what you would like to do", "Я хотела бы заказать столик."),
-        ("dolzhen", "Я должен / должна + infinitive", "Saying what you are expected to do", "Я должен закончить отчёт до пятницы."),
         ("stoit-tebe", "Тебе / Вам стоит + infinitive", "Giving advice", "Тебе стоит больше отдыхать."),
         ("kogda-past", "Когда + past, … + imperfective past", "Saying what was going on when something happened", "Когда ты позвонил, я был в душе."),
         ("eshche-ne", "уже / ещё не + verb", "Saying what is done or not done by now", "Я ещё не сделал домашнее задание."),
-        ("kogda-nibud", "Ты когда-нибудь + past?", "Asking about someone's experience", "Ты когда-нибудь был в Сибири?"),
         ("chtoby-infinitive", "…, чтобы + infinitive", "Saying why you do something", "Я учу русский, чтобы читать Толстого в оригинале."),
-        ("za-instrumental", "Я иду / еду в … за + instrumental", "Saying why you go somewhere", "Я иду в магазин за хлебом."),
         ("ne-nuzhno", "Не надо / Не нужно + infinitive", "Saying what is or is not necessary", "Не нужно приходить так рано."),
-        ("kotoryy", "…, который + …", "Saying which person or thing you mean", "Это друг, который живёт в Москве."),
-        ("ne-mogli-by", "Не могли бы вы + infinitive?", "Asking someone politely to do something", "Не могли бы вы говорить помедленнее?"),
-        ("uzhe-time", "уже + time + present tense", "Saying how long something has been going on", "Я живу здесь уже три года."),
         ("zanimaet", "… занимает + time", "Saying how long something takes", "Дорога до работы занимает полчаса."),
+        ("ne-podskazhete", "Не подскажете, где / есть ли …?", "Asking a question politely", "Не подскажете, есть ли здесь рядом аптека?"),
     ),
     *level(
         "B1",
+        ("khotel-by", "Я хотел бы / хотела бы + infinitive", "Saying what you would like to do", "Я хотела бы заказать столик."),
+        ("kogda-nibud", "Ты когда-нибудь + past?", "Asking about someone's experience", "Ты когда-нибудь был в Сибири?"),
+        ("za-instrumental", "Я иду / еду в … за + instrumental", "Saying why you go somewhere", "Я иду в магазин за хлебом."),
+        ("ne-mogli-by", "Не могли бы вы + infinitive?", "Asking someone politely to do something", "Не могли бы вы говорить помедленнее?"),
         ("esli-by", "Если бы + past, … бы + past", "Imagining something unreal now", "Если бы у меня было время, я бы пошёл с вами."),
-        ("khochu-chtoby", "Я хочу, чтобы + past", "Saying what you wish another person to do", "Я хочу, чтобы ты мне позвонил."),
         ("khotya", "Хотя …, …", "Doing something although there is a reason not to", "Хотя было холодно, мы пошли гулять."),
-        ("poetomu", "…, поэтому …", "Giving the result of something", "Я опоздал на автобус, поэтому пришёл пешком."),
         ("short-passive", "был / была + short passive participle", "Saying what is done, not who does it", "Этот мост был построен в прошлом веке."),
         ("sya-passive", "imperfective verb + -ся", "Saying what happens to something", "В нашем районе строится новая школа."),
         ("kazhetsya", "Кажется, … / По-моему, …", "Saying how something seems", "Кажется, он сегодня не придёт."),
         ("navernoe", "Наверное, … / Должно быть, …", "Saying something is probable", "Должно быть, они уже уехали."),
-        ("skazal-chto", "Он сказал, что …", "Passing on what someone said", "Она сказала, что опоздает."),
-        ("ne-podskazhete", "Не подскажете, где / есть ли …?", "Asking a question politely", "Не подскажете, есть ли здесь рядом аптека?"),
         ("poka", "Пока …, …", "Saying two things happen at the same time", "Пока я готовил ужин, дети смотрели мультфильм."),
         ("posle-togo-kak", "После того как / Перед тем как …", "Putting two events in order", "После того как мы поужинали, мы пошли гулять."),
         ("chem-tem", "Чем + comparative, тем + comparative", "Saying two things change together", "Чем больше читаешь, тем лучше понимаешь."),
@@ -79,20 +83,19 @@ PATTERNS: tuple[Pattern, ...] = (
         ("sebya", "verb + себя", "Talking about what you do to yourself", "Он долго смотрел на себя в зеркало."),
         ("stoit", "… стоит + perfective infinitive", "Saying something deserves the effort", "Этот фильм стоит посмотреть."),
         ("vdrug", "imperfective past …, и вдруг + perfective past", "Telling a story in the past", "Мы гуляли по парку, и вдруг пошёл снег."),
-    ),
-    *level(
-        "B2",
         ("esli-by-past", "Если бы + past …, … бы (about the past)", "Imagining a different past", "Если бы я знал заранее, я бы пришёл раньше."),
-        ("nado-bylo", "Надо было + infinitive", "Regretting or criticising something in the past", "Надо было взять зонт."),
         ("mog-by", "Ты мог бы / могла бы + infinitive", "Saying what was possible but did not happen", "Ты мог бы меня предупредить."),
         ("gerund-imperfective", "…, + imperfective adverbial participle (-я / -а)", "Joining two actions in one sentence", "Он шёл по улице, слушая музыку."),
         ("gerund-perfective", "perfective adverbial participle (-в), …", "Saying one thing came right after another", "Закончив работу, она пошла домой."),
         ("active-participle", "noun, + active participle (-щий / -вший) …", "Pointing at the one person or thing you mean", "Человек, стоящий у входа, — наш директор."),
+    ),
+    *level(
+        "B2",
+        ("nado-bylo", "Надо было + infinitive", "Regretting or criticising something in the past", "Надо было взять зонт."),
         ("vryad-li", "Вряд ли …", "Saying you are unsure of something", "Вряд ли он успеет к началу."),
         ("yakoby", "якобы / будто бы …", "Reporting what people say", "Он якобы болел всю неделю."),
         ("govoryat", "Говорят, что …", "Reporting what people in general say", "Говорят, что зима будет холодной."),
         ("kak-tolko", "Как только …, …", "Saying one thing followed another at once", "Как только я пришёл домой, начался дождь."),
-        ("ne-tolko-no-i", "не только …, но и …", "Adding a second, stronger point", "Она не только поёт, но и сама пишет песни."),
         ("chto-kasaetsya", "Что касается + genitive, …", "Limiting a statement to one respect", "Что касается цены, тут мы можем договориться."),
         ("v-to-vremya-kak", "…, в то время как …", "Comparing two sides of something", "Брат любит шумные компании, в то время как сестра предпочитает тишину."),
         ("vmesto-togo-chtoby", "Вместо того чтобы + infinitive, …", "Setting a fact against what you would expect", "Вместо того чтобы отдыхать, он весь отпуск работал."),
@@ -102,6 +105,7 @@ PATTERNS: tuple[Pattern, ...] = (
         ("prishlos", "Мне пришлось + infinitive", "Saying what you had to do", "Мне пришлось уйти с работы пораньше."),
         ("kak-budto", "…, как будто …", "Comparing with something that is not so", "Он говорит так, как будто всё знает."),
         ("ni-ni", "ни …, ни …", "Saying no to two things at once", "У меня нет ни времени, ни сил."),
+        ("raz-uzh", "Раз уж …, …", "Saying what follows from how things now stand", "Раз уж ты здесь, помоги мне с ужином."),
     ),
     *level(
         "C1",
@@ -122,7 +126,6 @@ PATTERNS: tuple[Pattern, ...] = (
         "C2",
         ("chut-bylo-ne", "чуть было не + perfective past", "Saying something almost happened", "Я чуть было не опоздал на поезд."),
         ("ne-meshalo-by", "Не мешало бы + infinitive", "Suggesting someone try something", "Тебе не мешало бы выспаться."),
-        ("raz-uzh", "Раз уж …, …", "Saying what follows from how things now stand", "Раз уж ты здесь, помоги мне с ужином."),
         ("skoree-chem", "Скорее + future …, чем + infinitive …", "Choosing the worse rather than the unacceptable", "Я скорее уйду с работы, чем буду это терпеть."),
         ("tak-i-ne", "так и не + perfective past", "Saying something never happened after all", "Он так и не позвонил."),
         ("delo-ne-v-tom", "Дело не в том, что …, а в том, что …", "Saying what really matters", "Дело не в том, что я устал, а в том, что мне это неинтересно."),
