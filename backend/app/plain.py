@@ -148,6 +148,10 @@ def convert(value, kind):
         if not isinstance(value, list):
             raise ValidationError("a list is expected")
         return [convert(item, args[0]) for item in value]
+    if origin is dict:
+        if not isinstance(value, dict):
+            raise ValidationError("an object is expected")
+        return {convert(key, args[0]): convert(item, args[1]) for key, item in value.items()}
     if kind in _SIMPLE:
         return _SIMPLE[kind](value)
     if isinstance(kind, type) and issubclass(kind, BaseModel):
@@ -259,6 +263,8 @@ def dump(value):
         return value.model_dump()
     if isinstance(value, list):
         return [dump(item) for item in value]
+    if isinstance(value, dict):
+        return {key: dump(item) for key, item in value.items()}
     return value
 
 
@@ -292,6 +298,8 @@ def _schema(kind, constraints: Constraints, definitions: dict) -> dict:
     if origin is list:
         items = _schema(args[0], Constraints(), definitions)
         return {"type": "array", "items": items, **_constraint_schema(kind, constraints)}
+    if origin is dict:
+        return {"type": "object", "additionalProperties": _schema(args[1], Constraints(), definitions)}
     if kind in _JSON_TYPES:
         return {"type": _JSON_TYPES[kind], **_constraint_schema(kind, constraints)}
     if kind.__name__ not in definitions:
