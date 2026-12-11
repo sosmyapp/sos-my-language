@@ -8,6 +8,7 @@ from .conversation import Correction, Message, TutorReply, tutor_reply
 from .db import current_language, get_connection
 from .llm import LLMError
 from .review import Review, write_review
+from .settings import learner_level
 from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
 router = APIRouter(prefix="/api")
@@ -43,6 +44,8 @@ class Conversation(BaseModel):
     review: Review | None = None
     # What the two know besides the situation, for a topic made from a text; None otherwise.
     background: str | None = None
+    # The CEFR level it is held at; None for one held slightly above the learner.
+    level: str | None = None
 
     def setting(self) -> str:
         """The situation as the tutor is told it, with the background when there is one."""
@@ -64,6 +67,8 @@ class ConversationSummary(BaseModel):
 
 class StartRequest(BaseModel):
     topic_id: int
+    # The CEFR level to hold it at; the learner's level when left out.
+    level: Literal["A1", "A2", "B1", "B2", "C1", "C2"] | None = None
 
 
 class SayRequest(BaseModel):
@@ -128,8 +133,16 @@ def start_conversation(body: StartRequest) -> Conversation:
         if topic is None:
             raise HTTPException(status_code=404, detail="Topic not found")
         created = conn.execute(
-            "INSERT INTO conversations (target, topic_id, title, situation, background) VALUES (?, ?, ?, ?, ?)",
-            (topic["target"], body.topic_id, topic["title"], topic["situation"], topic["background"]),
+            "INSERT INTO conversations (target, topic_id, title, situation, background, level)"
+            " VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                topic["target"],
+                body.topic_id,
+                topic["title"],
+                topic["situation"],
+                topic["background"],
+                body.level or learner_level() or None,
+            ),
         )
         conn.execute(
             "INSERT INTO messages (conversation_id, role, text) VALUES (?, 'tutor', ?)",
@@ -189,7 +202,9 @@ def reply(conversation_id: int) -> TutorReply:
     if saved.messages[-1].role != "learner":
         raise HTTPException(status_code=409, detail="There is nothing new to reply to.")
     try:
-        result = tutor_reply(saved.setting(), [Message(role=m.role, text=m.text) for m in saved.messages])
+        result = tutor_reply(
+            saved.setting(), [Message(role=m.role, text=m.text) for m in saved.messages], saved.level
+        )
     except LLMError as e:
         raise HTTPException(status_code=502, detail=str(e)) from e
     fix = result.correction

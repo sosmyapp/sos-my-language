@@ -4,6 +4,8 @@ from ..base import Language, kokoro
 from .openers import OPENERS
 from .patterns import PATTERNS
 from .reading import READING_LEVELS
+from .speaking import OPENERS as EXAM_OPENERS
+from .speaking import SPEAKING_LEVELS
 
 # Short forms that are spelled differently from their words, and the ones that follow no rule.
 IRREGULAR = {"won't": "will not", "can't": "can not", "cannot": "can not", "shan't": "shall not", "let's": "let us"}
@@ -62,7 +64,7 @@ ENGLISH = Language(
         kokoro("bm_fable", "Fable · British · male"),
     ),
     sample="Hi! It's nice to see you. How has your week been so far?",
-    openers=OPENERS,
+    openers={**OPENERS, **EXAM_OPENERS},
     patterns=PATTERNS,
     pattern_slots='"+ verb", "+ -ing", "+ past participle", "+ noun", or "…"',
     pattern_example=(
@@ -70,4 +72,5 @@ ENGLISH = Language(
     ),
     instruction_example="Say that you regret not leaving earlier.",
     reading_levels=READING_LEVELS,
+    speaking_levels=SPEAKING_LEVELS,
 )

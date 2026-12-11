@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
-import type { Topic } from '../types'
+import type { Level, Topic } from '../types'
+import { LEVELS, useSettingsStore } from './settings'
 
 /** What the learner types to add a topic; an empty opening line is written by the tutor. */
 export interface TopicDraft {
@@ -11,6 +12,8 @@ export interface TopicDraft {
 
 /** The category the learner's own topics are shown under. */
 export const OWN = 'Yours'
+/** The category of the tasks of the speaking part of the language's exam, shown level by level. */
+export const EXAM = 'Exam'
 
 /** Whether what was pasted is a web link and nothing else. */
 export const isLink = (pasted: string) => /^https?:\/\/\S+$/.test(pasted.trim())
@@ -27,6 +30,8 @@ export const useTopicsStore = defineStore('topics', {
     addError: '',
     // The category chosen on the home page; kept while the app is open.
     category: '',
+    // The level the tasks of the exam are shown at; the learner's level while none was chosen.
+    level: '' as Level | '',
   }),
   getters: {
     /** The categories that have topics, in the order the backend lists them; the learner's own last. */
@@ -35,8 +40,18 @@ export const useTopicsStore = defineStore('topics', {
     active(state): string {
       return this.categories.includes(state.category) ? state.category : (this.categories[0] ?? '')
     },
+    /** The levels the exam has tasks at, from A1 up. */
+    examLevels: (state): Level[] => LEVELS.filter((level) => state.topics.some((topic) => topic.levels.includes(level))),
+    /** The level the tasks of the exam are shown at: the chosen one, else the learner's, else the first. */
+    activeLevel(state): Level | '' {
+      const learner = useSettingsStore().level
+      for (const level of [state.level, learner]) if (level && this.examLevels.includes(level)) return level
+      return this.examLevels[0] ?? ''
+    },
     shown(state): Topic[] {
-      return state.topics.filter((topic) => categoryOf(topic) === this.active)
+      const listed = state.topics.filter((topic) => categoryOf(topic) === this.active)
+      if (this.active !== EXAM) return listed
+      return listed.filter((topic) => this.activeLevel && topic.levels.includes(this.activeLevel))
     },
   },
   actions: {

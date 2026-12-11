@@ -159,6 +159,18 @@ READING_LEVELS = MappingProxyType(
 
 
 @dataclass(frozen=True)
+class SpeakingLevel:
+    """How the speaking part of the language's exam of a level goes, so that a conversation at
+    the level, and later a mock exam, is held as it is."""
+
+    # Told to the tutor: the exam and its parts at the level, how the examiner speaks, and what
+    # the learner is expected to say.
+    guide: str
+    # The exam's tasks at the level, as titles of `db.EXAM_TASKS`, in the order of its parts.
+    tasks: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Pattern:
     id: str
     level: str
@@ -231,6 +243,8 @@ class Language:
     # What a drill's sentence is shown as when the learner's own language is this one: an
     # instruction, since there is nothing to translate from.
     instruction_example: str
+    # How the speaking part of the language's exam goes at each level.
+    speaking_levels: Mapping[str, SpeakingLevel]
     # How the partner addresses the learner, where the language makes a difference of it: in a
     # conversation, in the first line of the learner's own topic, and in that of a text's topic.
     # Whether the spaces between words can be taken from what speech recognition writes. Where

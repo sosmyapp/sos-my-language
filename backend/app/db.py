@@ -10,7 +10,81 @@ from .paths import DATA_DIR
 DB_PATH = DATA_DIR / "app.db"
 
 # The categories the built-in topics are shown under, in this order.
-CATEGORIES = ["Everyday", "Work", "School", "Shopping", "Food", "Travel", "Services", "Home", "Opinions"]
+CATEGORIES = ["Everyday", "Work", "School", "Shopping", "Food", "Travel", "Services", "Home", "Opinions", "Exam"]
+
+# The tasks of the speaking parts of the exams of the languages taught, as built-in topics shown
+# under "Exam": (title, the situation the tutor plays out). Each language says at which levels its
+# exam asks for which of them (`Language.speaking_levels`), so the same task is practised at the
+# level chosen, as that exam asks it there.
+EXAM_TASKS = [
+    (
+        "Questions about you",
+        "As in the first part of a speaking exam: the tutor, as the examiner, asks the learner about "
+        "themselves, their family, their work or studies, and their free time, one question at a time.",
+    ),
+    (
+        "Asking and answering on a theme",
+        "As in a speaking exam: the tutor gives an everyday theme, such as food or shopping, and the "
+        "two take turns asking each other a question on it and answering it.",
+    ),
+    (
+        "Making requests",
+        "As in a speaking exam: the tutor names an everyday thing or situation, and the learner asks "
+        "for something or asks someone to do something; then the tutor asks, and the learner replies.",
+    ),
+    (
+        "Telling about your life",
+        "As in a speaking exam: the learner talks for a minute or two about a part of their life the "
+        "tutor names, such as their home, their job, or a holiday, then answers a question or two.",
+    ),
+    (
+        "Describing a picture",
+        "As in a speaking exam: the tutor says what a photo of an everyday scene shows, and the "
+        "learner describes it, says what the people are doing and feeling and what may happen next, "
+        "and answers questions about it.",
+    ),
+    (
+        "Planning something together",
+        "As in a speaking exam: the tutor and the learner plan something together, such as a party, a "
+        "trip, or a visit, and agree on when, where, what to bring, and who does what.",
+    ),
+    (
+        "A role play",
+        "As in a speaking exam: the tutor sets up an everyday situation, such as a shop, an office, or "
+        "a phone call, and plays the other person; the learner gets what they need or solves a problem.",
+    ),
+    (
+        "Quick replies",
+        "As in a speaking exam: the tutor says one line of an everyday exchange at a time, and the "
+        "learner answers each naturally and fittingly, then the tutor goes on to another situation.",
+    ),
+    (
+        "Giving a short talk",
+        "As in a speaking exam: the tutor gives a theme, the learner gives a short, structured talk on "
+        "it, with their experience, how it is in their country, its pros and cons, and their opinion, "
+        "and then answers the tutor's questions about it.",
+    ),
+    (
+        "Discussing a question",
+        "As in a speaking exam: the tutor and the learner discuss a question of public interest, give "
+        "and support their opinions, react to each other's arguments, and try to come to a conclusion.",
+    ),
+    (
+        "Explaining data",
+        "As in a speaking exam: the tutor reads out the main figures of a survey or a chart, and the "
+        "learner explains what they show, what may be behind them, and what may follow from them.",
+    ),
+    (
+        "Talking about a text",
+        "As in a speaking exam: the tutor tells the learner what a short text says, the learner sums "
+        "up its main points and gives their view on it, and the two discuss it.",
+    ),
+    (
+        "Negotiating a decision",
+        "As in a speaking exam: the tutor and the learner have to choose among a few proposals, weigh "
+        "them, argue for their choice, and reach an agreement.",
+    ),
+]
 
 # Built-in topics: (title, the situation the tutor plays out, category). Each language being
 # taught has the tutor's opening line of every one of them, by its title.
@@ -246,6 +320,8 @@ SEED_TOPICS = [
         "tutor asks for details and reasons.",
         "Opinions",
     ),
+    # Exam
+    *((title, situation, "Exam") for title, situation in EXAM_TASKS),
 ]
 
 
@@ -328,7 +404,10 @@ CREATE TABLE IF NOT EXISTS conversations (
     situation TEXT NOT NULL,
     started_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
     review TEXT,
-    background TEXT
+    background TEXT,
+    -- The CEFR level it is held at, as the speaking part of the language's exam asks; NULL for
+    -- one held slightly above the learner, as before levels were given.
+    level TEXT
 );
 
 -- One line of a conversation, in the order they were said. The delivery columns and the
@@ -569,6 +648,12 @@ def _add_reading_lines_to_saved_words(conn: sqlite3.Connection) -> None:
         )
 
 
+def _add_level_to_conversations(conn: sqlite3.Connection) -> None:
+    """For a database from before conversations were held at a level."""
+    if "level" not in [column["name"] for column in conn.execute("PRAGMA table_info(conversations)")]:
+        conn.execute("ALTER TABLE conversations ADD COLUMN level TEXT")
+
+
 def init_db() -> None:
     global _chosen
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -578,6 +663,7 @@ def init_db() -> None:
         conn.executescript(SCHEMA)
         _add_lines_to_saved_words(conn)
         _add_reading_lines_to_saved_words(conn)
+        _add_level_to_conversations(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
         # learner already used for a topic of their own is left to them.

@@ -26,6 +26,15 @@ class Topic(BaseModel):
     # What the tutor knows besides the situation: the summary of the text the topic was made
     # from. None for every other topic.
     background: str | None = None
+    # For a task of the speaking part of the language's exam: the levels the exam asks it at.
+    # Empty for every other topic.
+    levels: list[str] = []
+
+
+def _levels(title: str, category: str | None) -> list[str]:
+    if category != "Exam":
+        return []
+    return [level for level, speaking in current_language().speaking_levels.items() if title in speaking.tasks]
 
 
 class NewTopic(BaseModel):
@@ -153,7 +162,7 @@ def list_topics() -> list[Topic]:
             "SELECT id, title, situation, opener, custom, category, background FROM topics WHERE target = ? ORDER BY id",
             (current_language().code,),
         ).fetchall()
-    topics = [Topic(**dict(row)) for row in rows]
+    topics = [Topic(**dict(row), levels=_levels(row["title"], row["category"])) for row in rows]
     place = {category: i for i, category in enumerate(CATEGORIES)}
     return sorted(topics, key=lambda t: (t.custom, place.get(t.category, len(place)), t.id))
 

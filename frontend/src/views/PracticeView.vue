@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import LookupText from '../components/LookupText.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { api } from '../api'
+import { LEVELS } from '../stores/settings'
 import CorrectionCard from '../components/CorrectionCard.vue'
 import DeliveryNote from '../components/DeliveryNote.vue'
 import MorseSignal from '../components/MorseSignal.vue'
@@ -46,9 +48,13 @@ function hear(text: string | null) {
   speech.speak(text)
 }
 
+// The level a task of the exam was chosen at on the home page; the conversation is held at it.
+const route = useRoute()
+const level = computed(() => LEVELS.find((l) => l === route.query.level) ?? null)
+
 function begin(topic: Topic) {
   recorder.release()
-  store.begin(topic)
+  store.begin(topic, level.value)
   error.value = ''
   hear(topic.opener)
 }
@@ -122,7 +128,10 @@ onBeforeUnmount(() => {
     <template v-else-if="store.topic && store.topic.id === id">
       <header class="mt-2 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 class="text-2xl font-semibold">{{ tc(store.topic.title) }}</h1>
+          <h1 class="text-2xl font-semibold">
+            {{ tc(store.topic.title) }}
+            <span v-if="store.level" class="badge badge-primary badge-soft badge-sm align-middle">{{ store.level }}</span>
+          </h1>
           <p class="text-sm text-base-content/70">{{ tc(store.topic.situation) }}</p>
         </div>
         <button class="btn btn-ghost btn-sm" :disabled="busy || recorder.recording.value" @click="begin(store.topic)">

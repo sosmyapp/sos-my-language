@@ -4,6 +4,8 @@ from ..base import Language, piper
 from .openers import OPENERS
 from .patterns import PATTERNS
 from .reading import READING_LEVELS
+from .speaking import OPENERS as EXAM_OPENERS
+from .speaking import SPEAKING_LEVELS
 
 # Small numbers as words, with their figures. "Одна", "одно", and "две" are the forms of
 # "один" and "два" before a feminine or neuter noun.
@@ -48,7 +50,7 @@ RUSSIAN = Language(
         piper("ru_RU-ruslan-medium", "Ruslan · male", 63_201_294 + 4_882),
     ),
     sample="Привет! Как здорово тебя видеть. Как прошла твоя неделя?",
-    openers=OPENERS,
+    openers={**OPENERS, **EXAM_OPENERS},
     patterns=PATTERNS,
     pattern_slots='"+ infinitive", "+ genitive", "+ dative", "+ past", "perfective", or "…"',
     pattern_example='from "Надо было выйти раньше" with "Надо было выйти" marked: "Надо было + infinitive"',
@@ -64,4 +66,5 @@ RUSSIAN = Language(
     ),
     text_address='Say "ты" to the learner, in words that need neither a masculine nor a feminine form for them.',
     reading_levels=READING_LEVELS,
+    speaking_levels=SPEAKING_LEVELS,
 )

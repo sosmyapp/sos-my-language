@@ -4,6 +4,8 @@ from ..base import Language, supertonic
 from .openers import OPENERS
 from .patterns import PATTERNS
 from .reading import READING_LEVELS
+from .speaking import OPENERS as EXAM_OPENERS
+from .speaking import SPEAKING_LEVELS
 
 # Native Korean numbers said on their own ("고양이가 셋 있어요"), with their figures. The forms
 # before a counter ("세 마리") and the Sino-Korean ones ("일", "이", "사") are left out: each is
@@ -48,7 +50,7 @@ KOREAN = Language(
         supertonic("M5", "M5 · male", 291_469),
     ),
     sample="안녕하세요! 만나서 반가워요. 이번 주는 어떻게 지냈어요?",
-    openers=OPENERS,
+    openers={**OPENERS, **EXAM_OPENERS},
     patterns=PATTERNS,
     pattern_slots='"V-", "A-", "N", "-아/어요", "-(으)ㄹ", or "…"',
     pattern_example='from "더 일찍 출발할 걸 그랬어요" with "출발할 걸 그랬어요" marked: "V-(으)ㄹ 걸 그랬어요"',
@@ -61,4 +63,5 @@ KOREAN = Language(
     opener_address="Use 해요체, or 반말 between close friends, as the situation calls for.",
     text_address="Speak to the learner in 해요체.",
     reading_levels=READING_LEVELS,
+    speaking_levels=SPEAKING_LEVELS,
 )

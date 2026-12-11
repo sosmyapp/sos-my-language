@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Topic } from '../types'
 import { usePracticeStore } from './practice'
 
-const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null }
+const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null, levels: [] }
 const CORRECTION = { original: 'I go', improved: 'I went', explanation: 'Past tense.' }
 const AUDIO = new Blob(['audio'])
 
@@ -64,6 +64,18 @@ describe('practice', () => {
       delivery: { clarity: 80, unclear_words: ['beach'], words_per_minute: null },
     })
     expect(store.phase).toBe('idle')
+  })
+
+  it('starts a conversation at the level a task of the exam was chosen at', async () => {
+    const backend = fakeBackend({
+      '/transcribe': [200, heard('Hello.')],
+      '/conversations/7/reply': [200, { reply: 'Fine.', correction: null }],
+    })
+    const store = usePracticeStore()
+    store.begin({ ...TOPIC, category: 'Exam', levels: ['A2', 'B1'] }, 'B1')
+    expect(store.level).toBe('B1')
+    await store.say(AUDIO)
+    expect(backend.sent['/conversations']).toEqual({ topic_id: 1, level: 'B1' })
   })
 
   it('asks to try again when no speech was recognized', async () => {

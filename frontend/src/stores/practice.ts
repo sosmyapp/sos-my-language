@@ -2,12 +2,14 @@ import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
 import { transcribe, type Spoken, type Transcript } from '../transcribe'
-import type { Correction, Message, Phase, Review, Topic } from '../types'
+import type { Correction, Level, Message, Phase, Review, Topic } from '../types'
 
 /** The conversation in progress with the tutor. */
 export const usePracticeStore = defineStore('practice', {
   state: () => ({
     topic: null as Topic | null,
+    // The level the conversation is held at, for a task of the exam; null for the learner's own.
+    level: null as Level | null,
     messages: [] as Message[],
     phase: 'idle' as Phase,
     error: '',
@@ -29,9 +31,10 @@ export const usePracticeStore = defineStore('practice', {
     },
   },
   actions: {
-    begin(topic: Topic) {
+    begin(topic: Topic, level: Level | null = null) {
       this.session++
       this.topic = topic
+      this.level = level
       this.messages = [{ role: 'tutor', text: topic.opener }]
       this.phase = 'idle'
       this.error = ''
@@ -84,7 +87,8 @@ export const usePracticeStore = defineStore('practice', {
       this.phase = 'thinking'
       try {
         if (this.conversationId === null) {
-          const started = await api<{ id: number }>('/conversations', { method: 'POST', json: { topic_id: this.topic.id } })
+          const json = { topic_id: this.topic.id, ...(this.level ? { level: this.level } : {}) }
+          const started = await api<{ id: number }>('/conversations', { method: 'POST', json })
           if (session !== this.session) return null
           this.conversationId = started.id
         }

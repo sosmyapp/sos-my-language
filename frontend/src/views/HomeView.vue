@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import MorseSignal from '../components/MorseSignal.vue'
-import { isLink, useTopicsStore } from '../stores/topics'
+import { EXAM, isLink, useTopicsStore } from '../stores/topics'
 import { useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
 
@@ -84,9 +84,27 @@ onMounted(() => store.load())
         </button>
       </div>
 
+      <!-- The tasks of the speaking part of the exam, as the exam of each level asks them. -->
+      <div v-if="store.active === EXAM && store.examLevels.length" class="flex flex-wrap gap-2" role="tablist" :aria-label="t('common.levels')">
+        <button
+          v-for="level in store.examLevels"
+          :key="level"
+          role="tab"
+          :aria-selected="level === store.activeLevel"
+          class="btn btn-xs rounded-full"
+          :class="level === store.activeLevel ? 'btn-secondary' : 'btn-ghost bg-base-100'"
+          @click="store.level = level"
+        >
+          {{ level }}
+        </button>
+      </div>
+
       <div v-for="topic in store.shown" :key="topic.id" class="card card-border bg-base-100 transition hover:border-primary">
         <div class="card-body flex-row flex-wrap items-center gap-3">
-          <RouterLink class="flex grow basis-64 items-center gap-4" :to="{ name: 'practice', params: { id: topic.id } }">
+          <RouterLink
+            class="flex grow basis-64 items-center gap-4"
+            :to="{ name: 'practice', params: { id: topic.id }, query: topic.levels.length && store.activeLevel ? { level: store.activeLevel } : {} }"
+          >
             <div class="grow">
               <h2 class="card-title text-lg">
                 {{ tc(topic.title) }}

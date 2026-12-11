@@ -6,6 +6,8 @@ from ..base import Language, piper
 from .openers import OPENERS
 from .patterns import PATTERNS
 from .reading import READING_LEVELS
+from .speaking import OPENERS as EXAM_OPENERS
+from .speaking import SPEAKING_LEVELS
 
 # Small numbers as words, with their figures. "Un" and "una" are left out: they are articles far
 # more often than numbers, and the gender of an article is worth hearing.
@@ -63,7 +65,7 @@ SPANISH = Language(
         piper("es_ES-carlfm-x_low", "Carlfm · from Spain · male · lower quality", 28_130_791 + 4_159),
     ),
     sample="¡Hola! Qué alegría verte. ¿Qué tal tu semana?",
-    openers=OPENERS,
+    openers={**OPENERS, **EXAM_OPENERS},
     patterns=PATTERNS,
     pattern_slots='"+ infinitive", "+ subjunctive", "+ past participle", "+ gerund", "+ noun", or "…"',
     pattern_example=(
@@ -82,4 +84,5 @@ SPANISH = Language(
     ),
     text_address='Say "tú" to the learner, in words that need neither a masculine nor a feminine form for them.',
     reading_levels=READING_LEVELS,
+    speaking_levels=SPEAKING_LEVELS,
 )

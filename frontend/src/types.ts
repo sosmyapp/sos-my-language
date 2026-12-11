@@ -10,6 +10,8 @@ export interface Topic {
   category: string | null
   /** For a topic made from a text: the summary of it that the partner knows. Null otherwise. */
   background: string | null
+  /** For a task of the speaking part of the language's exam: the levels the exam asks it at. */
+  levels: string[]
 }
 
 /** How a line was spoken, measured from the audio by the local Whisper model. */
