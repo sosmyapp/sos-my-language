@@ -56,7 +56,7 @@ function print() {
 </script>
 
 <template>
-  <section class="mt-2 grid gap-2 rounded-box bg-base-100 p-3 text-sm" :aria-label="t('export.label')">
+  <section class="mt-2 grid gap-2 rounded-box bg-base-100 p-3 text-sm" :aria-label="t('video.export')">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
       <label class="label cursor-pointer gap-2">
         <input v-model="times" type="checkbox" class="checkbox checkbox-sm" />
@@ -82,7 +82,7 @@ function print() {
       <button v-if="desktop" class="btn btn-sm" @click="savePdf">{{ t('export.pdf') }}</button>
       <button class="btn btn-sm" @click="print">{{ t('export.print') }}</button>
     </div>
-    <div v-if="failed" role="alert" class="alert alert-error alert-soft">{{ t('export.failed') }}</div>
+    <div v-if="failed" role="alert" class="alert alert-error alert-soft">{{ t('video.exportFailed') }}</div>
 
     <Teleport to="body">
       <article class="print-sheet">

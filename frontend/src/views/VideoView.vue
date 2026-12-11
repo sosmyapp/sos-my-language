@@ -301,7 +301,7 @@ onBeforeUnmount(() => recorder.release())
           </button>
           <!-- The Android app's pages can neither save a file nor print. -->
           <button v-if="!isNative()" class="btn btn-ghost btn-sm" :aria-expanded="exporting" @click="exporting = !exporting">
-            {{ t('export.label') }}
+            {{ t('video.export') }}
           </button>
         </div>
 
