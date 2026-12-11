@@ -340,14 +340,14 @@ onBeforeUnmount(() => recorder.release())
         <div v-if="player.error.value" role="alert" class="alert alert-error alert-soft mt-2">{{ player.error.value }}</div>
 
         <div class="mt-3 flex flex-wrap items-center gap-2">
-          <button class="btn btn-sm" :disabled="!player.ready.value" :aria-label="t('video.previousSentence')" @click="step(-1)">{{ t('video.previous') }}</button>
+          <button class="btn btn-sm" :disabled="!player.ready.value" :aria-label="t('play.previousSentence')" @click="step(-1)">{{ t('play.previous') }}</button>
           <button class="btn btn-primary btn-sm" :disabled="!player.ready.value" @click="toggle">
-            {{ player.playing.value ? t('video.pause') : playOn ? t('video.playVideo') : t('video.play') }}
+            {{ player.playing.value ? t('play.pause') : playOn ? t('video.playVideo') : t('play.sentence') }}
           </button>
-          <button class="btn btn-sm" :disabled="!player.ready.value" :aria-label="t('video.nextSentence')" @click="step(1)">{{ t('video.next') }}</button>
+          <button class="btn btn-sm" :disabled="!player.ready.value" :aria-label="t('play.nextSentence')" @click="step(1)">{{ t('play.next') }}</button>
           <label class="label cursor-pointer gap-2 text-sm" :title="t('video.playOnHint')">
             <input v-model="playOn" type="checkbox" class="toggle toggle-sm" />
-            {{ t('video.playOn') }}
+            {{ t('play.on') }}
           </label>
           <label class="label cursor-pointer gap-2 text-sm">
             <input v-model="repeat" type="checkbox" class="toggle toggle-sm" :disabled="playOn" />
