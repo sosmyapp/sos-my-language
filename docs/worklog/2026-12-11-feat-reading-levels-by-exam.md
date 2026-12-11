@@ -24,7 +24,7 @@ word lists such as the Goethe A2 Wortliste.
   - C1 article: 442 words, 21.0.
   The other exams were read from their official samples and specifications: Cambridge English
   (A1 Movers to C2 Proficiency), the DELE specifications and models, ТРКИ/TORFL demo tests, and
-  TOPIK past papers (levels 1–6 taken as A1–C2). None of these materials is added to the
+  TOPIK past papers (levels 1–6 linked to A1–C2 by NIIED). None of these materials is added to the
   repository.
 - **What a level's text is like now belongs to the language** (`backend/app/languages/<language>/reading.py`).
   For each level a `ReadingLevel` gives:
@@ -56,6 +56,12 @@ word lists such as the Goethe A2 Wortliste.
       inventory;
     - the Korean guide keeps A1–A2 to the beginner list's grammar, B1 to the easier
       intermediate items, and B2 to the whole intermediate list.
+- **TOPIK–CEFR link.** NIIED's TOPIK–CEFR table (2023) officially links levels 1–6 to A1–C2.
+  - It confirms the mapping first taken from a research paper.
+  - Its level descriptions set the length of a Korean text in paragraphs: one short paragraph at
+    level 1, up to a long text of several paragraphs at level 6.
+  - They also set the kind of subject: personal and daily life at level 1, up to unfamiliar
+    abstract and social subjects at levels 5–6.
 - **CEFR.** The prompt says what a reader of the level can read, from the CEFR's overall reading
   comprehension scale (Companion Volume, 2020). It is in our own words: the volume forbids
   reproduction without written permission.

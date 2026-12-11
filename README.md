@@ -341,7 +341,7 @@ your own.
 What a text of each level is like is taken from the reading texts of the exams of the language
 practised, as their sample papers show them: the Goethe-Zertifikat for German, Cambridge English
 (A1 Movers to C2 Proficiency) for English, the DELE for Spanish, the ТРКИ (TORFL) for Russian,
-and TOPIK for Korean (levels 1 to 6 taken as A1 to C2). For each level the prompt names the exam
+and TOPIK for Korean (levels 1 to 6, linked to A1 to C2 by NIIED's TOPIK-CEFR table of 2023). For each level the prompt names the exam
 and gives the length, the sentences and grammar, and the words of its texts: from a German email
 of 50 to 90 words with sentences of about eight words, in the words of the Goethe A1 word list, to
 an article of 400 to 500 words at C1. Where the exam publishes word lists (Goethe A1 to B1,
