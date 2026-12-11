@@ -1,17 +1,18 @@
 """What a German text to read is like at each level: like the reading texts of the Goethe-Institut's
 exams of the level, as their sample papers (Modellsätze) show them. The lengths are those of the
 longest texts of a paper, the sentences those measured in them; the words those of the exam's
-word list (about 650 at A1, 1300 at A2, 2400 at B1). The kinds of text and the topics are those
-of the papers."""
+word list (about 650 at A1, 1300 at A2, 2400 at B1), whose example sentences have about 5, 6,
+and 7 words. The kinds of text are those of the papers; the topics those of the papers, and at
+A1 those of the A1 list's inventory of topics."""
 
 from ..base import ReadingLevel
 
 READING_LEVELS = {
     "A1": ReadingLevel(
         "As in the reading texts of the Goethe-Zertifikat A1 (Start Deutsch 1): 50 to 90 words. "
-        "Sentences of about 8 words, main clauses only, and now and then one with weil or dass. The "
-        "present, the modal verbs (können, möchten, müssen), and the imperative; the Perfekt of a few "
-        "common verbs at most. Only the words of the Goethe A1 word list, about 650. Concrete facts "
+        "Statements, questions, and requests of 5 to 10 words, main clauses only, and now and then "
+        "one with weil or dass. The present, the modal verbs (können, möchten, müssen), and the "
+        "imperative; the Perfekt of a few common verbs at most. Only the words of the Goethe A1 word list, about 650. Concrete facts "
         "a reader can act on: who, when, where, what to bring.",
         kinds=(
             "a short email to a friend",
@@ -21,14 +22,16 @@ READING_LEVELS = {
             "a page of a website with information",
         ),
         topics=(
-            "introducing oneself",
-            "family and friends",
-            "home and living",
-            "food and drink",
-            "shopping and prices",
-            "times, dates, and appointments",
+            "oneself, one's family, and one's day",
+            "home and moving house",
+            "the weather, plants, and animals",
             "travel and transport",
-            "free time",
+            "food, drink, and restaurants",
+            "shopping and clothes",
+            "the post office, the bank, and the telephone",
+            "school and learning languages",
+            "work and holidays",
+            "free time, sport, and the internet",
         ),
     ),
     "A2": ReadingLevel(
