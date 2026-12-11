@@ -4,6 +4,7 @@ level. The kind of text changes from one to the next, and the words to learn of 
 not asked for again, so that reading after reading brings other words."""
 
 import json
+import random
 from typing import Annotated, Literal
 
 from .db import current_language, get_connection
@@ -43,6 +44,15 @@ class NewReading(BaseModel):
 
 class ForLevel(BaseModel):
     level: Level
+
+
+class ForSuggestions(BaseModel):
+    level: Level
+    # "exam": from what the reading texts of the exam of the level are about; "any": from any
+    # area of life and knowledge, for words beyond the exam.
+    scope: Literal["exam", "any"] = "exam"
+    # Topics suggested a moment ago, not to be suggested again.
+    shown: list[Annotated[str, StringConstraints(max_length=200)]] = Field(default=[], max_length=40)
 
 
 class Suggestions(BaseModel):
@@ -102,17 +112,62 @@ Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
 
 
+# Areas of life and knowledge for topics beyond the exam, so that the words read range widely.
+ANY_AREAS = (
+    "animals", "plants and gardens", "the oceans", "space and astronomy", "weather and climate",
+    "the human body", "the mind and feelings", "medicine", "food and its history", "inventions",
+    "technology", "the internet", "transport", "architecture and buildings", "cities", "villages and the countryside",
+    "history", "archaeology", "famous people", "everyday jobs", "money and trade", "art and painting",
+    "music", "film and theatre", "books and stories", "languages and words", "festivals and customs",
+    "sport", "games and puzzles", "fashion and clothes", "the home", "families", "friendship",
+    "schools around the world", "travel and exploration", "maps and places", "mysteries and unsolved questions",
+    "records and extremes", "nature and the environment", "energy", "science experiments", "maths in daily life",
+    "crafts and making things", "volunteering and helping others", "law and rules", "the future",
+)
+
+# What a topic looks at, given with each area so that the topics do not all start from the
+# learner's own life.
+ANGLES = (
+    "a person and what they did",
+    "a particular place",
+    "an event that happened",
+    "a surprising fact or discovery",
+    "how something works or is made",
+    "a question people disagree about",
+    "a short story with characters",
+    "something from the past",
+    "how people live somewhere else in the world",
+    "a practical problem and how to solve it",
+)
+
 SUGGEST_PROMPT = """\
 You are a teacher of {target} who suggests what a learner could read about. Suggest 5 topics
 for short texts in {target} that suit a learner at CEFR level {level}: topics whose words and
-ideas they can handle at that level and that are worth learning the words of. Take them from
-what the reading texts of the {target} exam of the level are often about: {areas}. Make them
-different from each other and from the topics the learner read about before.
+ideas they can handle at that level and that are worth learning the words of. {source}
+
+Take one topic from each line below, looking at its area from the angle given:
+{pairs}
+
+Make each topic concrete: a particular person, place, event, thing, or situation, not a general
+one ("a night market in Taipei", not "my favourite food"). At most one may be about the
+learner's own life. Make them different from each other, from the topics the learner read about
+before, and from those suggested a moment ago.
 
 Write each topic as a short phrase of at most 8 words in {language}, the learner's own language.
 
 Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
+
+SOURCES = {
+    "exam": "The areas are among those the reading texts of the {target} exam of the level are often about.",
+    "any": "The areas are taken at random from all of life and knowledge, so that the learner meets words of every kind.",
+}
+
+
+def _pairs(areas: tuple[str, ...]) -> str:
+    """Five areas at random, each with an angle at random, one to a line."""
+    picked = random.sample(areas, min(5, len(areas)))
+    return "\n".join(f"- {area} — {random.choice(ANGLES)}" for area in picked)
 
 
 def _recent_words(conn) -> list[str]:
@@ -180,23 +235,30 @@ def _load(conn, reading_id: int) -> Reading:
 
 
 @router.post("/readings/suggestions", response_model=Suggestions)
-def suggest_topics(body: ForLevel) -> Suggestions:
-    """Topics to read about at a level, other than those read about before."""
+def suggest_topics(body: ForSuggestions) -> Suggestions:
+    """Topics to read about at a level, from areas and angles taken at random, other than those
+    read about before or suggested a moment ago."""
     with get_connection() as conn:
         rows = conn.execute(
             "SELECT topic FROM readings WHERE target = ? ORDER BY id DESC LIMIT 30", (current_language().code,)
         ).fetchall()
     read = list(dict.fromkeys(row["topic"] for row in rows))
+    target = current_language().name
+    areas = current_language().reading_levels[body.level].topics if body.scope == "exam" else ANY_AREAS
     try:
         reply = complete(
             SUGGEST_PROMPT.format(
-                target=current_language().name,
+                target=target,
                 level=body.level,
-                areas=", ".join(current_language().reading_levels[body.level].topics),
+                source=SOURCES[body.scope].format(target=target),
+                pairs=_pairs(tuple(areas)),
                 language=feedback_language(),
                 schema=Suggestions.model_json_schema(),
             ),
-            "Topics read about before: " + ("; ".join(read) if read else "none"),
+            "Topics read about before: "
+            + ("; ".join(read) if read else "none")
+            + "\nTopics suggested a moment ago: "
+            + ("; ".join(body.shown) if body.shown else "none"),
             max_tokens=1000,
             response_format={"type": "json_object"},
             reasoning_effort="low",

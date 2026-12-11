@@ -10,6 +10,10 @@ export const useReadingsStore = defineStore('readings', {
     error: '',
     // Topics suggested for the level chosen last.
     suggestions: [] as string[],
+    // Where they come from: what the exam's reading texts are about, or any area at all.
+    scope: 'exam' as 'exam' | 'any',
+    // Every topic suggested while the app is open, so the next ones are others (the newest 40).
+    shown: [] as string[],
     suggesting: false,
     suggestError: '',
     writing: false,
@@ -43,17 +47,46 @@ export const useReadingsStore = defineStore('readings', {
       }
     },
 
-    /** Has topics suggested to read about at a level. */
+    /** Topics to read about at a level, other than those suggested before. */
+    async topicsFor(level: Level, scope: 'exam' | 'any'): Promise<string[]> {
+      const { topics } = await api<{ topics: string[] }>('/readings/suggestions', {
+        method: 'POST',
+        json: { level, scope, shown: this.shown },
+      })
+      this.shown = [...this.shown, ...topics].slice(-40)
+      return topics
+    },
+
+    /** Has topics suggested to read about at a level, from the areas chosen. */
     async suggest(level: Level) {
       this.suggesting = true
       this.suggestError = ''
       try {
-        this.suggestions = (await api<{ topics: string[] }>('/readings/suggestions', { method: 'POST', json: { level } })).topics
+        this.suggestions = await this.topicsFor(level, this.scope)
       } catch (e) {
         this.suggestError = (e as Error).message
       } finally {
         this.suggesting = false
       }
+    },
+
+    /** Has a text written at a level on a topic from any area of life, taken at random. */
+    async writeAnything(level: Level): Promise<Reading | null> {
+      this.writing = true
+      this.writeError = ''
+      let topics: string[]
+      try {
+        topics = await this.topicsFor(level, 'any')
+      } catch (e) {
+        this.writeError = (e as Error).message
+        this.writing = false
+        return null
+      }
+      if (!topics.length) {
+        this.writing = false
+        return null
+      }
+      return this.write(topics[Math.floor(Math.random() * topics.length)], level)
     },
 
     /** Has a text written on a topic at a level; resolves with it, or null with `writeError` set. */

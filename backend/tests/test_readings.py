@@ -169,11 +169,39 @@ def test_topics_for_the_level_are_suggested_in_the_learners_language(client, mod
 
 
 
-def test_topics_are_suggested_from_what_the_texts_of_the_exam_of_the_level_are_about(client, model):
+def named(system: str, areas) -> list[str]:
+    return [area for area in areas if f"{area} —" in system]
+
+
+def test_topics_are_suggested_from_five_of_the_areas_of_the_exam_of_the_level_each_from_its_own_angle(client, model):
     client.put("/api/language", json={"language": "de"})
     suggest(client, model, "B1")
     system, _ = model.calls[0]
-    assert all(topic in system for topic in GERMAN.reading_levels["B1"].topics)
+    assert len(named(system, GERMAN.reading_levels["B1"].topics)) == 5
+    assert sum(f"— {angle}" in system for angle in readings.ANGLES) >= 1
+
+
+def test_the_areas_change_from_one_suggestion_to_the_next(client, model):
+    areas = GERMAN.reading_levels["B1"].topics
+    client.put("/api/language", json={"language": "de"})
+    for _ in range(8):
+        suggest(client, model, "B1")
+    picked = {tuple(named(system, areas)) for system, _ in model.calls}
+    assert len(picked) > 1
+
+
+def test_topics_beyond_the_exam_come_from_any_area_of_life_and_knowledge(client, model):
+    model.reply = SUGGESTED
+    client.post("/api/readings/suggestions", json={"level": "A2", "scope": "any"})
+    system, _ = model.calls[0]
+    assert len(named(system, readings.ANY_AREAS)) == 5
+    assert "exam" not in system
+
+
+def test_topics_suggested_a_moment_ago_are_not_suggested_again(client, model):
+    model.reply = SUGGESTED
+    client.post("/api/readings/suggestions", json={"level": "A2", "shown": ["기차 여행", "이웃과의 대화"]})
+    assert "기차 여행" in model.calls[0][1] and "이웃과의 대화" in model.calls[0][1]
 
 def test_the_topics_of_earlier_readings_are_not_suggested_again(client, model):
     write(client)

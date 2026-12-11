@@ -32,6 +32,12 @@ async function write() {
   void router.push({ name: 'reading', params: { id: reading.id } })
 }
 
+// A text on a topic from any area of life, taken at random, for words beyond the exam.
+async function writeAnything() {
+  const reading = await store.writeAnything(level.value)
+  if (reading) void router.push({ name: 'reading', params: { id: reading.id } })
+}
+
 async function remove(id: number) {
   await store.remove(id)
   confirming.value = null
@@ -63,8 +69,25 @@ onMounted(() => store.load())
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <div class="join" role="radiogroup" :aria-label="t('readings.scope')">
+            <button
+              v-for="scope in (['exam', 'any'] as const)"
+              :key="scope"
+              type="button"
+              role="radio"
+              :aria-checked="store.scope === scope"
+              class="btn join-item btn-xs"
+              :class="store.scope === scope ? 'btn-secondary' : 'btn-ghost bg-base-200'"
+              @click="store.scope = scope"
+            >
+              {{ scope === 'exam' ? t('readings.scopeExam') : t('readings.scopeAny') }}
+            </button>
+          </div>
           <button class="btn btn-ghost btn-sm" type="button" :disabled="store.suggesting || store.writing" @click="store.suggest(level)">
             {{ t('readings.suggest') }}
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="store.suggesting || store.writing" @click="writeAnything">
+            {{ t('readings.writeAnything') }}
           </button>
           <MorseSignal v-if="store.suggesting" animated />
           <button
