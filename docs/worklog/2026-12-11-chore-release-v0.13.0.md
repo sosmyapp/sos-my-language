@@ -17,6 +17,8 @@ Release what was merged since v0.12.0 as v0.13.0.
     - Varied topics to read about: five areas and angles taken at random each time, concrete
       topics, none of those just shown; topics from the exam's areas or from any area of life and
       knowledge; and "Write on any topic", which writes a text on a topic left to chance (#42).
+    - A test of those suggestions that failed about one run in five counts the areas by their
+      whole line (#44); the app is unchanged by it.
 - Saved data: unchanged.
 - Packages: none new.
 
