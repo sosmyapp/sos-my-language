@@ -333,6 +333,8 @@ const pt: Record<keyof typeof en, string> = {
   'settings.upToDate': 'Você tem a versão mais recente.',
   'settings.newVersion': 'A versão {version} está disponível.',
   'settings.download': 'Baixar',
+  'settings.updateAndRestart': 'Atualizar e reiniciar',
+  'settings.installing': 'Baixando a atualização…',
   'settings.checkFailed': 'Não foi possível procurar atualizações: {error}',
   'settings.openSource': 'Código aberto',
   'settings.openSourceBody':

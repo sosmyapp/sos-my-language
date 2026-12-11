@@ -331,6 +331,8 @@ const vi: Record<keyof typeof en, string> = {
   'settings.upToDate': 'Bạn đang dùng phiên bản mới nhất.',
   'settings.newVersion': 'Đã có phiên bản {version}.',
   'settings.download': 'Tải xuống',
+  'settings.updateAndRestart': 'Cập nhật và khởi động lại',
+  'settings.installing': 'Đang tải bản cập nhật…',
   'settings.checkFailed': 'Không kiểm tra được cập nhật: {error}',
   'settings.openSource': 'Mã nguồn mở',
   'settings.openSourceBody': 'SOS My Language là phần mềm mã nguồn mở theo Giấy phép MIT. Ứng dụng được xây dựng từ các sản phẩm dưới đây.',

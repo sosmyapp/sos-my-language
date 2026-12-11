@@ -194,12 +194,26 @@ onMounted(async () => {
   if (store.llm) show(store.llm)
 })
 
-// The version of the app, and a newer one when the learner looked for it. The desktop app looks
-// for it itself, as its menu does, and offers to install it; elsewhere the page asks GitHub.
+// The version of the app, and a newer one when the learner looked for it. In the desktop app the
+// app itself is asked, and installs it (or opens its download page) when the learner says so.
 const checking = ref(false)
 const update = ref<Release | null>(null)
 const upToDate = ref(false)
 const updateError = ref('')
+
+// The app downloads the update and restarts; the window says how far it got.
+const installing = ref(false)
+
+async function install() {
+  installing.value = true
+  try {
+    await window.desktop?.installUpdate?.()
+  } catch (e) {
+    updateError.value = (e as Error).message
+  } finally {
+    installing.value = false
+  }
+}
 
 async function checkUpdates() {
   checking.value = true
@@ -207,11 +221,8 @@ async function checkUpdates() {
   upToDate.value = false
   updateError.value = ''
   try {
-    if (window.desktop?.checkForUpdates) await window.desktop.checkForUpdates()
-    else {
-      update.value = await checkForUpdate()
-      upToDate.value = !update.value
-    }
+    update.value = await checkForUpdate()
+    upToDate.value = !update.value
   } catch (e) {
     updateError.value = (e as Error).message
   } finally {
@@ -478,7 +489,10 @@ async function checkUpdates() {
         </button>
         <p v-if="update" class="flex flex-wrap items-center gap-3 text-sm">
           {{ t('settings.newVersion', { version: update.version }) }}
-          <a class="btn btn-primary btn-sm" :href="update.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
+          <a v-if="update.url" class="btn btn-primary btn-sm" :href="update.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
+          <button v-else class="btn btn-primary btn-sm" :disabled="installing" @click="install">
+            {{ installing ? t('settings.installing') : update.installable ? t('settings.updateAndRestart') : t('settings.download') }}
+          </button>
         </p>
         <p v-else-if="upToDate" class="text-sm text-base-content/70">{{ t('settings.upToDate') }}</p>
         <p v-if="updateError" class="text-sm text-error">{{ t('settings.checkFailed', { error: updateError }) }}</p>

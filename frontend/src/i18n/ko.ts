@@ -323,6 +323,8 @@ const ko: Record<keyof typeof en, string> = {
   'settings.upToDate': '최신 버전입니다.',
   'settings.newVersion': '{version} 버전이 나왔습니다.',
   'settings.download': '내려받기',
+  'settings.updateAndRestart': '업데이트하고 다시 시작',
+  'settings.installing': '업데이트를 내려받는 중…',
   'settings.checkFailed': '업데이트를 확인하지 못했습니다: {error}',
   'settings.openSource': '오픈 소스',
   'settings.openSourceBody': 'SOS My Language는 MIT 라이선스의 오픈 소스입니다. 아래의 작업물로 만들어졌습니다.',

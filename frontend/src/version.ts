@@ -20,16 +20,24 @@ export function isNewer(candidate: string, current: string): boolean {
 
 export interface Release {
   version: string
-  /** The page to download it from. */
-  url: string
+  /** The page to download it from; null in the desktop app, which gets it itself. */
+  url: string | null
+  /** Whether the desktop app can install it and restart, rather than open its download page. */
+  installable: boolean
 }
 
-/** The latest release when it is newer than this app; null when this one is the latest. */
+/** The latest release when it is newer than this app; null when this one is the latest. The
+ * desktop app is asked itself, since it is the one that installs it. */
 export async function checkForUpdate(): Promise<Release | null> {
+  const desktop = typeof window === 'undefined' ? undefined : window.desktop
+  if (desktop?.checkForUpdates) {
+    const found = await desktop.checkForUpdates()
+    return found && { version: found.version, url: null, installable: found.installable }
+  }
   const response = await fetch(LATEST_RELEASE, { headers: { Accept: 'application/vnd.github+json' } })
   if (!response.ok) throw new Error(`GitHub answered ${response.status}`)
   const release = (await response.json()) as { tag_name?: string; html_url?: string }
   const tag = release.tag_name ?? ''
   if (!isNewer(tag, APP_VERSION) || !release.html_url) return null
-  return { version: tag.replace(/^v/, ''), url: release.html_url }
+  return { version: tag.replace(/^v/, ''), url: release.html_url, installable: false }
 }

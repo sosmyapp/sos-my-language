@@ -13,7 +13,7 @@ Show the app's own version in Settings, and let the learner check for updates th
 
 - **Version**: Vite puts the version of `frontend/package.json` into the page at build time (`__APP_VERSION__`); the three version files always match, so it is the version of every part of the app. `frontend/src/version.ts` holds it.
 - **Settings**: a card above "Open source" with "Version x.y.z" as its title and a "Check for updates" button.
-  - In the desktop app the button runs the app's own check, as **Check for Updates…** in the menu does (`check-for-updates` over the preload bridge), so a newer release is offered and installed the same way, and "up to date" is said in the same dialog.
+  - The result is shown on the page, in the learner's language: that the app is up to date, or which version is out. The desktop app's own dialogs (of its menu's **Check for Updates…**) are in English, so the button does not use them: the page asks the desktop app over the preload bridge (`check-for-updates`), which looks for the release without a dialog, and when there is one shows "Update and restart" where the app can replace itself, or "Download" where it cannot (`install-update` then installs it as the menu does, or opens its download page).
   - Elsewhere (Android, a browser) the page asks GitHub for the latest release of this repository and says either that the app is up to date or which version is out, with a link to its release page. Versions are compared by their numbers (0.10.0 is newer than 0.9.9).
 - Texts of the card in every language of the pages; README and README.ko describe the button.
 

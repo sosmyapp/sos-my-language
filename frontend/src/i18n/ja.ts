@@ -331,6 +331,8 @@ const ja: Record<keyof typeof en, string> = {
   'settings.upToDate': '最新のバージョンです。',
   'settings.newVersion': 'バージョン {version} が利用できます。',
   'settings.download': 'ダウンロード',
+  'settings.updateAndRestart': 'アップデートして再起動',
+  'settings.installing': 'アップデートをダウンロード中…',
   'settings.checkFailed': 'アップデートを確認できませんでした: {error}',
   'settings.openSource': 'オープンソース',
   'settings.openSourceBody':

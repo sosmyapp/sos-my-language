@@ -333,6 +333,8 @@ const ru: Record<keyof typeof en, string> = {
   'settings.upToDate': 'У вас последняя версия.',
   'settings.newVersion': 'Доступна версия {version}.',
   'settings.download': 'Скачать',
+  'settings.updateAndRestart': 'Обновить и перезапустить',
+  'settings.installing': 'Загрузка обновления…',
   'settings.checkFailed': 'Не удалось проверить обновления: {error}',
   'settings.openSource': 'Открытый исходный код',
   'settings.openSourceBody': 'SOS My Language — программа с открытым исходным кодом под лицензией MIT. В ней использованы перечисленные ниже проекты.',

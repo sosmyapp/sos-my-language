@@ -333,6 +333,8 @@ const bn: Record<keyof typeof en, string> = {
   'settings.upToDate': 'আপনার কাছে সর্বশেষ ভার্সন আছে।',
   'settings.newVersion': 'ভার্সন {version} এসেছে।',
   'settings.download': 'ডাউনলোড করুন',
+  'settings.updateAndRestart': 'আপডেট করে আবার চালু করুন',
+  'settings.installing': 'আপডেট ডাউনলোড হচ্ছে…',
   'settings.checkFailed': 'আপডেট দেখা যায়নি: {error}',
   'settings.openSource': 'ওপেন সোর্স',
   'settings.openSourceBody': 'SOS My Language MIT লাইসেন্সের অধীনে ওপেন সোর্স। নিচের কাজগুলো ব্যবহার করে এটি তৈরি।',

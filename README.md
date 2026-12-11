@@ -107,8 +107,9 @@ place, so to uninstall completely, move the app to the Trash and then delete tha
 The installed app asks GitHub for the latest release when it starts. When there is a newer one,
 it offers to update: one click downloads it, replaces the app, and opens it again, with your
 settings kept. You can also choose **SOS My Language → Check for Updates…**, or **Check for
-updates** at the bottom of Settings, which also shows the version you have. On Android that
-button asks GitHub for the latest release and gives a link to download it.
+updates** at the bottom of Settings, which also shows the version you have and says what it
+found in your language, with a button to update and restart. On Android it gives a link to
+download the new version.
 
 - The download is checked against the SHA-256 that GitHub reports for the release file, and only
   files from this repository's releases are accepted. The app is not signed by Apple, so that

@@ -340,6 +340,8 @@ const de: Record<keyof typeof en, string> = {
   'settings.upToDate': 'Du hast die neueste Version.',
   'settings.newVersion': 'Version {version} ist verfügbar.',
   'settings.download': 'Herunterladen',
+  'settings.updateAndRestart': 'Aktualisieren und neu starten',
+  'settings.installing': 'Update wird heruntergeladen…',
   'settings.checkFailed': 'Updates konnten nicht geprüft werden: {error}',
   'settings.openSource': 'Open Source',
   'settings.openSourceBody':

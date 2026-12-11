@@ -333,6 +333,8 @@ const hi: Record<keyof typeof en, string> = {
   'settings.upToDate': 'आपके पास सबसे नया वर्ज़न है।',
   'settings.newVersion': 'वर्ज़न {version} उपलब्ध है।',
   'settings.download': 'डाउनलोड करें',
+  'settings.updateAndRestart': 'अपडेट करें और फिर से शुरू करें',
+  'settings.installing': 'अपडेट डाउनलोड हो रहा है…',
   'settings.checkFailed': 'अपडेट नहीं देखे जा सके: {error}',
   'settings.openSource': 'ओपन सोर्स',
   'settings.openSourceBody': 'SOS My Language, MIT लाइसेंस के तहत ओपन सोर्स है। इसे नीचे दिए गए प्रोजेक्ट की मदद से बनाया गया है।',

@@ -334,6 +334,8 @@ const it: Record<keyof typeof en, string> = {
   'settings.upToDate': 'Hai la versione più recente.',
   'settings.newVersion': 'È disponibile la versione {version}.',
   'settings.download': 'Scarica',
+  'settings.updateAndRestart': 'Aggiorna e riavvia',
+  'settings.installing': 'Download dell’aggiornamento…',
   'settings.checkFailed': 'Impossibile cercare aggiornamenti: {error}',
   'settings.openSource': 'Open source',
   'settings.openSourceBody': 'SOS My Language è open source, con licenza MIT. È realizzato grazie ai progetti qui sotto.',

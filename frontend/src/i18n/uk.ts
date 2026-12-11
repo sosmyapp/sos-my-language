@@ -334,6 +334,8 @@ const uk: Record<keyof typeof en, string> = {
   'settings.upToDate': 'У вас найновіша версія.',
   'settings.newVersion': 'Доступна версія {version}.',
   'settings.download': 'Завантажити',
+  'settings.updateAndRestart': 'Оновити й перезапустити',
+  'settings.installing': 'Завантаження оновлення…',
   'settings.checkFailed': 'Не вдалося перевірити оновлення: {error}',
   'settings.openSource': 'Відкритий код',
   'settings.openSourceBody':

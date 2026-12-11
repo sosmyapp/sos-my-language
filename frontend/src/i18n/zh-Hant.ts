@@ -325,6 +325,8 @@ const zhHant: Record<keyof typeof en, string> = {
   'settings.upToDate': '已是最新版本。',
   'settings.newVersion': '版本 {version} 已推出。',
   'settings.download': '下載',
+  'settings.updateAndRestart': '更新並重新啟動',
+  'settings.installing': '正在下載更新…',
   'settings.checkFailed': '無法檢查更新：{error}',
   'settings.openSource': '開放原始碼',
   'settings.openSourceBody': 'SOS My Language 是以 MIT 授權條款釋出的開放原始碼軟體,並採用了下列專案的成果。',

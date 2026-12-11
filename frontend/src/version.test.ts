@@ -21,12 +21,20 @@ describe('version', () => {
 
   it('finds a newer release with the page to download it from', async () => {
     vi.stubGlobal('fetch', release('v99.0.0'))
-    expect(await checkForUpdate()).toEqual({ version: '99.0.0', url: 'https://github.com/x/releases/tag/v99.0.0' })
+    expect(await checkForUpdate()).toEqual({ version: '99.0.0', url: 'https://github.com/x/releases/tag/v99.0.0', installable: false })
   })
 
   it('finds nothing when the latest release is this one', async () => {
     vi.stubGlobal('fetch', release(`v${pkg.version}`))
     expect(await checkForUpdate()).toBeNull()
+  })
+
+  it('asks the desktop app, which can install the update itself', async () => {
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    vi.stubGlobal('window', { desktop: { savePdf: vi.fn(), checkForUpdates: async () => ({ version: '99.0.0', installable: true }) } })
+    expect(await checkForUpdate()).toEqual({ version: '99.0.0', url: null, installable: true })
+    expect(fetch).not.toHaveBeenCalled()
   })
 
   it('says why it could not check', async () => {

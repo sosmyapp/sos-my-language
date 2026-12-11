@@ -355,8 +355,10 @@ declare global {
     /** What the desktop app does for the page (see desktop/src/preload.ts); missing in a browser. */
     desktop?: {
       savePdf(name: string): Promise<boolean>
-      /** Looks for a newer release and offers it, as the app's menu does. Missing in older builds. */
-      checkForUpdates?(): Promise<void>
+      /** The newer release, if any, and whether the app can install it itself. */
+      checkForUpdates?(): Promise<{ version: string; installable: boolean } | null>
+      /** Installs the newer release and restarts, or opens its download page. */
+      installUpdate?(): Promise<void>
     }
   }
   /** The app's version from package.json, put in by Vite. */

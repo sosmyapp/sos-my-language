@@ -323,6 +323,8 @@ const zhHans: Record<keyof typeof en, string> = {
   'settings.upToDate': '已是最新版本。',
   'settings.newVersion': '版本 {version} 已发布。',
   'settings.download': '下载',
+  'settings.updateAndRestart': '更新并重新启动',
+  'settings.installing': '正在下载更新…',
   'settings.checkFailed': '无法检查更新：{error}',
   'settings.openSource': '开源',
   'settings.openSourceBody': 'SOS My Language 是采用 MIT 许可证的开源软件，基于以下项目构建。',

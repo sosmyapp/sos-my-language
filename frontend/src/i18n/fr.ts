@@ -333,6 +333,8 @@ const fr: Record<keyof typeof en, string> = {
   'settings.upToDate': 'Vous avez la dernière version.',
   'settings.newVersion': 'La version {version} est disponible.',
   'settings.download': 'Télécharger',
+  'settings.updateAndRestart': 'Mettre à jour et redémarrer',
+  'settings.installing': 'Téléchargement de la mise à jour…',
   'settings.checkFailed': 'Impossible de rechercher les mises à jour : {error}',
   'settings.openSource': 'Open source',
   'settings.openSourceBody': 'SOS My Language est un logiciel open source sous licence MIT. Il repose sur les projets ci-dessous.',

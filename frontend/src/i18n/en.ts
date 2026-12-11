@@ -329,6 +329,8 @@ export default {
   'settings.upToDate': 'You have the latest version.',
   'settings.newVersion': 'Version {version} is available.',
   'settings.download': 'Download',
+  'settings.updateAndRestart': 'Update and restart',
+  'settings.installing': 'Downloading the update…',
   'settings.checkFailed': 'Could not check for updates: {error}',
   'settings.openSource': 'Open source',
   'settings.openSourceBody': 'SOS My Language is open source under the MIT License. It is built with the work below.',

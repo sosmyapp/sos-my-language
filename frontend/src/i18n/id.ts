@@ -333,6 +333,8 @@ const id: Record<keyof typeof en, string> = {
   'settings.upToDate': 'Kamu memakai versi terbaru.',
   'settings.newVersion': 'Versi {version} sudah tersedia.',
   'settings.download': 'Unduh',
+  'settings.updateAndRestart': 'Perbarui dan mulai ulang',
+  'settings.installing': 'Mengunduh pembaruan…',
   'settings.checkFailed': 'Tidak dapat memeriksa pembaruan: {error}',
   'settings.openSource': 'Open source',
   'settings.openSourceBody':

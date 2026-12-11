@@ -333,6 +333,8 @@ const tr: Record<keyof typeof en, string> = {
   'settings.upToDate': 'En son sürümü kullanıyorsun.',
   'settings.newVersion': '{version} sürümü çıktı.',
   'settings.download': 'İndir',
+  'settings.updateAndRestart': 'Güncelle ve yeniden başlat',
+  'settings.installing': 'Güncelleme indiriliyor…',
   'settings.checkFailed': 'Güncellemeler denetlenemedi: {error}',
   'settings.openSource': 'Açık kaynak',
   'settings.openSourceBody':

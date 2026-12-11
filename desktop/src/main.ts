@@ -163,13 +163,36 @@ async function ask(message: string, detail: string, buttons: string[]): Promise<
   return response
 }
 
+/** The newest release when it is newer than this app; throws when GitHub cannot be asked. */
+async function latestUpdate(): Promise<Update | null> {
+  const release = await fetchLatestRelease(fetch, `SOS-My-Language/${app.getVersion()}`)
+  return findUpdate(release, app.getVersion(), process.arch)
+}
+
+/** Where the app is, when it can replace itself with the update, and why not when it cannot. */
+function installation(update: Update): { bundle: string | null; blocker: string | null } {
+  const bundle = bundlePath(app.getPath('exe'))
+  // Only the macOS app replaces itself, so elsewhere the reason is given whatever the release holds.
+  const blocker =
+    update.archive || process.platform !== 'darwin'
+      ? replaceBlocker({ packaged: app.isPackaged, platform: process.platform, bundle, writable })
+      : 'This release cannot be installed from inside the app.'
+  return { bundle: blocker || !update.archive ? null : bundle, blocker }
+}
+
+/** Install the update when the app can replace itself, else open its download page. */
+async function installOrOpen(update: Update) {
+  const { bundle } = installation(update)
+  if (bundle) await installUpdate(update, bundle)
+  else void shell.openExternal(update.notesUrl)
+}
+
 /** Look for a newer release. `manual` is true when the user asked, so every outcome is reported. */
 async function checkForUpdates(manual: boolean) {
   if (updating) return
   let update: Update | null
   try {
-    const release = await fetchLatestRelease(fetch, `SOS-My-Language/${app.getVersion()}`)
-    update = findUpdate(release, app.getVersion(), process.arch)
+    update = await latestUpdate()
   } catch (e) {
     // Offline or rate-limited: say so only when the user asked.
     if (manual) await ask('Could not check for updates', (e as Error).message, ['OK'])
@@ -180,15 +203,10 @@ async function checkForUpdates(manual: boolean) {
     return
   }
 
-  const bundle = bundlePath(app.getPath('exe'))
-  // Only the macOS app replaces itself, so elsewhere the reason is given whatever the release holds.
-  const blocker =
-    update.archive || process.platform !== 'darwin'
-      ? replaceBlocker({ packaged: app.isPackaged, platform: process.platform, bundle, writable })
-      : 'This release cannot be installed from inside the app.'
+  const { bundle, blocker } = installation(update)
   const title = `SOS My Language ${update.version} is available`
   const have = `You have ${app.getVersion()}.`
-  if (blocker || !update.archive || !bundle) {
+  if (!bundle) {
     const choice = await ask(title, `${have} ${blocker}`, ['Open the Download Page', 'Later'])
     if (choice === 0) void shell.openExternal(update.notesUrl)
     return
@@ -290,8 +308,17 @@ function setMenu() {
 
 /** The page asks for itself as a PDF; a page embedded in it (YouTube's player) may not. */
 function offerPdf() {
-  // "Check for updates" in Settings does what the menu item does.
-  ipcMain.handle('check-for-updates', () => checkForUpdates(true))
+  // "Check for updates" in Settings: the page says what was found in the learner's language, so
+  // nothing is asked here; it then asks to install the update (or to open its download page).
+  ipcMain.handle('check-for-updates', async () => {
+    const update = await latestUpdate()
+    return update && { version: update.version, installable: installation(update).bundle !== null }
+  })
+  ipcMain.handle('install-update', async () => {
+    if (updating) return
+    const update = await latestUpdate()
+    if (update) await installOrOpen(update)
+  })
   ipcMain.handle('save-pdf', async (event, name: unknown) => {
     const owner = window
     if (!owner || event.senderFrame !== owner.webContents.mainFrame || typeof name !== 'string') return false
