@@ -2,7 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { t } from '../i18n'
 import { useVideosStore } from '../stores/videos'
-import { fileName, toMarkdown, transcript } from '../transcript'
+import { fileName } from '../markdown'
+import { toMarkdown, transcript } from '../transcript'
 import type { Video } from '../types'
 
 // The sentences of a video, saved to a file or printed to be read on paper.
@@ -55,7 +56,7 @@ function print() {
 </script>
 
 <template>
-  <section class="mt-2 grid gap-2 rounded-box bg-base-100 p-3 text-sm" :aria-label="t('video.export')">
+  <section class="mt-2 grid gap-2 rounded-box bg-base-100 p-3 text-sm" :aria-label="t('export.label')">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
       <label class="label cursor-pointer gap-2">
         <input v-model="times" type="checkbox" class="checkbox checkbox-sm" />
@@ -71,17 +72,17 @@ function print() {
         />
         {{ t('translation.label') }}
       </label>
-      <span v-if="!translated" class="text-base-content/60">{{ t('video.exportNeedsTranslation') }}</span>
+      <span v-if="!translated" class="text-base-content/60">{{ t('export.needsTranslation') }}</span>
       <span v-else-if="included && videos.untranslated" role="status" class="text-warning">
         {{ t('translation.untranslated', { n: videos.untranslated }) }}
       </span>
     </div>
     <div class="flex flex-wrap gap-2">
-      <button class="btn btn-sm" @click="saveMarkdown">{{ t('video.exportMarkdown') }}</button>
-      <button v-if="desktop" class="btn btn-sm" @click="savePdf">{{ t('video.exportPdf') }}</button>
-      <button class="btn btn-sm" @click="print">{{ t('video.exportPrint') }}</button>
+      <button class="btn btn-sm" @click="saveMarkdown">{{ t('export.markdown') }}</button>
+      <button v-if="desktop" class="btn btn-sm" @click="savePdf">{{ t('export.pdf') }}</button>
+      <button class="btn btn-sm" @click="print">{{ t('export.print') }}</button>
     </div>
-    <div v-if="failed" role="alert" class="alert alert-error alert-soft">{{ t('video.exportFailed') }}</div>
+    <div v-if="failed" role="alert" class="alert alert-error alert-soft">{{ t('export.failed') }}</div>
 
     <Teleport to="body">
       <article class="print-sheet">
