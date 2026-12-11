@@ -68,7 +68,28 @@ describe('readings', () => {
     const store = useReadingsStore()
     await store.suggest('A2')
     expect(store.suggestions).toEqual(['Cats', 'Trains'])
-    expect(backend.sent['POST /readings/suggestions']).toEqual({ level: 'A2' })
+    expect(backend.sent['POST /readings/suggestions']).toEqual({ level: 'A2', scope: 'exam', shown: [] })
+  })
+
+  it('asks for other topics than those it just suggested, from the areas chosen', async () => {
+    const backend = fakeBackend({ 'POST /readings/suggestions': [200, { topics: ['Cats', 'Trains'] }] })
+    const store = useReadingsStore()
+    await store.suggest('A2')
+    store.scope = 'any'
+    await store.suggest('A2')
+    expect(backend.sent['POST /readings/suggestions']).toEqual({ level: 'A2', scope: 'any', shown: ['Cats', 'Trains'] })
+  })
+
+  it('writes a text on a topic from any area, taken at random', async () => {
+    const reading = { id: 3, topic: 'Cats', level: 'A2', kind: 'story', created_at: '', paragraphs: [], words: [] }
+    const backend = fakeBackend({
+      'POST /readings/suggestions': [200, { topics: ['Cats'] }],
+      'POST /readings': [201, reading],
+    })
+    const store = useReadingsStore()
+    expect(await store.writeAnything('A2')).toEqual(reading)
+    expect(backend.sent['POST /readings/suggestions']).toMatchObject({ level: 'A2', scope: 'any' })
+    expect(backend.sent['POST /readings']).toEqual({ topic: 'Cats', level: 'A2' })
   })
 
   it('says why no topics could be suggested', async () => {

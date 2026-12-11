@@ -26,7 +26,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **53 topics in 10 categories**: everyday chat, work, school, shopping, food, travel, services, home, giving your opinion, and exam practice: the tasks of the speaking part of the language's exam (Goethe, Cambridge, DELE, ТРКИ, TOPIK), level by level.
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
-- **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type or pick from suggestions. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
+- **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type, pick from suggestions (from the exam's topics or from any area of life), or leave to chance. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video or a text leads back to its place in it.
@@ -353,10 +353,15 @@ search asks the LLM up to seven times and takes about ten seconds.
 The Reading page has the LLM write a text in the language you practise, on a topic you type (in
 any language) at a CEFR level. The level starts as the one set under Settings, "Your level",
 which is kept for each language, and can be changed for each text. "Suggest topics" asks for
-five topics that suit the level, taken from what the reading texts of the language's exam of
-that level are often about (at German B1: everyday mishaps, the environment, tourism, learning
-languages, ...), in your own language and unlike those you have read about; choose one, or type
-your own.
+five topics that suit the level, in your own language. Under "Exam topics" they come from what
+the reading texts of the language's exam of that level are often about (at German B1: everyday
+mishaps, the environment, tourism, learning languages, ...); under "Any topic", from all areas
+of life and knowledge (animals, space, history, inventions, music, ...), for words beyond the
+exam. Each time five areas are taken at random, each looked at from an angle taken at random (a
+person, a place, an event, how something works, a short story, ...), so the topics are concrete
+and change from one time to the next, and they are unlike those you have read about or were just
+shown. Choose one, or type your own. "Write on any topic" writes a text on a topic from any area
+at once.
 
 What a text of each level is like is taken from the reading texts of the exams of the language
 practised, as their sample papers show them: the Goethe-Zertifikat for German, Cambridge English
