@@ -1,7 +1,9 @@
 """The sentences of a saved video in the learner's own language, written by the model when the
 learner asks for them and kept, so each sentence is translated once for each language."""
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from typing import Protocol, TypeVar
 
 from . import videos
 from .db import current_language, get_connection
@@ -10,6 +12,14 @@ from .settings import feedback_language
 from .web import APIRouter, BaseModel, Field, HTTPException
 
 router = APIRouter(prefix="/api")
+
+
+class _Sentence(Protocol):
+    id: int
+    text: str
+
+
+T = TypeVar("T", bound=_Sentence)
 
 # How many sentences one request translates; the parts of a long video are asked for at once.
 CHUNK = 40
@@ -76,6 +86,38 @@ def _save(language: str, found: dict[int, str]) -> None:
         )
 
 
+def _fill(sentences: list[T], kept: dict[int, str], write: Callable[[list[T]], dict[int, str]]) -> LLMError | None:
+    """Adds to `kept` the translations of the sentences not in it yet, by their id, a few dozen at a
+    time and some at once; `write` translates and keeps a part. Sentences a part failed on or the
+    model left out are asked for again, up to ROUNDS in all. Gives the last error, if any."""
+    error: LLMError | None = None
+
+    def run(part: list[T]) -> dict[int, str]:
+        nonlocal error
+        try:
+            return write(part)
+        except LLMError as e:
+            error = e
+            return {}
+
+    for _ in range(ROUNDS):
+        missing = [sentence for sentence in sentences if sentence.id not in kept]
+        if not missing:
+            break
+        parts = [missing[i : i + CHUNK] for i in range(0, len(missing), CHUNK)]
+        with ThreadPoolExecutor(max_workers=PARALLEL) as pool:
+            for written in pool.map(run, parts):
+                kept.update(written)
+    return error
+
+
+def _nothing_to_translate_into(target, language: str) -> None:
+    if target.is_named(language):
+        raise HTTPException(
+            status_code=422, detail=f"The feedback language is {target.name}, so there is nothing to translate into."
+        )
+
+
 @router.post("/videos/{video}/translations", response_model=VideoTranslation)
 def translate(video: int) -> VideoTranslation:
     """Every sentence of a saved video in the learner's language. Sentences translated before
@@ -84,10 +126,7 @@ def translate(video: int) -> VideoTranslation:
     language = feedback_language()
     # Asked for here: the parts are translated on other threads.
     target = current_language()
-    if target.is_named(language):
-        raise HTTPException(
-            status_code=422, detail=f"The feedback language is {target.name}, so there is nothing to translate into."
-        )
+    _nothing_to_translate_into(target, language)
     with get_connection() as conn:
         rows = conn.execute(
             """
@@ -97,27 +136,14 @@ def translate(video: int) -> VideoTranslation:
             (video, language),
         ).fetchall()
     kept = {row["line"]: row["text"] for row in rows}
-    error: LLMError | None = None
 
-    def run(part: list[videos.SavedLine]) -> dict[int, str]:
-        nonlocal error
-        try:
-            written = _translate(target.name, language, found.title, part)
-        except LLMError as e:
-            error = e
-            return {}
+    def write(part: list[videos.SavedLine]) -> dict[int, str]:
+        written = _translate(target.name, language, found.title, part)
         # Kept part by part, so what was translated before a failure is not asked for again.
         _save(language, written)
         return written
 
-    for _ in range(ROUNDS):
-        missing = [line for line in found.lines if line.id not in kept]
-        if not missing:
-            break
-        parts = [missing[i : i + CHUNK] for i in range(0, len(missing), CHUNK)]
-        with ThreadPoolExecutor(max_workers=PARALLEL) as pool:
-            for written in pool.map(run, parts):
-                kept.update(written)
+    error = _fill(found.lines, kept, write)
     if error and not any(line.id in kept for line in found.lines):
         raise HTTPException(status_code=502, detail=f"Could not translate the sentences: {error}")
     return VideoTranslation(
