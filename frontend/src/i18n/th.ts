@@ -28,6 +28,12 @@ const th: Record<keyof typeof en, string> = {
   'common.sentences': '{n} ประโยค',
   'common.pickTopic': 'เลือกหัวข้อ',
   'common.levels': 'ระดับ',
+  'exam.scene': 'ฉาก',
+  'exam.data': 'ข้อมูล',
+  'exam.text': 'บทความ',
+  'exam.points': 'การ์ด',
+  'exam.seconds': '{n} วินาที',
+  'exam.minutes': '{n} นาที',
   'common.adding': 'กำลังเพิ่ม…',
 
   'nav.conversation': 'สนทนา',

@@ -38,10 +38,10 @@ EXAM_TASKS = [
         "tutor names, such as their home, their job, or a holiday, then answers a question or two.",
     ),
     (
-        "Describing a picture",
-        "As in a speaking exam: the tutor says what a photo of an everyday scene shows, and the "
-        "learner describes it, says what the people are doing and feeling and what may happen next, "
-        "and answers questions about it.",
+        "Describing a scene",
+        "As in the picture task of a speaking exam: the learner looks at a scene shown on a card, "
+        "describes it, says what the people are doing and feeling and what may happen next, and "
+        "answers questions about it.",
     ),
     (
         "Planning something together",
@@ -71,13 +71,13 @@ EXAM_TASKS = [
     ),
     (
         "Explaining data",
-        "As in a speaking exam: the tutor reads out the main figures of a survey or a chart, and the "
-        "learner explains what they show, what may be behind them, and what may follow from them.",
+        "As in a speaking exam: the learner looks at the figures of a survey or a chart shown on a "
+        "card, and explains what they show, what may be behind them, and what may follow from them.",
     ),
     (
         "Talking about a text",
-        "As in a speaking exam: the tutor tells the learner what a short text says, the learner sums "
-        "up its main points and gives their view on it, and the two discuss it.",
+        "As in a speaking exam: the learner reads a short text shown on a card, sums up its main "
+        "points and gives their view on it, and the two discuss it.",
     ),
     (
         "Negotiating a decision",
@@ -654,6 +654,21 @@ def _add_level_to_conversations(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE conversations ADD COLUMN level TEXT")
 
 
+# Built-in tasks of the exam by the title they had before.
+RENAMED_EXAM_TASKS = {"Describing a picture": "Describing a scene"}
+
+
+def _refresh_exam_tasks(conn: sqlite3.Connection) -> None:
+    """For a database from before the tasks of the exam showed a card: their titles and
+    situations as they are now."""
+    for old, new in RENAMED_EXAM_TASKS.items():
+        conn.execute("UPDATE topics SET title = ? WHERE title = ? AND category = 'Exam'", (new, old))
+    conn.executemany(
+        "UPDATE topics SET situation = ? WHERE title = ? AND category = 'Exam' AND situation != ?",
+        [(situation, title, situation) for title, situation in EXAM_TASKS],
+    )
+
+
 def init_db() -> None:
     global _chosen
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -664,6 +679,7 @@ def init_db() -> None:
         _add_lines_to_saved_words(conn)
         _add_reading_lines_to_saved_words(conn)
         _add_level_to_conversations(conn)
+        _refresh_exam_tasks(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
         # learner already used for a topic of their own is left to them.

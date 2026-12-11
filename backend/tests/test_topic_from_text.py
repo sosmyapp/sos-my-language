@@ -44,7 +44,7 @@ def make(client, text=ARTICLE) -> dict:
 
 def test_a_topic_is_made_from_a_text_and_saved_as_the_learners_own(client, writer):
     made = make(client)
-    assert made == {"id": made["id"], **WRITTEN, "custom": True, "category": None, "levels": [], "openers": {}}
+    assert made == {"id": made["id"], **WRITTEN, "custom": True, "category": None, "levels": [], "tasks": {}}
     assert client.get("/api/topics").json()[-1] == made
     # The model got the text itself.
     assert ARTICLE in writer.user

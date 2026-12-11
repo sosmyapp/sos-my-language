@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import MorseSignal from '../components/MorseSignal.vue'
-import { EXAM, isLink, useTopicsStore } from '../stores/topics'
+import { duration, EXAM, isLink, useTopicsStore } from '../stores/topics'
 import { useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
 
 const settings = useSettingsStore()
 
 const store = useTopicsStore()
+
+// The exam of the level chosen, named under the tabs of the levels.
+const exam = computed(() => {
+  const level = store.activeLevel
+  return level ? (store.shown.find((topic) => topic.tasks[level])?.tasks[level].exam ?? '') : ''
+})
 
 // The form for a topic of the learner's own, shown on request.
 const writing = ref(false)
@@ -98,6 +104,7 @@ onMounted(() => store.load())
           {{ level }}
         </button>
       </div>
+      <p v-if="store.active === EXAM && exam" class="text-sm font-medium text-base-content/70">{{ exam }}</p>
 
       <div v-for="topic in store.shown" :key="topic.id" class="card card-border bg-base-100 transition hover:border-primary">
         <div class="card-body flex-row flex-wrap items-center gap-3">
@@ -110,6 +117,15 @@ onMounted(() => store.load())
                 {{ tc(topic.title) }}
               </h2>
               <p class="text-sm text-base-content/60">{{ tc(topic.situation) }}</p>
+              <template v-if="store.activeLevel && topic.tasks[store.activeLevel]">
+                <p class="mt-2 text-xs font-medium text-secondary">
+                  {{ topic.tasks[store.activeLevel].part
+                  }}<template v-if="topic.tasks[store.activeLevel].seconds"> · {{ duration(topic.tasks[store.activeLevel].seconds) }}</template>
+                </p>
+                <p class="mt-1 line-clamp-2 border-l-2 border-base-300 pl-2 text-sm italic text-base-content/70">
+                  {{ topic.tasks[store.activeLevel].opener }}
+                </p>
+              </template>
             </div>
             <span aria-hidden="true" class="text-2xl text-primary">›</span>
           </RouterLink>

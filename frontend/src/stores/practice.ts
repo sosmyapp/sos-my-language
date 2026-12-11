@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
 import { transcribe, type Spoken, type Transcript } from '../transcribe'
-import type { Correction, Level, Message, Phase, Review, Topic } from '../types'
+import type { Card, Correction, Level, Message, Phase, Review, Topic } from '../types'
 
 /** The conversation in progress with the tutor. */
 export const usePracticeStore = defineStore('practice', {
@@ -10,6 +10,8 @@ export const usePracticeStore = defineStore('practice', {
     topic: null as Topic | null,
     // The level the conversation is held at, for a task of the exam; null for the learner's own.
     level: null as Level | null,
+    // What the exam shows the learner for the task, next to the conversation; null for most topics.
+    card: null as Card | null,
     messages: [] as Message[],
     phase: 'idle' as Phase,
     error: '',
@@ -36,12 +38,27 @@ export const usePracticeStore = defineStore('practice', {
       this.topic = topic
       this.level = level
       // A task of the exam opens with its line at the level, as the backend saves it.
-      this.messages = [{ role: 'tutor', text: (level && topic.openers?.[level]) || topic.opener }]
+      const task = level ? topic.tasks?.[level] : undefined
+      this.messages = [{ role: 'tutor', text: task?.opener || topic.opener }]
+      this.card = task?.card ?? null
+      if (this.card?.kind === 'scene') this.showScene(this.card)
       this.phase = 'idle'
       this.error = ''
       this.conversationId = null
       this.unsaved = false
       this.review = null
+    },
+
+    /** Shows what the picture of a card shows in the learner's own language, once the backend has
+     * written it; as it is until then, or if that fails. */
+    async showScene(card: Card) {
+      const session = this.session
+      try {
+        const { lines } = await api<{ lines: string[] }>('/topics/scene', { method: 'POST', json: { lines: card.lines } })
+        if (session === this.session && this.card === card) this.card = { ...card, lines }
+      } catch {
+        // The scene stays as the exam's papers describe it.
+      }
     },
 
     /** Transcribes what the learner said and gets the tutor's reply; resolves with the reply to read aloud. */

@@ -28,6 +28,12 @@ const pl: Record<keyof typeof en, string> = {
   'common.sentences': 'Zdania: {n}',
   'common.pickTopic': 'Wybierz temat',
   'common.levels': 'Poziomy',
+  'exam.scene': 'Scena',
+  'exam.data': 'Dane',
+  'exam.text': 'Tekst',
+  'exam.points': 'Karta',
+  'exam.seconds': '{n} s',
+  'exam.minutes': '{n} min',
   'common.adding': 'Dodawanie…',
 
   'nav.conversation': 'Rozmowa',

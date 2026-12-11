@@ -301,8 +301,8 @@
   "As in a speaking exam: the tutor names an everyday thing or situation, and the learner asks for something or asks someone to do something; then the tutor asks, and the learner replies.": "เหมือนในการสอบพูด: คู่สนทนาบอกสิ่งของหรือสถานการณ์ในชีวิตประจำวัน แล้วคุณขอสิ่งใดสิ่งหนึ่งหรือขอให้ใครช่วยทำอะไร จากนั้นคู่สนทนาเป็นฝ่ายขอ และคุณตอบ",
   "Telling about your life": "เล่าเรื่องชีวิตของคุณ",
   "As in a speaking exam: the learner talks for a minute or two about a part of their life the tutor names, such as their home, their job, or a holiday, then answers a question or two.": "เหมือนในการสอบพูด: คุณพูดหนึ่งถึงสองนาทีเกี่ยวกับเรื่องหนึ่งในชีวิตที่คู่สนทนากำหนด เช่น บ้าน งาน หรือวันหยุด แล้วตอบคำถามหนึ่งหรือสองข้อ",
-  "Describing a picture": "บรรยายภาพ",
-  "As in a speaking exam: the tutor says what a photo of an everyday scene shows, and the learner describes it, says what the people are doing and feeling and what may happen next, and answers questions about it.": "เหมือนในการสอบพูด: คู่สนทนาบอกว่าภาพถ่ายฉากในชีวิตประจำวันมีอะไรบ้าง แล้วคุณบรรยายภาพนั้น บอกว่าคนในภาพกำลังทำอะไร รู้สึกอย่างไร และอะไรอาจเกิดขึ้นต่อไป แล้วตอบคำถามเกี่ยวกับภาพ",
+  "Describing a scene": "บรรยายฉาก",
+  "As in the picture task of a speaking exam: the learner looks at a scene shown on a card, describes it, says what the people are doing and feeling and what may happen next, and answers questions about it.": "เหมือนข้อสอบบรรยายภาพในการสอบพูด: คุณดูฉากบนการ์ด บรรยายฉากนั้น บอกว่าผู้คนกำลังทำอะไร รู้สึกอย่างไร และอะไรอาจเกิดขึ้นต่อไป แล้วตอบคำถามเกี่ยวกับฉากนั้น",
   "Planning something together": "วางแผนด้วยกัน",
   "As in a speaking exam: the tutor and the learner plan something together, such as a party, a trip, or a visit, and agree on when, where, what to bring, and who does what.": "เหมือนในการสอบพูด: คู่สนทนากับคุณวางแผนบางอย่างด้วยกัน เช่น งานปาร์ตี้ การเดินทาง หรือการไปเยี่ยมใคร และตกลงกันว่าจะทำเมื่อไร ที่ไหน ต้องเอาอะไรไป และใครทำอะไร",
   "A role play": "บทบาทสมมติ",
@@ -314,9 +314,9 @@
   "Discussing a question": "อภิปรายประเด็น",
   "As in a speaking exam: the tutor and the learner discuss a question of public interest, give and support their opinions, react to each other's arguments, and try to come to a conclusion.": "เหมือนในการสอบพูด: คู่สนทนากับคุณอภิปรายประเด็นที่คนทั่วไปสนใจ แสดงและสนับสนุนความเห็นของตน ตอบโต้เหตุผลของกันและกัน และพยายามหาข้อสรุป",
   "Explaining data": "อธิบายข้อมูล",
-  "As in a speaking exam: the tutor reads out the main figures of a survey or a chart, and the learner explains what they show, what may be behind them, and what may follow from them.": "เหมือนในการสอบพูด: คู่สนทนาอ่านตัวเลขสำคัญจากผลสำรวจหรือแผนภูมิ แล้วคุณอธิบายว่าตัวเลขเหล่านั้นบอกอะไร อาจมีสาเหตุจากอะไร และอาจนำไปสู่อะไร",
+  "As in a speaking exam: the learner looks at the figures of a survey or a chart shown on a card, and explains what they show, what may be behind them, and what may follow from them.": "เหมือนในการสอบพูด: คุณดูตัวเลขของแบบสำรวจหรือกราฟบนการ์ด แล้วอธิบายว่าตัวเลขเหล่านั้นแสดงอะไร เบื้องหลังอาจเป็นอะไร และอาจนำไปสู่อะไร",
   "Talking about a text": "พูดถึงบทความ",
-  "As in a speaking exam: the tutor tells the learner what a short text says, the learner sums up its main points and gives their view on it, and the two discuss it.": "เหมือนในการสอบพูด: คู่สนทนาเล่าให้คุณฟังว่าบทความสั้น ๆ พูดถึงอะไร คุณสรุปประเด็นหลักและแสดงความเห็น แล้วคุณสองคนอภิปรายเรื่องนั้นกัน",
+  "As in a speaking exam: the learner reads a short text shown on a card, sums up its main points and gives their view on it, and the two discuss it.": "เหมือนในการสอบพูด: คุณอ่านบทความสั้น ๆ บนการ์ด สรุปประเด็นหลักและแสดงความเห็น แล้วคุณสองคนอภิปรายเรื่องนั้นกัน",
   "Negotiating a decision": "เจรจาเพื่อตัดสินใจ",
   "As in a speaking exam: the tutor and the learner have to choose among a few proposals, weigh them, argue for their choice, and reach an agreement.": "เหมือนในการสอบพูด: คู่สนทนากับคุณต้องเลือกจากข้อเสนอไม่กี่ข้อ ชั่งน้ำหนักข้อเสนอ ให้เหตุผลสนับสนุนตัวเลือกของตน และหาข้อตกลงร่วมกัน"
 }

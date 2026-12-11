@@ -8,6 +8,7 @@ from .conversation import Correction, Message, TutorReply, tutor_reply
 from .db import current_language, get_connection
 from .llm import LLMError
 from .review import Review, write_review
+from .languages.base import Card
 from .settings import learner_level
 from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
@@ -123,6 +124,19 @@ def list_conversations() -> list[ConversationSummary]:
     return [ConversationSummary(**dict(row)) for row in rows]
 
 
+CARDS = {
+    "scene": "The learner's card shows a picture (they see it described in their own language):",
+    "data": "The learner's card shows these figures:",
+    "text": "The learner's card has this text to read:",
+    "points": "The learner's card has these points:",
+}
+
+
+def _card(card: Card) -> str:
+    """What a card of the exam shows, as the tutor is told it."""
+    return "\n".join([CARDS[card.kind], *(f"- {line}" for line in card.lines)])
+
+
 @router.post("/conversations", response_model=Conversation, status_code=201)
 def start_conversation(body: StartRequest) -> Conversation:
     """Start a conversation on a topic; the topic's opening line is its first message."""
@@ -133,6 +147,12 @@ def start_conversation(body: StartRequest) -> Conversation:
         if topic is None:
             raise HTTPException(status_code=404, detail="Topic not found")
         level = body.level or learner_level() or None
+        # A task of the exam opens with its line at the level, as the topics list it, and the
+        # tutor is told what the card of the task shows the learner.
+        speaking = current_language().speaking_levels.get(level) if level else None
+        task = speaking.tasks.get(topic["title"]) if speaking else None
+        opener = task.opener if task else topic["opener"]
+        background = "\n\n".join(filter(None, [topic["background"], _card(task.card) if task and task.card else None]))
         created = conn.execute(
             "INSERT INTO conversations (target, topic_id, title, situation, background, level)"
             " VALUES (?, ?, ?, ?, ?, ?)",
@@ -141,13 +161,10 @@ def start_conversation(body: StartRequest) -> Conversation:
                 body.topic_id,
                 topic["title"],
                 topic["situation"],
-                topic["background"],
+                background or None,
                 level,
             ),
         )
-        # A task of the exam opens with its line at the level, as the topics list it.
-        speaking = current_language().speaking_levels.get(level) if level else None
-        opener = speaking.openers.get(topic["title"], topic["opener"]) if speaking else topic["opener"]
         conn.execute(
             "INSERT INTO messages (conversation_id, role, text) VALUES (?, 'tutor', ?)",
             (created.lastrowid, opener),

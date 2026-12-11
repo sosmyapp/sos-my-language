@@ -27,6 +27,12 @@ const zhHans: Record<keyof typeof en, string> = {
   'common.sentences': '{n} 个句子',
   'common.pickTopic': '选择话题',
   'common.levels': '级别',
+  'exam.scene': '场景',
+  'exam.data': '数据',
+  'exam.text': '短文',
+  'exam.points': '卡片',
+  'exam.seconds': '{n}秒',
+  'exam.minutes': '{n}分钟',
   'common.adding': '正在添加…',
 
   'nav.conversation': '对话',

@@ -27,6 +27,12 @@ const zhHant: Record<keyof typeof en, string> = {
   'common.sentences': '{n} 個句子',
   'common.pickTopic': '選擇主題',
   'common.levels': '等級',
+  'exam.scene': '場景',
+  'exam.data': '數據',
+  'exam.text': '短文',
+  'exam.points': '卡片',
+  'exam.seconds': '{n}秒',
+  'exam.minutes': '{n}分鐘',
   'common.adding': '新增中…',
 
   'nav.conversation': '對話',

@@ -27,6 +27,12 @@ const ja: Record<keyof typeof en, string> = {
   'common.sentences': '{n}文',
   'common.pickTopic': 'トピックを選ぶ',
   'common.levels': 'レベル',
+  'exam.scene': '場面',
+  'exam.data': 'データ',
+  'exam.text': '文章',
+  'exam.points': 'カード',
+  'exam.seconds': '{n}秒',
+  'exam.minutes': '{n}分',
   'common.adding': '追加中…',
 
   'nav.conversation': '会話',

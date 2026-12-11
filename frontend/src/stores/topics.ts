@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
+import { t } from '../i18n'
 import type { Level, Topic } from '../types'
 import { LEVELS, useSettingsStore } from './settings'
 
@@ -17,6 +18,10 @@ export const EXAM = 'Exam'
 
 /** Whether what was pasted is a web link and nothing else. */
 export const isLink = (pasted: string) => /^https?:\/\/\S+$/.test(pasted.trim())
+
+/** How long the learner speaks in a part of the exam: whole minutes in minutes, else seconds. */
+export const duration = (seconds: number) =>
+  seconds % 60 === 0 ? t('exam.minutes', { n: seconds / 60 }) : t('exam.seconds', { n: seconds })
 
 const categoryOf = (topic: Topic) => (topic.custom ? OWN : (topic.category ?? 'Other'))
 

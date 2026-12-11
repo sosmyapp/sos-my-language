@@ -215,7 +215,11 @@ talk, a discussion, explaining data, and others. They are shown one level at a t
 level to begin with, and only those the exam of that level asks for (in German, planning
 something together at A2 and B1). A conversation is held at the level it was started at: your
 partner speaks as the examiner of that exam does, with the words and grammar of the level, and
-holds the task as the exam does (`speaking.py` of each language). Every other conversation is
+holds the task as the exam does (`speaking.py` of each language). Each task names the exam, its
+part, and how long you speak in it, where the exam's papers say, and shows its first line. What
+the exam shows you is on a card next to the conversation: a scene in your own language (so the
+words for it are yours to find), figures, a short text, or the points to talk about, in the
+language you practise. Every other conversation is
 held at your level when you gave one in Settings, and slightly above you when you did not. The
 same description of each exam is meant for a mock exam later.
 

@@ -12,10 +12,13 @@ import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useSpeech } from '../composables/useSpeech'
 import { percent, useModelsStore } from '../stores/models'
 import { usePracticeStore } from '../stores/practice'
+import { duration } from '../stores/topics'
 import type { Topic } from '../types'
 import { t, tc } from '../i18n'
 
 const props = defineProps<{ id: number }>()
+
+const CARD_HEADINGS = { scene: 'exam.scene', data: 'exam.data', text: 'exam.text', points: 'exam.points' } as const
 
 const store = usePracticeStore()
 const speech = useSpeech()
@@ -51,6 +54,8 @@ function hear(text: string | null) {
 // The level a task of the exam was chosen at on the home page; the conversation is held at it.
 const route = useRoute()
 const level = computed(() => LEVELS.find((l) => l === route.query.level) ?? null)
+// The task of the exam at that level, when the topic is one.
+const task = computed(() => (store.level ? store.topic?.tasks?.[store.level] : undefined))
 
 function begin(topic: Topic) {
   recorder.release()
@@ -132,12 +137,45 @@ onBeforeUnmount(() => {
             {{ tc(store.topic.title) }}
             <span v-if="store.level" class="badge badge-primary badge-soft badge-sm align-middle">{{ store.level }}</span>
           </h1>
+          <p v-if="task" class="text-xs font-medium text-secondary">
+            {{ task.exam }} · {{ task.part }}<template v-if="task.seconds"> · {{ duration(task.seconds) }}</template>
+          </p>
           <p class="text-sm text-base-content/70">{{ tc(store.topic.situation) }}</p>
         </div>
         <button class="btn btn-ghost btn-sm" :disabled="busy || recorder.recording.value" @click="begin(store.topic)">
           {{ t('practice.startOver') }}
         </button>
       </header>
+
+      <!-- What the exam shows the learner for the task, as its papers print it. -->
+      <section v-if="store.card" class="card card-border mt-3 bg-base-100" :aria-label="t(CARD_HEADINGS[store.card.kind])">
+        <div class="card-body gap-2 p-4">
+          <h2 class="text-xs font-semibold tracking-wide text-base-content/60 uppercase">{{ t(CARD_HEADINGS[store.card.kind]) }}</h2>
+          <ul v-if="store.card.kind === 'scene'" class="list-disc space-y-1 pl-5">
+            <li v-for="(line, i) in store.card.lines" :key="i">{{ line }}</li>
+          </ul>
+          <template v-else-if="store.card.kind === 'points'">
+            <p class="font-medium">{{ store.card.lines[0] }}</p>
+            <ul class="list-disc space-y-1 pl-5">
+              <li v-for="(line, i) in store.card.lines.slice(1)" :key="i">{{ line }}</li>
+            </ul>
+          </template>
+          <template v-else-if="store.card.kind === 'data'">
+            <p class="font-medium">{{ store.card.lines[0] }}</p>
+            <table class="table table-sm w-auto">
+              <tbody>
+                <tr v-for="(row, i) in store.card.lines.slice(1)" :key="i">
+                  <td>{{ row.split(' | ')[0] }}</td>
+                  <td class="font-semibold">{{ row.split(' | ')[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </template>
+          <template v-else>
+            <p v-for="(line, i) in store.card.lines" :key="i" class="leading-relaxed">{{ line }}</p>
+          </template>
+        </div>
+      </section>
 
       <details v-if="store.topic.background" class="collapse-arrow collapse mt-3 border border-base-300 bg-base-100">
         <summary class="collapse-title text-sm font-medium">{{ t('practice.background') }}</summary>

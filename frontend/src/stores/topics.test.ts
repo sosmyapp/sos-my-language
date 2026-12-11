@@ -2,10 +2,10 @@ import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Topic } from '../types'
 import { useSettingsStore } from './settings'
-import { useTopicsStore } from './topics'
+import { duration, useTopicsStore } from './topics'
 
-const BUILT_IN: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How are you?', custom: false, category: 'Everyday', background: null, levels: [], openers: {} }
-const OWN: Topic = { id: 7, title: 'Renting a car', situation: 'At the rental desk.', opener: 'Hello!', custom: true, category: null, background: null, levels: [], openers: {} }
+const BUILT_IN: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How are you?', custom: false, category: 'Everyday', background: null, levels: [], tasks: {} }
+const OWN: Topic = { id: 7, title: 'Renting a car', situation: 'At the rental desk.', opener: 'Hello!', custom: true, category: null, background: null, levels: [], tasks: {} }
 
 // Answers each "METHOD path" with the prepared [status, body], and records the requests and their JSON.
 function fakeBackend(replies: Record<string, [number, unknown]>) {
@@ -78,8 +78,8 @@ describe('topics', () => {
     expect(store.topics).toEqual([BUILT_IN, OWN])
   })
 
-  const CAFE: Topic = { id: 3, title: 'At a café', situation: 'Ordering.', opener: 'Hi!', custom: false, category: 'Food', background: null, levels: [], openers: {} }
-  const WEATHER: Topic = { id: 9, title: 'The weather', situation: 'A chat.', opener: 'Hi!', custom: false, category: 'Everyday', background: null, levels: [], openers: {} }
+  const CAFE: Topic = { id: 3, title: 'At a café', situation: 'Ordering.', opener: 'Hi!', custom: false, category: 'Food', background: null, levels: [], tasks: {} }
+  const WEATHER: Topic = { id: 9, title: 'The weather', situation: 'A chat.', opener: 'Hi!', custom: false, category: 'Everyday', background: null, levels: [], tasks: {} }
 
   it('groups the topics by category, in the order they come, with the learner’s own last', async () => {
     fakeBackend({ 'GET /topics': [200, [BUILT_IN, WEATHER, CAFE, OWN]] })
@@ -131,7 +131,7 @@ describe('topics', () => {
     category: null,
     background: 'The street closes to cars on weekends.',
     levels: [],
-    openers: {},
+    tasks: {},
   }
 
   it('makes a topic from a pasted text and opens the learner’s own topics', async () => {
@@ -188,5 +188,12 @@ describe('topics', () => {
       await store.load()
       expect(store.activeLevel).toBe('A1')
     })
+  })
+})
+
+describe('duration', () => {
+  it('names whole minutes in minutes and anything else in seconds', () => {
+    expect(duration(120)).toBe('2 min')
+    expect(duration(80)).toBe('80 sec')
   })
 })

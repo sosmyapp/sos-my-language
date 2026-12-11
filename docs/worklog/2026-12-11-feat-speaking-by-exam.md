@@ -26,10 +26,15 @@ Align the conversation topics and the level of the conversation with each langua
   - A figure in a first line that is not from a real survey is framed as an imagined one.
 - **Topics and conversations**
   - A topic now has `levels`: the levels its language's exam asks it at, and none for other topics.
-  - An exam task also lists its first line at each level (`openers`), and a conversation at a level opens with it.
+  - An exam task also lists how it goes at each level (`tasks`: the exam, the part, the time, the first line, and the card), and a conversation at a level opens with that first line.
   - A conversation keeps the level it was started at in a new `conversations.level` column, added to existing databases at startup.
   - A conversation's level is the one chosen for an exam task, otherwise the learner's level from Settings, otherwise none.
   - The tutor prompt now speaks at the conversation's CEFR level and adds the exam guide of that level. It holds an exam task as the exam does. With no level it stays "slightly above the learner's", as before.
+- **Cards of the exam**: a task whose exam shows something (a picture, figures, a text, a card of points) shows it on a card next to the conversation, since the app has no pictures.
+  - "Describing a picture" became "Describing a scene", and the situations of it, "Explaining data", and "Talking about a text" say the learner looks at a card; a database from before gets the new title and situations.
+  - A scene is written in English and shown in the learner's own language (`POST /api/topics/scene`, kept while the app runs), so the words in the language practised are the learner's to find; figures, texts, and points are in the language practised, as the exam prints them. The tutor is told what the card shows.
+  - Each level names its exam (`SpeakingLevel.exam`) and each task its part and, where the exam's papers say, how long the learner speaks (`ExamTask`). The home page shows the exam under the level tabs and, on each task, its part, time, and first line; the practice page shows them above the card.
+  - Figures, texts, quotes, and headlines on the cards are written for the app, not copied from the exams' papers; figures that are not real are marked as imagined.
 - **Android**: `plain.py`, which stands in for Pydantic on Android, now reads and writes `dict` fields, for the topics' first lines by level.
 - **Frontend**
   - The home page shows the Exam category one level at a time, at the learner's level to begin with.

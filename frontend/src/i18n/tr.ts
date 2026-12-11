@@ -28,6 +28,12 @@ const tr: Record<keyof typeof en, string> = {
   'common.sentences': '{n} cümle',
   'common.pickTopic': 'Konu seç',
   'common.levels': 'Seviyeler',
+  'exam.scene': 'Sahne',
+  'exam.data': 'Rakamlar',
+  'exam.text': 'Metin',
+  'exam.points': 'Kart',
+  'exam.seconds': '{n} sn',
+  'exam.minutes': '{n} dk',
   'common.adding': 'Ekleniyor…',
 
   'nav.conversation': 'Sohbet',
