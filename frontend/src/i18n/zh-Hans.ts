@@ -350,6 +350,10 @@ const zhHans: Record<keyof typeof en, string> = {
   'reading.all': '‹ 所有文章',
   'reading.words': '要学的词',
   'reading.tapHint': '点一个词（手机上长按）可以查看意思并保存。',
+  'reading.export': '导出文章',
+  'reading.exportText': '正文',
+  'reading.exportPairs': '逐句对照',
+  'reading.exportFailed': '无法导出文章。',
   'words.inReading': '文章中',
   'reading.readAloud': '朗读',
 }

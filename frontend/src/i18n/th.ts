@@ -358,6 +358,10 @@ const th: Record<keyof typeof en, string> = {
   'reading.all': '‹ บทอ่านทั้งหมด',
   'reading.words': 'คำที่ควรเรียน',
   'reading.tapHint': 'แตะคำ (หรือกดค้างบนโทรศัพท์) เพื่อดูความหมายและบันทึกไว้',
+  'reading.export': 'ส่งออกบทอ่าน',
+  'reading.exportText': 'เนื้อหา',
+  'reading.exportPairs': 'ทีละประโยค',
+  'reading.exportFailed': 'ส่งออกบทอ่านไม่ได้',
   'words.inReading': 'ในบทอ่าน',
   'reading.readAloud': 'อ่านออกเสียง',
 }

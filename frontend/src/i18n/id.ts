@@ -361,6 +361,10 @@ const id: Record<keyof typeof en, string> = {
   'reading.all': '‹ Semua teks',
   'reading.words': 'Kata untuk dipelajari',
   'reading.tapHint': 'Ketuk kata (atau tahan di ponsel) untuk melihat artinya dan menyimpannya.',
+  'reading.export': 'Ekspor teks',
+  'reading.exportText': 'Teks',
+  'reading.exportPairs': 'Kalimat demi kalimat',
+  'reading.exportFailed': 'Teks tidak dapat diekspor.',
   'words.inReading': 'Dalam teks',
   'reading.readAloud': 'Bacakan',
 }

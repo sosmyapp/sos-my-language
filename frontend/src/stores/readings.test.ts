@@ -104,7 +104,19 @@ describe('readings', () => {
 })
 
 describe('translations', () => {
-  const TRANSLATED = { language: 'Korean', lines: [{ line: 21, text: '아침의 공원은 조용하다.' }], missing: 0 }
+  const TRANSLATED = {
+    language: 'Korean',
+    lines: [{ line: 21, text: '아침의 공원은 조용하다.' }],
+    missing: 0,
+    words: [{ word: 'quiet', meaning: '조용한' }],
+  }
+
+  it('keeps what the words to learn mean, by word', async () => {
+    fakeBackend({ 'POST /readings/2/translations': [200, TRANSLATED] })
+    const store = useReadingsStore()
+    await store.translate(2)
+    expect(store.meanings).toEqual({ quiet: '조용한' })
+  })
 
   it('translates the sentences of a reading, by sentence', async () => {
     fakeBackend({ 'POST /readings/2/translations': [200, TRANSLATED] })

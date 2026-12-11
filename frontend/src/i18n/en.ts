@@ -356,6 +356,10 @@ export default {
   'reading.all': '‹ All texts',
   'reading.words': 'Words to learn',
   'reading.tapHint': 'Tap a word (or hold it on a phone) to see what it means and save it.',
+  'reading.export': 'Export the text',
+  'reading.exportText': 'Text',
+  'reading.exportPairs': 'Sentence by sentence',
+  'reading.exportFailed': 'The text could not be exported.',
   'words.inReading': 'In the text',
   'reading.readAloud': 'Read aloud',
 }

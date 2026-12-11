@@ -3,12 +3,15 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import LookupText from '../components/LookupText.vue'
 import MorseSignal from '../components/MorseSignal.vue'
+import ReadingExport from '../components/ReadingExport.vue'
 import { useSpeech } from '../composables/useSpeech'
 import { startedOn } from '../history'
 import { t } from '../i18n'
+import { isNative } from '../native'
 import { useReadAloud } from '../readAloud'
 import { useLookupStore } from '../stores/lookup'
 import { useReadingsStore } from '../stores/readings'
+import { useSettingsStore } from '../stores/settings'
 
 // A text to read, whose words can be tapped (or held) to see what they mean and be saved. The
 // words worth learning at its level are underlined in it and listed above it.
@@ -16,6 +19,10 @@ const props = defineProps<{ id: number }>()
 const store = useReadingsStore()
 const lookup = useLookupStore()
 const route = useRoute()
+const settings = useSettingsStore()
+// The text's language, for the export to be read and printed in it.
+const language = computed(() => settings.learning?.code ?? '')
+const exporting = ref(false)
 const text = ref<HTMLElement | null>(null)
 
 const reading = computed(() => (store.current?.id === props.id ? store.current : null))
@@ -99,6 +106,7 @@ onMounted(async () => {
             @click="explain($event, word)"
           >
             {{ word }}
+            <span v-if="translated && store.meanings[word]" class="font-normal text-base-content/60">{{ store.meanings[word] }}</span>
           </button>
         </div>
       </section>
@@ -111,8 +119,14 @@ onMounted(async () => {
           <input v-model="store.showTranslation" type="checkbox" class="toggle toggle-sm" />
           {{ t('translation.label') }}
         </label>
+        <!-- The Android app's pages can neither save a file nor print. -->
+        <button v-if="!isNative()" class="btn btn-ghost btn-sm" :aria-expanded="exporting" @click="exporting = !exporting">
+          {{ t('reading.export') }}
+        </button>
         <p class="text-xs text-base-content/60">{{ t('reading.tapHint') }}</p>
       </div>
+
+      <ReadingExport v-if="exporting" :reading="reading" :language="language" />
 
       <p v-if="store.showTranslation && store.translating" class="mt-2 flex items-center gap-2 text-sm text-base-content/60">
         <MorseSignal animated /> {{ t('translation.translating') }}

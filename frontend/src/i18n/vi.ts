@@ -358,6 +358,10 @@ const vi: Record<keyof typeof en, string> = {
   'reading.all': '‹ Tất cả bài đọc',
   'reading.words': 'Từ cần học',
   'reading.tapHint': 'Chạm vào một từ (hoặc giữ trên điện thoại) để xem nghĩa và lưu lại.',
+  'reading.export': 'Xuất bài đọc',
+  'reading.exportText': 'Bài đọc',
+  'reading.exportPairs': 'Từng câu một',
+  'reading.exportFailed': 'Không thể xuất bài đọc.',
   'words.inReading': 'Trong bài đọc',
   'reading.readAloud': 'Đọc to',
 }

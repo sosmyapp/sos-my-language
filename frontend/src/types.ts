@@ -349,6 +349,11 @@ export interface ReadingSentence {
   text: string
 }
 
+/** A reading's sentences in the learner's language, and what its words to learn mean in it. */
+export interface ReadingTranslation extends VideoTranslation {
+  words: { word: string; meaning: string }[]
+}
+
 export interface Reading extends ReadingSummary {
   // The sentences of each paragraph, in order.
   paragraphs: ReadingSentence[][]

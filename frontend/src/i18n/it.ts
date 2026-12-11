@@ -361,6 +361,10 @@ const it: Record<keyof typeof en, string> = {
   'reading.all': '‹ Tutti i testi',
   'reading.words': 'Parole da imparare',
   'reading.tapHint': 'Tocca una parola (o tienila premuta sul telefono) per vederne il significato e salvarla.',
+  'reading.export': 'Esporta il testo',
+  'reading.exportText': 'Testo',
+  'reading.exportPairs': 'Frase per frase',
+  'reading.exportFailed': 'Impossibile esportare il testo.',
   'words.inReading': 'Nel testo',
   'reading.readAloud': 'Leggi ad alta voce',
 }

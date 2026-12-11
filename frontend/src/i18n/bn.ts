@@ -360,6 +360,10 @@ const bn: Record<keyof typeof en, string> = {
   'reading.all': '‹ সব লেখা',
   'reading.words': 'শেখার শব্দ',
   'reading.tapHint': 'অর্থ দেখতে ও সংরক্ষণ করতে কোনো শব্দে ট্যাপ করুন (ফোনে চেপে ধরুন)।',
+  'reading.export': 'লেখাটি রপ্তানি করুন',
+  'reading.exportText': 'লেখা',
+  'reading.exportPairs': 'বাক্য ধরে ধরে',
+  'reading.exportFailed': 'লেখাটি রপ্তানি করা যায়নি।',
   'words.inReading': 'লেখায়',
   'reading.readAloud': 'পড়ে শোনান',
 }

@@ -368,6 +368,10 @@ const de: Record<keyof typeof en, string> = {
   'reading.all': '‹ Alle Texte',
   'reading.words': 'Wörter zum Lernen',
   'reading.tapHint': 'Tippe auf ein Wort (oder halte es auf dem Handy gedrückt), um seine Bedeutung zu sehen und es zu speichern.',
+  'reading.export': 'Text exportieren',
+  'reading.exportText': 'Text',
+  'reading.exportPairs': 'Satz für Satz',
+  'reading.exportFailed': 'Der Text konnte nicht exportiert werden.',
   'words.inReading': 'Im Text',
   'reading.readAloud': 'Vorlesen',
 }
