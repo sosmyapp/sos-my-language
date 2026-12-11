@@ -102,3 +102,46 @@ describe('readings', () => {
     expect(store.readings).toEqual([])
   })
 })
+
+describe('translations', () => {
+  const TRANSLATED = { language: 'Korean', lines: [{ line: 21, text: '아침의 공원은 조용하다.' }], missing: 0 }
+
+  it('translates the sentences of a reading, by sentence', async () => {
+    fakeBackend({ 'POST /readings/2/translations': [200, TRANSLATED] })
+    const store = useReadingsStore()
+    const pending = store.translate(2)
+    expect(store.translating).toBe(true)
+    await pending
+    expect(store.translations).toEqual({ 21: '아침의 공원은 조용하다.' })
+    expect(store.translatedFor).toBe(2)
+    expect(store.translating).toBe(false)
+  })
+
+  it('says why a reading could not be translated', async () => {
+    fakeBackend({ 'POST /readings/2/translations': [502, { detail: 'Could not translate the sentences: timeout' }] })
+    const store = useReadingsStore()
+    await store.translate(2)
+    expect(store.translateError).toContain('timeout')
+    expect(store.translations).toEqual({})
+  })
+
+  it('counts the sentences of a reading left without a translation', async () => {
+    fakeBackend({ 'POST /readings/2/translations': [200, { language: 'Korean', lines: [], missing: 1 }] })
+    const store = useReadingsStore()
+    await store.translate(2)
+    expect(store.untranslated).toBe(1)
+  })
+
+  it('ignores a translation that comes after another reading asked for its own', async () => {
+    fakeBackend({
+      'POST /readings/2/translations': [200, TRANSLATED],
+      'POST /readings/3/translations': [200, { language: 'Korean', lines: [{ line: 31, text: '셋.' }], missing: 0 }],
+    })
+    const store = useReadingsStore()
+    const first = store.translate(2)
+    await store.translate(3)
+    await first
+    expect(store.translatedFor).toBe(3)
+    expect(store.translations).toEqual({ 31: '셋.' })
+  })
+})

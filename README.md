@@ -33,7 +33,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
 - **Topics from what you read**: paste a link to an article or a speech, or its text, and get a topic to discuss it, with a short summary to talk from.
-- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, a text or page you make a topic from, and the topic and level of a text you have written go to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
+- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, a text or page you make a topic from, and the topic and level of a text you have written go to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles, and turning on a text's translation all its sentences. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
 
 The app runs locally for a single user; there is no account, server, or deployment.
 
@@ -365,6 +365,12 @@ Every text is kept with its title, topic, and level, sentence by sentence, and l
 first. Tap a word (or hold it on a phone) to see what it means and save it, as anywhere else; a
 word saved from a text leads back from the Words page to its sentence, which is shown marked.
 Deleting a text keeps the words saved from it, without the link.
+
+"Translation" shows each sentence of the text in your feedback language under it, as on a
+video's page. The first time it is turned on for a text, its sentences are sent to the LLM with
+its title and translated each on its own, as close to the original as natural wording allows, so
+that you can tell which words stand for which. The translations are kept, one set for each
+language of yours, and sentences the LLM left out can be asked for again with "Try again".
 
 "Read aloud" reads the text with your partner's voice, one sentence after another, and marks
 the sentence being read; "Stop" ends it. Like your partner's lines, it uses the local voice on

@@ -33,6 +33,19 @@ watch(saying, async (id) => {
   text.value?.querySelector(`[data-sentence="${id}"]`)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
 })
 
+// The translation of each sentence, shown under it as on a video's page; asked for the first
+// time it is turned on for a reading.
+const translated = computed(() => store.showTranslation && store.translatedFor === props.id)
+watch(
+  () => [store.showTranslation, reading.value?.id],
+  () => {
+    if (!store.showTranslation || !reading.value) return
+    if (store.translatedFor === props.id && (store.translating || Object.keys(store.translations).length)) return
+    void store.translate(props.id)
+  },
+  { immediate: true },
+)
+
 function readAloud() {
   if (reader.current.value !== null) return reader.stop()
   reader.start(sentences.value.map((s) => s.text))
@@ -94,15 +107,40 @@ onMounted(async () => {
         <button type="button" class="btn btn-sm" :class="reader.current.value === null ? 'btn-primary' : 'btn-outline'" @click="readAloud">
           {{ reader.current.value === null ? t('reading.readAloud') : t('common.stop') }}
         </button>
+        <label class="label cursor-pointer gap-2 text-sm" :title="t('translation.hint')">
+          <input v-model="store.showTranslation" type="checkbox" class="toggle toggle-sm" />
+          {{ t('translation.label') }}
+        </label>
         <p class="text-xs text-base-content/60">{{ t('reading.tapHint') }}</p>
+      </div>
+
+      <p v-if="store.showTranslation && store.translating" class="mt-2 flex items-center gap-2 text-sm text-base-content/60">
+        <MorseSignal animated /> {{ t('translation.translating') }}
+      </p>
+      <div v-else-if="store.showTranslation && store.translateError" role="alert" class="alert alert-error alert-soft mt-2">
+        {{ store.translateError }}
+        <button class="btn btn-sm" @click="store.translate(reading.id)">{{ t('common.tryAgain') }}</button>
+      </div>
+      <div v-else-if="translated && store.untranslated" role="status" class="alert alert-warning alert-soft mt-2">
+        {{ t('translation.untranslated', { n: store.untranslated }) }}
+        <button class="btn btn-sm" @click="store.translate(reading.id)">{{ t('common.tryAgain') }}</button>
       </div>
 
       <div ref="text" class="card card-border mt-2 bg-base-100">
         <div class="card-body gap-4 text-lg leading-relaxed">
           <p v-for="(paragraph, p) in reading.paragraphs" :key="p">
             <template v-for="(s, i) in paragraph" :key="s.id"
-              ><span :data-sentence="s.id" :class="s.id === saying ? 'rounded bg-secondary/15' : s.id === wanted ? 'rounded bg-primary/10' : ''"
-                ><LookupText :text="s.text" :reading-line="s.id" :learn="reading.words" /></span
+              ><span
+                :data-sentence="s.id"
+                :class="[
+                  s.id === saying ? 'rounded bg-secondary/15' : s.id === wanted ? 'rounded bg-primary/10' : '',
+                  translated && store.translations[s.id] ? 'mb-2 flex flex-col' : '',
+                ]"
+                ><LookupText :text="s.text" :reading-line="s.id" :learn="reading.words" /><span
+                  v-if="translated && store.translations[s.id]"
+                  class="text-sm text-base-content/60"
+                  >{{ store.translations[s.id] }}</span
+                ></span
               >{{ i < paragraph.length - 1 ? ' ' : '' }}</template
             >
           </p>
