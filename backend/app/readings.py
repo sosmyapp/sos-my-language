@@ -30,22 +30,6 @@ KINDS = [
     "a description of a place or a thing",
 ]
 
-# What a text of each level is like, so that the model keeps to it.
-LEVEL_GUIDE = {
-    "A1": "80 to 120 words. Very short, simple sentences in the present tense. Only the most common "
-    "everyday words, and concrete things the reader can picture.",
-    "A2": "120 to 180 words. Short sentences joined with and, but, because. The present, the past, "
-    "and the near future. Common words of everyday life, work, and travel.",
-    "B1": "180 to 260 words. Sentences of ordinary length with some subordinate clauses. All common "
-    "tenses. Words of familiar topics, with a few less common ones the context explains.",
-    "B2": "250 to 350 words. Varied sentences, the passive and conditionals where natural. A wider "
-    "range of words, some idioms, and abstract ideas.",
-    "C1": "350 to 450 words. Complex sentences, nuance, and implied meaning. Precise and idiomatic "
-    "words, as in a quality newspaper or a good novel.",
-    "C2": "400 to 550 words. Any structure a skilled writer uses. Rare and subtle words, wordplay, "
-    "and the register of the kind of text.",
-}
-
 # How many readings back the words to learn are not asked for again.
 RECENT = 10
 
@@ -146,7 +130,7 @@ def _write(topic: str, level: str, kind: str, avoid: list[str]) -> Written:
         request += f"\nWords the learner was given to learn lately; choose others: {', '.join(avoid)}"
     reply = complete(
         PROMPT.format(
-            target=target.name, kind=kind, level=level, guide=LEVEL_GUIDE[level], schema=Written.model_json_schema()
+            target=target.name, kind=kind, level=level, guide=target.reading_levels[level], schema=Written.model_json_schema()
         ),
         request,
         max_tokens=6000,
