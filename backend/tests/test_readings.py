@@ -170,7 +170,8 @@ def test_topics_for_the_level_are_suggested_in_the_learners_language(client, mod
 
 
 def named(system: str, areas) -> list[str]:
-    return [area for area in areas if f"{area} —" in system]
+    # Each area is a line of its own; "sport" must not be found in "transport".
+    return [area for area in areas if f"\n- {area} —" in system]
 
 
 def test_topics_are_suggested_from_five_of_the_areas_of_the_exam_of_the_level_each_from_its_own_angle(client, model):
