@@ -353,8 +353,16 @@ export interface OtherApp {
 declare global {
   interface Window {
     /** What the desktop app does for the page (see desktop/src/preload.ts); missing in a browser. */
-    desktop?: { savePdf(name: string): Promise<boolean> }
+    desktop?: {
+      savePdf(name: string): Promise<boolean>
+      /** The newer release, if any, and whether the app can install it itself. */
+      checkForUpdates?(): Promise<{ version: string; installable: boolean } | null>
+      /** Installs the newer release and restarts, or opens its download page. */
+      installUpdate?(): Promise<void>
+    }
   }
+  /** The app's version from package.json, put in by Vite. */
+  const __APP_VERSION__: string
 }
 
 /** A text written for the learner to read, as listed. */

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { APP_VERSION, checkForUpdate, type Release } from '../version'
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import { useSpeech } from '../composables/useSpeech'
@@ -192,6 +193,43 @@ onMounted(async () => {
   await store.loadLLM()
   if (store.llm) show(store.llm)
 })
+
+// The version of the app, and a newer one when the learner looked for it. In the desktop app the
+// app itself is asked, and installs it (or opens its download page) when the learner says so.
+const checking = ref(false)
+const update = ref<Release | null>(null)
+const upToDate = ref(false)
+const updateError = ref('')
+
+// The app downloads the update and restarts; the window says how far it got.
+const installing = ref(false)
+
+async function install() {
+  installing.value = true
+  try {
+    await window.desktop?.installUpdate?.()
+  } catch (e) {
+    updateError.value = (e as Error).message
+  } finally {
+    installing.value = false
+  }
+}
+
+async function checkUpdates() {
+  checking.value = true
+  update.value = null
+  upToDate.value = false
+  updateError.value = ''
+  try {
+    update.value = await checkForUpdate()
+    upToDate.value = !update.value
+  } catch (e) {
+    updateError.value = (e as Error).message
+  } finally {
+    checking.value = false
+  }
+}
+
 </script>
 
 <template>
@@ -440,6 +478,27 @@ onMounted(async () => {
             </a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="card mt-4 bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div>
+          <h2 class="card-title">{{ t('settings.version') }}</h2>
+          <p class="text-sm text-base-content/70">{{ t('settings.currentVersion', { version: APP_VERSION }) }}</p>
+        </div>
+        <button class="btn self-start" :disabled="checking" @click="checkUpdates">
+          {{ checking ? t('settings.checking') : t('settings.checkUpdates') }}
+        </button>
+        <div v-if="update" role="status" class="alert alert-info alert-soft flex-wrap">
+          <span class="grow">{{ t('settings.newVersion', { version: update.version }) }}</span>
+          <a v-if="update.url" class="btn btn-info btn-sm" :href="update.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
+          <button v-else class="btn btn-info btn-sm" :disabled="installing" @click="install">
+            {{ installing ? t('settings.installing') : update.installable ? t('settings.updateAndRestart') : t('settings.download') }}
+          </button>
+        </div>
+        <div v-else-if="upToDate" role="status" class="alert alert-success alert-soft">{{ t('settings.upToDate') }}</div>
+        <div v-if="updateError" role="alert" class="alert alert-error alert-soft">{{ t('settings.checkFailed', { error: updateError }) }}</div>
       </div>
     </section>
 
