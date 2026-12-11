@@ -65,7 +65,7 @@ def test_exercises_are_written_for_the_pattern_in_the_learners_language(client, 
     assert response.status_code == 200, response.text
     assert response.json() == EXERCISES
     system, _ = model.calls[0]
-    assert "should have + past participle" in system and "Korean" in system and "B2" in system
+    assert "should have + past participle" in system and "Korean" in system and "CEFR level B1" in system
 
 
 def test_exercises_that_cannot_be_written_are_reported(client, monkeypatch):

@@ -252,9 +252,12 @@ so it can be written again for the whole conversation.
 ### Sentence patterns
 The Patterns page lists 100 sentence patterns for each language by CEFR level (A1 to C2), such
 as "I'd like …", "should have + past participle", or "Never have I …" in English, and "Ich
-möchte + noun / + infinitive" or "hätte + infinitive + sollen" in German. There is no official
-level for a pattern;
-each is placed where the grammar it needs is usually taught. Picking one starts a round: the LLM
+möchte + noun / + infinitive" or "hätte + infinitive + sollen" in German. Each is placed at the level where the
+official grammar list behind the language's exam first names the grammar it needs (the English
+Grammar Profile, the Goethe-Institut's inventories and word lists, the Plan Curricular of the
+Instituto Cervantes, the ТРКИ standards, and the grade list of the International Standard
+Curriculum of Korean), and where the grammar is usually taught when the list does not name it,
+so the levels have different numbers of patterns. Picking one starts a round: the LLM
 writes five new sentences that need the pattern, in your own language, each with a model
 answer in the language you practise. You say each sentence in that language; the recording is transcribed locally and
 the LLM judges it by its meaning, its grammar, and whether the pattern was used, not by whether
