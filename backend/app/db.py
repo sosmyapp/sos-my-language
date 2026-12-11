@@ -532,6 +532,16 @@ CREATE TABLE IF NOT EXISTS reading_translations (
     text TEXT NOT NULL,
     PRIMARY KEY (sentence, language)
 );
+
+-- What a word to learn of a reading means in it, in the learner's own language, written with the
+-- translation of its sentences; one for each language it was asked in.
+CREATE TABLE IF NOT EXISTS reading_word_meanings (
+    reading INTEGER NOT NULL REFERENCES readings(id) ON DELETE CASCADE,
+    language TEXT NOT NULL,
+    word TEXT NOT NULL,
+    meaning TEXT NOT NULL,
+    PRIMARY KEY (reading, language, word)
+);
 """
 
 

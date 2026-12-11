@@ -35,10 +35,17 @@ def model(monkeypatch):
             raise LLMError("The model is down.")
         language = re.search(r"into (\w+)", system).group(1)
         found = re.findall(r"^\[(\d+)\] (.+)$", user, flags=re.MULTILINE)
-        return json.dumps({"translations": [{"id": int(i), "text": f"{language}: {text}"} for i, text in found]})
+        words = [] if complete.no_words else re.findall(r"^- (.+)$", user, flags=re.MULTILINE)
+        return json.dumps(
+            {
+                "translations": [{"id": int(i), "text": f"{language}: {text}"} for i, text in found],
+                "words": [{"word": word, "meaning": f"{language}: {word}"} for word in words],
+            }
+        )
 
     complete.calls = []
     complete.fail = False
+    complete.no_words = False
     monkeypatch.setattr(translations, "complete", complete)
     return complete
 
@@ -63,6 +70,7 @@ def test_every_sentence_of_a_text_is_translated_into_the_feedback_language(clien
         "language": "Korean",
         "lines": [{"line": s["id"], "text": f"Korean: {s['text']}"} for s in sentences],
         "missing": 0,
+        "words": [{"word": "market", "meaning": "Korean: market"}, {"word": "fresh", "meaning": "Korean: fresh"}],
     }
     system, user = model.calls[0]
     assert "English" in system and "A Morning at the Market" in user
@@ -107,3 +115,25 @@ def test_deleting_a_text_deletes_its_translations(client, written, model):
     client.delete(f"/api/readings/{reading['id']}")
     with get_connection() as conn:
         assert conn.execute("SELECT COUNT(*) FROM reading_translations").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM reading_word_meanings").fetchone()[0] == 0
+
+
+def test_the_meanings_of_the_words_to_learn_are_asked_for_with_the_sentences(client, written, model):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    reading = write(client)
+    translate(client, reading)
+    (call,) = model.calls
+    assert "- market" in call[1] and "[" in call[1]
+    assert translate(client, reading).json()["words"][0] == {"word": "market", "meaning": "Korean: market"}
+    assert len(model.calls) == 1
+
+
+def test_meanings_missing_from_a_text_translated_before_are_asked_for_on_their_own(client, written, model):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    reading = write(client)
+    model.no_words = True
+    assert translate(client, reading).json()["words"] == []
+    model.no_words = False
+    assert len(translate(client, reading).json()["words"]) == 2
+    _, user = model.calls[1]
+    assert "- market" in user and not re.search(r"^\[\d+\]", user, flags=re.MULTILINE)

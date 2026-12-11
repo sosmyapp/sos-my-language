@@ -4,6 +4,7 @@ language."""
 
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 from typing import Protocol, TypeVar
 
 from . import readings, videos
@@ -66,15 +67,34 @@ Reply with a single JSON object matching this schema, and nothing else:
 
 READING_PROMPT = """\
 You translate a text written in {target} for a learner of {target} into {language}, for the
-learner to read the translation of each sentence under it. You get the text's title and its
-sentences in order, each after its number in square brackets.
+learner to read the translation of each sentence under it. You get the text's title, its
+sentences in order, each after its number in square brackets, and the words of it the learner is
+to learn, each after a dash. There may be no sentences, or no words.
 
 Translate each sentence on its own into natural {language}, as close to it as natural {language}
 allows, so that the learner can tell which words stand for which. Keep its meaning and its tone;
 do not merge, split, explain, or add anything. Give each translation the number of its sentence.
 
+For each word to learn, give what it means in this text, in {language}, as a glossary would: a
+few words, not a sentence. Give the word exactly as it was given.
+
 Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
+
+
+class Meaning(BaseModel):
+    word: str
+    meaning: str = Field(min_length=1)
+
+
+class ReadingTranslations(Translations):
+    words: list[Meaning] = []
+
+
+class ReadingTranslation(VideoTranslation):
+    # What each word to learn means in the text, in the learner's language, in the order of its words.
+    words: list[Meaning] = []
+
 
 def _translate(prompt: str, target: str, language: str, title: str, part: list[T]) -> dict[int, str]:
     """Translations of some sentences by their id; a sentence the model left out is missing."""
@@ -166,9 +186,33 @@ def translate(video: int) -> VideoTranslation:
     )
 
 
-@router.post("/readings/{reading_id}/translations", response_model=VideoTranslation)
-def translate_reading(reading_id: int) -> VideoTranslation:
-    """Every sentence of a text to read in the learner's language, as for a video."""
+def _ask_reading(
+    target: str, language: str, title: str, part: list[readings.Sentence], words: list[str]
+) -> tuple[dict[int, str], dict[str, str]]:
+    """Translations of some sentences of a reading by their id, and the meanings of some of its
+    words; what the model left out is missing."""
+    asked = "\n".join(f"[{s.id}] {s.text}" for s in part)
+    listed = "\n".join(f"- {word}" for word in words)
+    reply = complete(
+        READING_PROMPT.format(target=target, language=language, schema=ReadingTranslations.model_json_schema()),
+        f"Title: {title}\n\nSentences:\n{asked}\n\nWords to learn:\n{listed}",
+        max_tokens=8000,
+        response_format={"type": "json_object"},
+        reasoning_effort="low",
+        timeout=60,
+    )
+    found = parse_json_reply(reply, ReadingTranslations)
+    ids = {s.id for s in part}
+    return (
+        {t.id: t.text.strip() for t in found.translations if t.id in ids},
+        {m.word: m.meaning.strip() for m in found.words if m.word in words},
+    )
+
+
+@router.post("/readings/{reading_id}/translations", response_model=ReadingTranslation)
+def translate_reading(reading_id: int) -> ReadingTranslation:
+    """Every sentence of a text to read in the learner's language, as for a video, and what each
+    of its words to learn means in it, asked for with the sentences."""
     language = feedback_language()
     target = current_language()
     found = readings.get_reading(reading_id)
@@ -181,23 +225,55 @@ def translate_reading(reading_id: int) -> VideoTranslation:
             """,
             (reading_id, language),
         ).fetchall()
+        meanings = {
+            row["word"]: row["meaning"]
+            for row in conn.execute(
+                "SELECT word, meaning FROM reading_word_meanings WHERE reading = ? AND language = ?",
+                (reading_id, language),
+            )
+        }
     kept = {row["sentence"]: row["text"] for row in rows}
     sentences = [sentence for paragraph in found.paragraphs for sentence in paragraph]
+    lock = Lock()
 
     def write(part: list[readings.Sentence]) -> dict[int, str]:
-        written = _translate(READING_PROMPT, target.name, language, found.title, part)
+        # The words still without a meaning go with the first part that is sent for them.
+        with lock:
+            words = [word for word in found.words if word not in meanings]
+            for word in words:
+                meanings.setdefault(word, "")
+        try:
+            written, explained = _ask_reading(target.name, language, found.title, part, words)
+        finally:
+            with lock:
+                for word in words:
+                    if not meanings.get(word):
+                        meanings.pop(word, None)
+        with lock:
+            meanings.update(explained)
         with get_connection() as conn:
             conn.executemany(
                 "INSERT OR REPLACE INTO reading_translations (sentence, language, text) VALUES (?, ?, ?)",
                 [(sentence, language, text) for sentence, text in written.items()],
             )
+            conn.executemany(
+                "INSERT OR REPLACE INTO reading_word_meanings (reading, language, word, meaning) VALUES (?, ?, ?, ?)",
+                [(reading_id, language, word, meaning) for word, meaning in explained.items()],
+            )
         return written
 
     error = _fill(sentences, kept, write)
+    if any(word not in meanings for word in found.words):
+        # The sentences were translated before the words were asked for with them.
+        try:
+            write([])
+        except LLMError as e:
+            error = error or e
     if error and not any(sentence.id in kept for sentence in sentences):
         raise HTTPException(status_code=502, detail=f"Could not translate the sentences: {error}")
-    return VideoTranslation(
+    return ReadingTranslation(
         language=language,
         lines=[LineTranslation(line=s.id, text=kept[s.id]) for s in sentences if s.id in kept],
         missing=sum(1 for s in sentences if s.id not in kept),
+        words=[Meaning(word=word, meaning=meanings[word]) for word in found.words if meanings.get(word)],
     )
