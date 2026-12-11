@@ -482,20 +482,23 @@ async function checkUpdates() {
     </section>
 
     <section class="card mt-4 bg-base-100 shadow-sm">
-      <div class="card-body items-start gap-4">
-        <h2 class="card-title">{{ t('settings.version', { version: APP_VERSION }) }}</h2>
-        <button class="btn" :disabled="checking" @click="checkUpdates">
+      <div class="card-body gap-4">
+        <div>
+          <h2 class="card-title">{{ t('settings.version') }}</h2>
+          <p class="text-sm text-base-content/70">{{ t('settings.currentVersion', { version: APP_VERSION }) }}</p>
+        </div>
+        <button class="btn self-start" :disabled="checking" @click="checkUpdates">
           {{ checking ? t('settings.checking') : t('settings.checkUpdates') }}
         </button>
-        <p v-if="update" class="flex flex-wrap items-center gap-3 text-sm">
-          {{ t('settings.newVersion', { version: update.version }) }}
-          <a v-if="update.url" class="btn btn-primary btn-sm" :href="update.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
-          <button v-else class="btn btn-primary btn-sm" :disabled="installing" @click="install">
+        <div v-if="update" role="status" class="alert alert-info alert-soft flex-wrap">
+          <span class="grow">{{ t('settings.newVersion', { version: update.version }) }}</span>
+          <a v-if="update.url" class="btn btn-info btn-sm" :href="update.url" target="_blank" rel="noreferrer">{{ t('settings.download') }}</a>
+          <button v-else class="btn btn-info btn-sm" :disabled="installing" @click="install">
             {{ installing ? t('settings.installing') : update.installable ? t('settings.updateAndRestart') : t('settings.download') }}
           </button>
-        </p>
-        <p v-else-if="upToDate" class="text-sm text-base-content/70">{{ t('settings.upToDate') }}</p>
-        <p v-if="updateError" class="text-sm text-error">{{ t('settings.checkFailed', { error: updateError }) }}</p>
+        </div>
+        <div v-else-if="upToDate" role="status" class="alert alert-success alert-soft">{{ t('settings.upToDate') }}</div>
+        <div v-if="updateError" role="alert" class="alert alert-error alert-soft">{{ t('settings.checkFailed', { error: updateError }) }}</div>
       </div>
     </section>
 
