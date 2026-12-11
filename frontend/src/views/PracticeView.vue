@@ -56,7 +56,7 @@ function begin(topic: Topic) {
   recorder.release()
   store.begin(topic, level.value)
   error.value = ''
-  hear(topic.opener)
+  hear(store.messages[0].text)
 }
 
 async function startSpeaking() {

@@ -35,7 +35,8 @@ export const usePracticeStore = defineStore('practice', {
       this.session++
       this.topic = topic
       this.level = level
-      this.messages = [{ role: 'tutor', text: topic.opener }]
+      // A task of the exam opens with its line at the level, as the backend saves it.
+      this.messages = [{ role: 'tutor', text: (level && topic.openers?.[level]) || topic.opener }]
       this.phase = 'idle'
       this.error = ''
       this.conversationId = null

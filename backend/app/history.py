@@ -132,6 +132,7 @@ def start_conversation(body: StartRequest) -> Conversation:
         ).fetchone()
         if topic is None:
             raise HTTPException(status_code=404, detail="Topic not found")
+        level = body.level or learner_level() or None
         created = conn.execute(
             "INSERT INTO conversations (target, topic_id, title, situation, background, level)"
             " VALUES (?, ?, ?, ?, ?, ?)",
@@ -141,12 +142,15 @@ def start_conversation(body: StartRequest) -> Conversation:
                 topic["title"],
                 topic["situation"],
                 topic["background"],
-                body.level or learner_level() or None,
+                level,
             ),
         )
+        # A task of the exam opens with its line at the level, as the topics list it.
+        speaking = current_language().speaking_levels.get(level) if level else None
+        opener = speaking.openers.get(topic["title"], topic["opener"]) if speaking else topic["opener"]
         conn.execute(
             "INSERT INTO messages (conversation_id, role, text) VALUES (?, 'tutor', ?)",
-            (created.lastrowid, topic["opener"]),
+            (created.lastrowid, opener),
         )
         return _load(conn, created.lastrowid)
 

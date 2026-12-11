@@ -29,12 +29,16 @@ class Topic(BaseModel):
     # For a task of the speaking part of the language's exam: the levels the exam asks it at.
     # Empty for every other topic.
     levels: list[str] = []
+    # The first line of such a task at each of those levels; empty for every other topic.
+    openers: dict[str, str] = {}
 
 
-def _levels(title: str, category: str | None) -> list[str]:
+def _openers(title: str, category: str | None) -> dict[str, str]:
+    """The first line of a task of the exam at each level the exam asks it at, from A1 up."""
     if category != "Exam":
-        return []
-    return [level for level, speaking in current_language().speaking_levels.items() if title in speaking.tasks]
+        return {}
+    levels = current_language().speaking_levels.items()
+    return {level: speaking.openers[title] for level, speaking in levels if title in speaking.openers}
 
 
 class NewTopic(BaseModel):
@@ -162,7 +166,10 @@ def list_topics() -> list[Topic]:
             "SELECT id, title, situation, opener, custom, category, background FROM topics WHERE target = ? ORDER BY id",
             (current_language().code,),
         ).fetchall()
-    topics = [Topic(**dict(row), levels=_levels(row["title"], row["category"])) for row in rows]
+    topics = []
+    for row in rows:
+        openers = _openers(row["title"], row["category"])
+        topics.append(Topic(**dict(row), levels=list(openers), openers=openers))
     place = {category: i for i, category in enumerate(CATEGORIES)}
     return sorted(topics, key=lambda t: (t.custom, place.get(t.category, len(place)), t.id))
 

@@ -79,3 +79,24 @@ def test_a_conversation_without_a_level_is_held_slightly_above_the_learner(clien
 
 def test_only_a_known_level_can_be_chosen(client):
     assert client.post("/api/conversations", json={"topic_id": 1, "level": "D9"}).status_code == 422
+
+
+def test_every_task_of_a_level_opens_with_a_line_of_its_own_level():
+    for language in LANGUAGES.values():
+        for level, speaking in language.speaking_levels.items():
+            assert all(speaking.openers[task].strip() for task in speaking.tasks), (language.code, level)
+
+
+def test_a_task_of_the_exam_lists_its_first_line_at_each_level(client):
+    client.put("/api/language", json={"language": "de"})
+    listed = topic(client, "Giving a short talk")
+    speaking = LANGUAGES["de"].speaking_levels
+    assert listed["openers"] == {level: speaking[level].openers["Giving a short talk"] for level in listed["levels"]}
+    assert topic(client, "Small talk")["openers"] == {}
+
+
+def test_a_conversation_at_a_level_opens_with_the_line_of_that_level(client):
+    client.put("/api/language", json={"language": "de"})
+    task = topic(client, "Giving a short talk")
+    started = client.post("/api/conversations", json={"topic_id": task["id"], "level": "C2"}).json()
+    assert started["messages"][0]["text"] == LANGUAGES["de"].speaking_levels["C2"].openers["Giving a short talk"]

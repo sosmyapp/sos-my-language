@@ -1,8 +1,8 @@
 """How the speaking part (Expresión e interacción orales) of the DELE goes at each level, and the
 first line of each task of it as a built-in topic.
 
-Taken from the Instituto Cervantes' specifications (especificaciones) and model papers of the DELE
-A1 to C2. The tasks (tareas) are numbered as the exam numbers them, so that the tutor, and later a
+Taken from the Instituto Cervantes' specifications of the DELE A1 to C2 (especificaciones, 2018)
+and its model papers of B1, C1, and C2. The tasks (tareas) are numbered as the exam numbers them, so that the tutor, and later a
 mock exam, holds them as they are.
 """
 
@@ -10,50 +10,80 @@ from ..base import SpeakingLevel
 
 SPEAKING_LEVELS = {
     "A1": SpeakingLevel(
-        "As in the speaking part of the DELE A1: Tarea 1 a personal presentation (name, age, "
-        "nationality, languages, work, address), Tarea 2 a short talk on an everyday theme (family, "
-        "home, free time), Tarea 3 a conversation with the examiner on Tareas 1 and 2, Tarea 4 short "
-        "dialogues from pictures, asking for and giving things in a shop or a café. Speak slowly, in "
-        "very short sentences with the most common words; one simple question at a time.",
-        ("Telling about your life", "Questions about you", "A role play"),
+        "As in the speaking part of the DELE A1, with the interviewer: Tarea 1 a short prepared "
+        "monologue giving one's personal details (name, age, nationality, languages, work), Tarea 2 a "
+        "short monologue on one's immediate surroundings (daily life, people one knows, places), "
+        "Tarea 3 a conversation with the interviewer about what was said, in which the candidate also "
+        "asks the interviewer two questions. Speak slowly, in very short sentences with the most "
+        "common words; one simple question at a time.",
+        {
+            "Telling about your life": "Hola. Preséntese, por favor: ¿cómo se llama, cuántos años tiene y de dónde es? Después hábleme de su familia.",
+            "Questions about you": "Muy bien. Ahora unas preguntas: ¿qué hace usted los fines de semana? Y luego usted me hace dos preguntas a mí.",
+        },
     ),
     "A2": SpeakingLevel(
-        "As in the speaking part of the DELE A2: Tarea 1 a monologue of two to three minutes on an "
-        "everyday theme, Tarea 2 describing a photograph, Tarea 3 a simulated conversation in an "
-        "everyday situation (a shop, a travel agency, a restaurant). Short, simple sentences in the "
-        "present, the pretérito perfecto and indefinido, and ir a; everyday words of home, work, "
-        "shopping, and free time.",
-        ("Telling about your life", "Describing a picture", "A role play"),
+        "As in the speaking part of the DELE A2, with the examiner: Tarea 1 a short monologue of two to "
+        "three minutes on experiences of one's daily life, on one of two themes, Tarea 2 a monologue "
+        "describing a photograph of an everyday scene (shopping, transport), Tarea 3 a conversation in "
+        "a simulated situation drawn from that photograph, to get what one needs. Short, simple "
+        "sentences in the present, the pretérito perfecto and indefinido, and ir a; everyday words.",
+        {
+            "Telling about your life": "Hábleme de su barrio, por favor: dónde vive, qué hay cerca de su casa y qué hace allí normalmente.",
+            "Describing a picture": "En la foto, una mujer está comprando fruta en un mercado. Describa la escena, por favor: ¿dónde está, qué hace y qué compra?",
+            "A role play": "Usted está en una estación y quiere comprar un billete de tren a Sevilla. Yo trabajo en la taquilla. Buenos días, ¿qué desea?",
+        },
     ),
     "B1": SpeakingLevel(
-        "As in the speaking part of the DELE B1: Tarea 1 a presentation of two to three minutes on a "
-        "theme, from prompts, Tarea 2 a conversation with the examiner on it, Tarea 3 describing a "
-        "photograph of an imagined situation and talking about it, Tarea 4 a simulated conversation "
-        "to solve an everyday problem. Connected sentences with reasons and examples, past tenses "
-        "and the subjunctive of wishes and advice; familiar topics of daily life and work.",
-        ("Giving a short talk", "Discussing a question", "Describing a picture", "A role play"),
+        "As in the speaking part of the DELE B1, with the interviewer: Tarea 1 a short rehearsed "
+        "presentation of two to three minutes giving one's opinion, experiences, or wishes about a "
+        "theme or a headline, Tarea 2 a conversation on that theme, Tarea 3 describing a photograph and "
+        "answering questions on it, Tarea 4 a simulated everyday situation drawn from the photograph "
+        "(changing or returning something, a complaint, an appointment). Connected sentences with "
+        "reasons and examples, past tenses, and the subjunctive of wishes and advice.",
+        {
+            "Giving a short talk": "Su tema es «Las vacaciones ideales». Hable de cómo le gusta pasar las vacaciones, de un viaje que recuerde y de por qué. Puede empezar.",
+            "Discussing a question": "Ha dicho que prefiere viajar solo. ¿No cree que se disfruta más un viaje en compañía? ¿Por qué?",
+            "Describing a picture": "En la foto, unos jóvenes están en una cocina preparando una cena. Describa a las personas, dónde están y qué cree que celebran.",
+            "A role play": "Usted compró un abrigo en nuestra tienda y tiene un problema con la cremallera. Yo soy el dependiente. Buenas tardes, ¿en qué le puedo ayudar?",
+        },
     ),
     "B2": SpeakingLevel(
-        "As in the speaking part of the DELE B2: Tarea 1 weighing several proposals for solving a "
-        "problem and discussing them with the examiner, Tarea 2 describing a photograph of a "
-        "situation, imagining what happens, and a role play from it, Tarea 3 commenting on the data "
-        "of a survey and comparing it with one's own view. Natural speech at normal pace, with "
+        "As in the speaking part of the DELE B2, with the interviewer: Tarea 1 weighing the pros and "
+        "cons of five to seven proposals for solving a problem, then a conversation about one's "
+        "views on it, Tarea 2 a short monologue on a situation from a photograph and a conversation "
+        "about one's experiences and opinions on it, Tarea 3 an informal conversation on the results "
+        "of an opinion survey or a news item about a trend. Natural speech at normal pace, with "
         "arguments, concessions, hypotheses, and precise words.",
-        ("Negotiating a decision", "Describing a picture", "Explaining data"),
+        {
+            "Negotiating a decision": "En muchas ciudades los jóvenes no encuentran vivienda. Se proponen alquileres públicos más baratos, ayudas a los jóvenes y limitar los pisos turísticos. ¿Qué ventajas e inconvenientes ve en cada propuesta?",
+            "Describing a picture": "En la foto, varias personas trabajan juntas en una oficina con mucho ruido. Imagine la situación: ¿qué ha pasado y cómo se sienten? ¿Le ha pasado algo así a usted?",
+            "Explaining data": "Según una encuesta, el 45 % de los españoles teletrabaja al menos un día a la semana, y el 70 % dice que no quiere volver a la oficina todos los días. ¿Qué le parecen estos datos?",
+        },
     ),
     "C1": SpeakingLevel(
-        "As in the speaking part of the DELE C1: Tarea 1 presenting the content of a text read in the "
-        "preparation, Tarea 2 a conversation on it with the examiner, Tarea 3 a negotiation in which "
-        "the learner chooses among proposals and defends the choice. Fluent, precise, and idiomatic; "
-        "expect developed arguments and press the learner to go deeper.",
-        ("Talking about a text", "Discussing a question", "Negotiating a decision"),
+        "As in the speaking part of the DELE C1, with the interviewer: Tarea 1 a monologue of three to "
+        "five minutes summing up and assessing a long text read in the preparation, Tarea 2 a "
+        "conversation on it, arguing a position and answering complex questions and counterarguments "
+        "fluently, Tarea 3 a conversation to reach an agreement with the interviewer, choosing among "
+        "options shown in photographs, posters, or slogans. Fluent, precise, and idiomatic; press "
+        "the learner to go deeper.",
+        {
+            "Talking about a text": "El texto que ha leído trata de si la inteligencia artificial cambiará la forma de aprender en la universidad. Resuma sus ideas principales y valórelas, por favor.",
+            "Discussing a question": "Usted dice que la inteligencia artificial puede ayudar a los estudiantes. Pero ¿no corremos el riesgo de que dejen de pensar por sí mismos?",
+            "Negotiating a decision": "El ayuntamiento quiere lanzar una campaña para que la gente lea más, y hay tres carteles posibles. Tenemos que elegir uno juntos. ¿Cuál le convence más y por qué?",
+        },
     ),
     "C2": SpeakingLevel(
-        "As in the speaking part of the DELE C2: Tarea 1 a presentation drawn from several texts and "
-        "a conversation on it, Tarea 2 a conversation on a theme from graphics or texts, Tarea 3 an "
-        "open debate with the examiner, defending a position. Speak as an educated native speaker, "
-        "with idiom, nuance, and a challenging line of argument.",
-        ("Talking about a text", "Discussing a question", "Negotiating a decision"),
+        "As in the speaking part of the DELE C2, with the interviewer: Tarea 1 a monologue of six to "
+        "eight minutes drawing together information from two or three texts and a graphic on one "
+        "theme, in the register of an exam, Tarea 2 a conversation on it, answering arguments and "
+        "requests for clarification, Tarea 3 an improvised, informal exchange of opinions on four or "
+        "five press headlines about one theme. Speak as an educated native speaker, with idiom, "
+        "nuance, and a challenging line of argument.",
+        {
+            "Talking about a text": "Los textos y el gráfico que ha preparado tratan de la despoblación de las zonas rurales. Exponga lo que dicen y cómo se relacionan entre sí.",
+            "Discussing a question": "Varios titulares de prensa hablan de la semana laboral de cuatro días: «Más productividad», «Las pymes no pueden permitírselo». ¿Qué opina usted?",
+        },
     ),
 }
 

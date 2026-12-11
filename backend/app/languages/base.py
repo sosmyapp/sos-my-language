@@ -166,8 +166,13 @@ class SpeakingLevel:
     # Told to the tutor: the exam and its parts at the level, how the examiner speaks, and what
     # the learner is expected to say.
     guide: str
-    # The exam's tasks at the level, as titles of `db.EXAM_TASKS`, in the order of its parts.
-    tasks: tuple[str, ...]
+    # The exam's tasks at the level, as titles of `db.EXAM_TASKS` in the order of its parts, each
+    # with the examiner's first line at the level, on a theme the exam of the level would give.
+    openers: Mapping[str, str]
+
+    @property
+    def tasks(self) -> tuple[str, ...]:
+        return tuple(self.openers)
 
 
 @dataclass(frozen=True)

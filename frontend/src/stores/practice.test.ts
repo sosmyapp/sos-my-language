@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Topic } from '../types'
 import { usePracticeStore } from './practice'
 
-const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null, levels: [] }
+const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null, levels: [], openers: {} }
 const CORRECTION = { original: 'I go', improved: 'I went', explanation: 'Past tense.' }
 const AUDIO = new Blob(['audio'])
 
@@ -76,6 +76,12 @@ describe('practice', () => {
     expect(store.level).toBe('B1')
     await store.say(AUDIO)
     expect(backend.sent['/conversations']).toEqual({ topic_id: 1, level: 'B1' })
+  })
+
+  it('opens a task of the exam with its line at the level chosen', () => {
+    const store = usePracticeStore()
+    store.begin({ ...TOPIC, category: 'Exam', levels: ['A2', 'B1'], openers: { A2: 'Easy?', B1: 'Harder?' } }, 'B1')
+    expect(store.messages).toEqual([{ role: 'tutor', text: 'Harder?' }])
   })
 
   it('asks to try again when no speech was recognized', async () => {

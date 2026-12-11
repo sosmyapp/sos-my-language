@@ -1,8 +1,8 @@
 """How the speaking part of the Cambridge English exams goes at each level, and the first line of
 each task of it as a built-in topic.
 
-Taken from the published formats of Cambridge English: A1 Movers (A1), A2 Key, B1 Preliminary,
-B2 First, C1 Advanced, and C2 Proficiency. The parts are numbered as the exam numbers them, so
+Taken from Cambridge English's own exam format pages (cambridgeenglish.org, read in December 2026)
+of A1 Movers, A2 Key, B1 Preliminary, B2 First, C1 Advanced, and C2 Proficiency. The parts are numbered as the exam numbers them, so
 that the tutor, and later a mock exam, holds them as they are.
 """
 
@@ -10,51 +10,86 @@ from ..base import SpeakingLevel
 
 SPEAKING_LEVELS = {
     "A1": SpeakingLevel(
-        "As in the speaking test of Cambridge English A1 Movers: the examiner asks simple questions "
-        "about the learner (name, age, family, school, free time) and about pictures (what is "
-        "different, what is happening, telling a short picture story). Speak slowly, in very short "
-        "sentences with the most common words, one simple question at a time; accept short answers.",
-        ("Questions about you", "Describing a picture"),
+        "As in the speaking test of Cambridge English A1 Movers, alone with the examiner: Part 1 name "
+        "and age, then four differences between two similar pictures, Part 2 telling a picture story "
+        "from four pictures after the examiner starts it, Part 3 picking the odd one out of four "
+        "pictures and saying why, Part 4 personal questions about school, weekends, friends, and "
+        "hobbies. Speak slowly, in very short sentences with the most common words; one simple "
+        "question at a time, and accept short answers.",
+        {
+            "Questions about you": "Hello! What's your name, and how old are you? Tell me about your school.",
+            "Describing a picture": "Look at this picture: a park with a boy on a bike and a dog. In my picture the bike is red. What colour is the bike in your picture?",
+        },
     ),
     "A2": SpeakingLevel(
-        "As in the speaking test of A2 Key, taken in pairs: Part 1 the examiner asks each candidate "
-        "about daily life, likes, and plans; Part 2 the candidates talk together about a set of "
-        "pictures of activities or places, saying which they like and why, then answer the "
-        "examiner's follow-up questions. Short, simple sentences in the present, past, and going to; "
-        "everyday words of home, school, free time, and travel.",
-        ("Questions about you", "Describing a picture"),
+        "As in the speaking test of A2 Key, in pairs with two examiners: Part 1 an interview of three "
+        "to four minutes, answering questions with factual or personal information; Part 2 a "
+        "discussion of five to six minutes about likes and dislikes, giving reasons. Short, simple "
+        "sentences in the present, past, and going to; everyday words of home, school, free time, "
+        "and travel.",
+        {
+            "Questions about you": "Good morning. What's your name? Where do you live, and who do you live with?",
+            "Asking and answering on a theme": "Let's talk about weekend activities: going to the cinema, playing sports, or shopping. Which do you like best, and why?",
+        },
     ),
     "B1": SpeakingLevel(
-        "As in the speaking test of B1 Preliminary, taken in pairs: Part 1 an interview on personal "
-        "details and daily life; Part 2 describing a photograph for about a minute; Part 3 a "
-        "collaborative task, discussing options for a situation and agreeing on the best one; Part 4 "
-        "a general discussion of the theme of Part 3. Connected sentences with reasons and "
-        "examples, suggestions and agreement; familiar topics of daily life, work, and study.",
-        ("Questions about you", "Describing a picture", "Negotiating a decision", "Discussing a question"),
+        "As in the speaking test of B1 Preliminary, in pairs with two examiners: Part 1 an interview "
+        "of two minutes giving factual or personal information; Part 2 an extended turn, describing a "
+        "colour photograph for about a minute; Part 3 a discussion of four minutes, making and "
+        "responding to suggestions, discussing alternatives, and negotiating agreement; Part 4 a "
+        "general conversation on likes, dislikes, experiences, opinions, and habits. Connected "
+        "sentences with reasons and examples.",
+        {
+            "Questions about you": "Hello. Can you tell me what you do in your free time, and how long you've been doing it?",
+            "Describing a picture": "Here's a photo of a family cooking together in a kitchen. Please tell me what you can see in it.",
+            "Negotiating a decision": "A young man wants to get fitter, but he's very busy. Here are some ideas: cycling to work, joining a gym, or walking at lunchtime. Which do you think is best for him?",
+            "Discussing a question": "Do you think people do enough exercise these days? Why or why not?",
+        },
     ),
     "B2": SpeakingLevel(
-        "As in the speaking test of B2 First, taken in pairs: Part 1 an interview; Part 2 a long turn "
-        "of a minute comparing two photographs and answering a question about them; Part 3 a "
-        "collaborative task with a question and five prompts, then deciding on one; Part 4 a "
-        "discussion of more abstract questions on the theme. Natural speech at normal pace, "
-        "speculating, comparing, justifying, and responding to the partner's ideas.",
-        ("Questions about you", "Describing a picture", "Negotiating a decision", "Discussing a question"),
+        "As in the speaking test of B2 First, in pairs with two examiners: Part 1 an interview of two "
+        "minutes on past experiences, present circumstances, and future plans; Part 2 a long turn, "
+        "comparing two photographs for one minute without interruption and answering the question "
+        "printed with them; Part 3 a collaborative task, discussing a question with written prompts "
+        "for two minutes, then making a decision together in one minute; Part 4 a discussion of four "
+        "minutes on the topic of Part 3. Natural speech at normal pace, speculating, comparing, "
+        "and justifying.",
+        {
+            "Questions about you": "First, I'd like to know a bit about you. What are you planning to do in the next few years?",
+            "Describing a picture": "Here are two photos: people studying alone in a library, and a group studying together in a café. Compare them, and say which way of studying is more effective.",
+            "Negotiating a decision": "Your town wants young people to spend more time outdoors. Talk about these ideas: a skate park, free sports classes, a music festival, an outdoor cinema, and community gardens. Then decide which would attract most young people.",
+            "Discussing a question": "Some people say young people spend too much time indoors these days. How far do you agree?",
+        },
     ),
     "C1": SpeakingLevel(
-        "As in the speaking test of C1 Advanced, taken in pairs: Part 1 an interview; Part 2 a long "
-        "turn comparing two of three photographs and speculating about them; Part 3 a collaborative "
-        "task with five prompts and a decision; Part 4 a discussion of abstract questions arising "
-        "from it. Fluent, precise, and idiomatic; expect developed arguments, hedging, and "
-        "evaluation, and press the learner to go deeper.",
-        ("Questions about you", "Describing a picture", "Negotiating a decision", "Discussing a question"),
+        "As in the speaking test of C1 Advanced, in pairs with two examiners: Part 1 an interview of "
+        "two minutes on interests, studies, or career; Part 2 a long turn, talking about two of three "
+        "pictures for one uninterrupted minute, comparing and speculating, with the partner "
+        "commenting for about thirty seconds; Part 3 a collaborative task, discussing written "
+        "prompts for about two minutes, then answering a further question that needs a decision; "
+        "Part 4 a discussion of five minutes on issues raised in Part 3. Fluent, precise, and "
+        "idiomatic; expect developed arguments, hedging, and evaluation.",
+        {
+            "Questions about you": "Let's begin. What do you find most rewarding about your studies or your work, and why?",
+            "Describing a picture": "These pictures show people making difficult decisions: a doctor, a referee, and a judge. Choose two, and say what pressures they might be under and how they might be feeling.",
+            "Negotiating a decision": "Here are some factors that affect how happy people are at work: salary, colleagues, flexible hours, a sense of purpose, and opportunities to learn. Talk about how much each matters, then decide which matters most.",
+            "Discussing a question": "Some argue that job satisfaction matters more than salary. Is that a luxury only some people can afford?",
+        },
     ),
     "C2": SpeakingLevel(
-        "As in the speaking test of C2 Proficiency, taken in pairs: Part 1 an interview; Part 2 a "
-        "collaborative task, first discussing pictures, then reaching a decision; Part 3 a long turn "
-        "of two minutes on a question given on a card, with prompts, followed by a discussion of the "
-        "theme. Speak as an educated native speaker, with idiom, nuance, and a challenging line of "
-        "argument.",
-        ("Questions about you", "Negotiating a decision", "Giving a short talk", "Discussing a question"),
+        "As in the speaking test of C2 Proficiency, in pairs with two examiners: Part 1 an interview "
+        "of two minutes, giving information and expressing or speculating about opinions; Part 2 a "
+        "collaborative task of four minutes, reacting to pictures for a minute, then exchanging and "
+        "justifying ideas and negotiating a decision; Part 3 a long turn of about two minutes on a "
+        "card with a question and some ideas, followed by a discussion of about six minutes led by "
+        "the examiner. Speak as an educated native speaker, with idiom, nuance, and a challenging "
+        "line of argument.",
+        {
+            "Questions about you": "To start with, how do you think the place where you grew up has shaped the person you are?",
+            "Negotiating a decision": "A museum is planning an exhibition on how technology has changed our lives, and these pictures are possible themes. Discuss which aspects are most significant, and agree on the two the exhibition should focus on.",
+            "Giving a short talk": "Here is your question: is it ever right to keep the truth from people for their own good? You might consider medicine, politics, and family life. Please talk for about two minutes.",
+            "Discussing a question": "Do you think public trust in experts has declined, and if so, what might restore it?",
+        },
     ),
 }
 

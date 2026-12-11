@@ -12,6 +12,8 @@ export interface Topic {
   background: string | null
   /** For a task of the speaking part of the language's exam: the levels the exam asks it at. */
   levels: string[]
+  /** Its first line at each of those levels; empty for every other topic. */
+  openers: Record<string, string>
 }
 
 /** How a line was spoken, measured from the audio by the local Whisper model. */

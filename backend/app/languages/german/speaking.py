@@ -2,7 +2,7 @@
 line of each task of it as a built-in topic.
 
 Taken from the Goethe-Institut's model papers (Modellsätze) of Start Deutsch 1 / Goethe-Zertifikat A1
-to C1 and the description of the Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. The parts are
+to C2 (Großes Deutsches Sprachdiplom). The parts are
 named as the exam names them, so that the tutor, and later a mock exam, holds them as they are.
 """
 
@@ -16,7 +16,11 @@ SPEAKING_LEVELS = {
         "Teil 3 making a request with a picture card and reacting to one. Speak slowly and clearly, "
         "in very short sentences with the most common words; ask one simple question at a time and "
         "accept answers of a few words.",
-        ("Questions about you", "Asking and answering on a theme", "Making requests"),
+        {
+            "Questions about you": "Guten Tag! Stellen Sie sich bitte vor. Wie heißen Sie, und woher kommen Sie?",
+            "Asking and answering on a theme": "Unser Thema ist „Essen und Trinken“. Ich frage zuerst: Was essen Sie gern zum Frühstück?",
+            "Making requests": "Wir sind im Büro. Ich sage ein Wort, und Sie bitten mich um etwas. Das erste Wort ist „Kugelschreiber“.",
+        },
     ),
     "A2": SpeakingLevel(
         "As in the speaking part of the Goethe-Zertifikat A2, held in pairs: Teil 1 asking each other "
@@ -24,7 +28,11 @@ SPEAKING_LEVELS = {
         "from a card with four prompts (e.g. what you eat, where you shop), Teil 3 planning something "
         "together with two diaries, agreeing on a time. Short, simple sentences in Präsens and "
         "Perfekt, with weil, dass and wenn; everyday words of home, work, shopping, and free time.",
-        ("Questions about you", "Telling about your life", "Planning something together"),
+        {
+            "Questions about you": "Hallo! Ich habe eine Frage zum Thema „Geburtstag“: Wann hast du Geburtstag? Danach fragst du mich.",
+            "Telling about your life": "Erzählen Sie mir bitte etwas über Ihr Essen. Was essen Sie morgens, und was ist Ihr Lieblingsessen?",
+            "Planning something together": "Unser Freund Patrick hat bald Geburtstag. Wir wollen zusammen ein Geschenk für ihn kaufen. Wann hast du am Samstag Zeit?",
+        },
     ),
     "B1": SpeakingLevel(
         "As in the speaking part of the Goethe-Zertifikat B1, held in pairs: Teil 1 planning something "
@@ -33,7 +41,10 @@ SPEAKING_LEVELS = {
         "opinion, Teil 3 reacting to the partner's presentation with feedback and a question. "
         "Connected, clear sentences with reasons and examples; ask the learner to justify and to "
         "react, and keep to familiar topics of daily life, work, and society.",
-        ("Planning something together", "Giving a short talk"),
+        {
+            "Planning something together": "Eine Kollegin geht in Rente, und wir organisieren eine kleine Feier für sie. Wann und wo sollen wir feiern?",
+            "Giving a short talk": "Ihr Thema ist „Ehrenamt – sollte jeder etwas für die Gesellschaft tun?“. Erzählen Sie von Ihren Erfahrungen, wie es in Ihrem Land ist, nennen Sie Vor- und Nachteile und Ihre Meinung. Bitte beginnen Sie.",
+        },
     ),
     "B2": SpeakingLevel(
         "As in the speaking part of the Goethe-Zertifikat B2, held in pairs: Teil 1 a talk of about "
@@ -41,7 +52,10 @@ SPEAKING_LEVELS = {
         "examples, pros and cons, and a conclusion, followed by questions; Teil 2 a discussion of a "
         "question of public interest, giving and defending an opinion and reacting to arguments. "
         "Natural speech at normal pace, with arguments, concessions, and precise words.",
-        ("Giving a short talk", "Discussing a question"),
+        {
+            "Giving a short talk": "Ihr Thema ist „Sollten Kinder schon in der Grundschule programmieren lernen?“. Sie haben etwa vier Minuten. Bitte beginnen Sie.",
+            "Discussing a question": "Unsere Frage heute: Sollten Großstädte Autos aus der Innenstadt verbannen? Was meinen Sie dazu?",
+        },
     ),
     "C1": SpeakingLevel(
         "As in the speaking part of the Goethe-Zertifikat C1: Teil 1 a talk of three to four minutes "
@@ -50,15 +64,25 @@ SPEAKING_LEVELS = {
         "of the options of a proposal and negotiating a decision together. Fluent, nuanced, and "
         "idiomatic, with complex sentences; expect the learner to argue at length and to answer "
         "precisely.",
-        ("Giving a short talk", "Negotiating a decision"),
+        {
+            "Giving a short talk": "Ihr Thema ist „Lebenslanges Lernen – Chance oder Zwang?“. Gehen Sie auf verschiedene Positionen ein und kommen Sie zu einem Schluss. Bitte beginnen Sie.",
+            "Negotiating a decision": "Unsere Hochschule möchte das Studium nachhaltiger machen: weniger Flüge zu Konferenzen, ein vegetarisches Mensa-Angebot oder ein Ökostrom-Tarif. Wir sollen gemeinsam einen Vorschlag auswählen. Was halten Sie von den Möglichkeiten?",
+        },
     ),
     "C2": SpeakingLevel(
-        "As in the speaking part of the Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom: Teil 1 a "
-        "talk on a demanding theme, with a structured argument and a follow-up conversation, Teil 2 a "
-        "discussion in which the learner takes a position, refutes counterarguments, and steers the "
-        "talk to a result. Speak as an educated native speaker, with idiom, irony, and fine shades of "
-        "meaning; challenge the learner's arguments.",
-        ("Giving a short talk", "Discussing a question"),
+        "As in the speaking part of the Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom, held "
+        "with the examiner: Teil 1 a talk of about five minutes on a demanding theme (e.g. what home "
+        "means in a globalised world), weighing different standpoints from given quotes, with "
+        "examples, a clear structure, and one's own stance, followed by questions; Teil 2 a "
+        "discussion of about five minutes on a contested question (e.g. whether the printed "
+        "newspaper has a future), starting from a pro or contra statement, giving examples, going "
+        "into the other's arguments, and trying to persuade. Speak as an educated native speaker, "
+        "with demanding words and structures, idiom, and fine shades of meaning; challenge the "
+        "learner's arguments.",
+        {
+            "Giving a short talk": "Sie halten im Seminar „Globalisierung“ einen Vortrag zum Thema „Die Bedeutung von Heimat“. Wägen Sie unterschiedliche Standpunkte ab und machen Sie Ihre eigene Haltung klar. Bitte beginnen Sie.",
+            "Discussing a question": "Hat die gedruckte Zeitung angesichts der elektronischen Medien noch eine Zukunft? Entscheiden Sie sich für eine Position und beginnen Sie die Diskussion.",
+        },
     ),
 }
 

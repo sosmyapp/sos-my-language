@@ -9,53 +9,6 @@ tutor, and later a mock exam, holds them as they are.
 
 from ..base import SpeakingLevel
 
-SPEAKING_LEVELS = {
-    "A1": SpeakingLevel(
-        "As in the beginner questions of the TOPIK speaking test, at level 1: 질문에 대답하기 (1), "
-        "answering a simple question about oneself or daily life in two or three sentences, and "
-        "그림 보고 역할 수행하기 (2), playing one side of an everyday exchange from a picture (a shop, a "
-        "restaurant). Speak slowly in 해요체, in very short sentences with the most common words; one "
-        "simple question at a time.",
-        ("Questions about you", "A role play"),
-    ),
-    "A2": SpeakingLevel(
-        "As in the beginner and first intermediate questions of the TOPIK speaking test, at level 2: "
-        "질문에 대답하기 (1), 그림 보고 역할 수행하기 (2), and the start of 그림 보고 이야기하기 (3), "
-        "telling what happens in a few pictures in order. Short sentences in 해요체 with past and "
-        "future tenses and -고, -아서/어서, -(으)면; everyday words of the beginner word list.",
-        ("Questions about you", "A role play", "Describing a picture"),
-    ),
-    "B1": SpeakingLevel(
-        "As in the intermediate questions of the TOPIK speaking test, at level 3: 그림 보고 이야기하기 "
-        "(3), telling a story from a series of pictures with connected sentences, and 대화 완성하기 "
-        "(4), listening to a short exchange and going on with it, giving one's view with a reason. "
-        "Connected sentences with the grammar of the intermediate list (-는데, -(으)니까, -기 때문에).",
-        ("Describing a picture", "Quick replies"),
-    ),
-    "B2": SpeakingLevel(
-        "As in the intermediate questions of the TOPIK speaking test, at level 4: 그림 보고 이야기하기 "
-        "(3) with the feelings and reasons of the people, and 대화 완성하기 (4) on social themes, "
-        "giving and supporting an opinion; with the first of 자료 해석하기 (5), explaining a chart. "
-        "Natural speech at normal pace, in formal and informal styles, with precise words.",
-        ("Describing a picture", "Quick replies", "Explaining data"),
-    ),
-    "C1": SpeakingLevel(
-        "As in the advanced questions of the TOPIK speaking test, at level 5: 자료 해석하기 (5), "
-        "explaining the figures of a chart, their causes, and what follows from them, and 의견 "
-        "제시하기 (6), giving a structured opinion on a social question with reasons and examples. "
-        "Fluent, precise speech in the formal style (-습니다, -ㄴ다), with Sino-Korean words of "
-        "society and science.",
-        ("Explaining data", "Discussing a question"),
-    ),
-    "C2": SpeakingLevel(
-        "As in the advanced questions of the TOPIK speaking test, at level 6: 자료 해석하기 (5) and "
-        "의견 제시하기 (6) answered fully, logically, and in the register of a public talk, weighing "
-        "both sides and drawing a conclusion. Speak as an educated native speaker, with idioms and "
-        "nuance; challenge the learner's arguments.",
-        ("Explaining data", "Discussing a question"),
-    ),
-}
-
 OPENERS = {
     "Questions about you": "안녕하세요. 먼저 몇 가지 질문을 할게요. 이름이 뭐예요? 어느 나라에서 왔어요?",
     "Asking and answering on a theme": "오늘 주제는 음식이에요. 제가 먼저 물어볼게요. 아침에 보통 뭘 먹어요? 그다음에 저한테 물어보세요.",
@@ -70,4 +23,52 @@ OPENERS = {
     "Explaining data": "한 조사에 따르면 젊은 사람의 60%는 뉴스를 인터넷으로만 보고, 신문으로 보는 사람은 10%뿐입니다. 이 결과를 설명해 주세요.",
     "Talking about a text": "짧은 글에 따르면 주 4일 근무를 하는 회사가 늘고 있습니다. 직원들은 만족하지만 일부 고객은 불만이 있습니다. 이 글의 중요한 내용은 무엇이라고 생각하세요?",
     "Negotiating a decision": "우리 시에 새 사업을 하나 할 돈이 있습니다. 공원, 도서관, 자전거 도로 중 하나를 골라야 해요. 무엇을 제안하시겠어요?",
+}
+
+
+SPEAKING_LEVELS = {
+    "A1": SpeakingLevel(
+        "As in the beginner questions of the TOPIK speaking test, at level 1: 질문에 대답하기 (1), "
+        "answering a simple question about oneself or daily life in two or three sentences, and "
+        "그림 보고 역할 수행하기 (2), playing one side of an everyday exchange from a picture (a shop, a "
+        "restaurant). Speak slowly in 해요체, in very short sentences with the most common words; one "
+        "simple question at a time.",
+        {t: OPENERS[t] for t in ("Questions about you", "A role play")},
+    ),
+    "A2": SpeakingLevel(
+        "As in the beginner and first intermediate questions of the TOPIK speaking test, at level 2: "
+        "질문에 대답하기 (1), 그림 보고 역할 수행하기 (2), and the start of 그림 보고 이야기하기 (3), "
+        "telling what happens in a few pictures in order. Short sentences in 해요체 with past and "
+        "future tenses and -고, -아서/어서, -(으)면; everyday words of the beginner word list.",
+        {t: OPENERS[t] for t in ("Questions about you", "A role play", "Describing a picture")},
+    ),
+    "B1": SpeakingLevel(
+        "As in the intermediate questions of the TOPIK speaking test, at level 3: 그림 보고 이야기하기 "
+        "(3), telling a story from a series of pictures with connected sentences, and 대화 완성하기 "
+        "(4), listening to a short exchange and going on with it, giving one's view with a reason. "
+        "Connected sentences with the grammar of the intermediate list (-는데, -(으)니까, -기 때문에).",
+        {t: OPENERS[t] for t in ("Describing a picture", "Quick replies")},
+    ),
+    "B2": SpeakingLevel(
+        "As in the intermediate questions of the TOPIK speaking test, at level 4: 그림 보고 이야기하기 "
+        "(3) with the feelings and reasons of the people, and 대화 완성하기 (4) on social themes, "
+        "giving and supporting an opinion; with the first of 자료 해석하기 (5), explaining a chart. "
+        "Natural speech at normal pace, in formal and informal styles, with precise words.",
+        {t: OPENERS[t] for t in ("Describing a picture", "Quick replies", "Explaining data")},
+    ),
+    "C1": SpeakingLevel(
+        "As in the advanced questions of the TOPIK speaking test, at level 5: 자료 해석하기 (5), "
+        "explaining the figures of a chart, their causes, and what follows from them, and 의견 "
+        "제시하기 (6), giving a structured opinion on a social question with reasons and examples. "
+        "Fluent, precise speech in the formal style (-습니다, -ㄴ다), with Sino-Korean words of "
+        "society and science.",
+        {t: OPENERS[t] for t in ("Explaining data", "Discussing a question")},
+    ),
+    "C2": SpeakingLevel(
+        "As in the advanced questions of the TOPIK speaking test, at level 6: 자료 해석하기 (5) and "
+        "의견 제시하기 (6) answered fully, logically, and in the register of a public talk, weighing "
+        "both sides and drawing a conclusion. Speak as an educated native speaker, with idioms and "
+        "nuance; challenge the learner's arguments.",
+        {t: OPENERS[t] for t in ("Explaining data", "Discussing a question")},
+    ),
 }
