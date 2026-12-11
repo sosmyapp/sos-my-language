@@ -333,18 +333,33 @@ search asks the LLM up to seven times and takes about ten seconds.
 The Reading page has the LLM write a text in the language you practise, on a topic you type (in
 any language) at a CEFR level. The level starts as the one set under Settings, "Your level",
 which is kept for each language, and can be changed for each text. "Suggest topics" asks for
-five topics that suit the level, in your own language and unlike those you have read about;
-choose one, or type your own.
+five topics that suit the level, taken from what the reading texts of the language's exam of
+that level are often about (at German B1: everyday mishaps, the environment, tourism, learning
+languages, ...), in your own language and unlike those you have read about; choose one, or type
+your own.
 
-The prompt describes what a text of each level is like (from 80 to 120 words of short sentences
-in the present at A1 to 400 to 550 words at C2) and asks for a broad range of words for the
-level. The kind of text is taken in turn from a list (a short story, a news article, an email,
-a dialogue, a blog post, instructions, an opinion piece, a diary entry, an interview, a
-description), and with each text the LLM picks 8 to 12 words or phrases of it that a learner at
+What a text of each level is like is taken from the reading texts of the exams of the language
+practised, as their sample papers show them: the Goethe-Zertifikat for German, Cambridge English
+(A1 Movers to C2 Proficiency) for English, the DELE for Spanish, the ТРКИ (TORFL) for Russian,
+and TOPIK for Korean (levels 1 to 6, linked to A1 to C2 by NIIED's TOPIK-CEFR table of 2023). For each level the prompt names the exam
+and gives the length, the sentences and grammar, and the words of its texts: from a German email
+of 50 to 90 words with sentences of about eight words, in the words of the Goethe A1 word list, to
+an article of 400 to 500 words at C1. Where the exam publishes word lists (Goethe A1 to B1,
+the TOPIK beginner and intermediate lists), the guide names their size and keeps the grammar to
+what they hold. The prompt also says what a reader of the level can read, after the CEFR's scale
+of overall reading comprehension (in other words: the scale may not be copied). It asks for a
+text a learner at the level understands without a dictionary, in the words and grammar of the level and below, and simpler rather than
+harder when in doubt. The lengths are those of an exam's main texts, shortened where a paper's
+texts are very long (English from B2) and lengthened where they are very short (Korean, whose
+texts are a few sentences). A language without a guide of its own uses one taken from the German
+exams. The kind of text is taken in turn from those of the exam of the level (at German A2: an
+email to a friend, a newspaper article about a person, an information board, adverts, a blog
+post about a trip; at B2: posts in a forum, a magazine article, ...), and with each text the LLM picks 8 to 12 words or phrases of it that a learner at
 that level should learn. They are listed above the text and underlined in it. The words picked
 for the last ten texts are sent with the next request, so that it picks others: reading after
-reading brings new words. No published word list of a level is used; most of them may not be
-copied.
+reading brings new words. No published word list of a level is copied (most of them may not
+be): the prompt names the exam's list and its size (about 1300 words for the Goethe A2) and
+leaves the words to the LLM's knowledge of it.
 
 Every text is kept with its title, topic, and level, sentence by sentence, and listed newest
 first. Tap a word (or hold it on a phone) to see what it means and save it, as anywhere else; a
@@ -502,10 +517,13 @@ Everything that differs from one language to the next is in one place,
 1. Copy one of the packages and fill it in: the language's code and names, its Whisper model and
    subtitle codes, its abbreviations, how short forms and number words are heard
    (`spell_out`, `numbers`), its voices (Kokoro, Piper, or Supertonic), the opening line of each built-in topic
-   (`openers.py`), its sentence patterns by level (`patterns.py`), and the examples its prompts use.
+   (`openers.py`), its sentence patterns by level (`patterns.py`), what a text to read is like at each
+   level, from the reading texts of the language's exams (`reading.py`), and the examples its
+   prompts use.
 2. List it in `backend/app/languages/__init__.py`.
 3. Run `cd backend && uv run pytest`: `tests/test_languages.py` checks every listed language for
-   what is missing (an opening line for each topic, patterns at every level, voices, ...).
+   what is missing (an opening line for each topic, patterns at every level, a text to read at
+   every level, voices, ...).
 
 Nothing else changes: the first start, the selector, and Settings offer whatever is listed, and
 each row in the database says which language it belongs to (the `target` column), so a new

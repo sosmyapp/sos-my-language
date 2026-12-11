@@ -3,6 +3,7 @@
 from ..base import Language, supertonic
 from .openers import OPENERS
 from .patterns import PATTERNS
+from .reading import READING_LEVELS
 
 # Native Korean numbers said on their own ("고양이가 셋 있어요"), with their figures. The forms
 # before a counter ("세 마리") and the Sino-Korean ones ("일", "이", "사") are left out: each is
@@ -59,4 +60,5 @@ KOREAN = Language(
     ),
     opener_address="Use 해요체, or 반말 between close friends, as the situation calls for.",
     text_address="Speak to the learner in 해요체.",
+    reading_levels=READING_LEVELS,
 )

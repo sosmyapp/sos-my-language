@@ -5,6 +5,7 @@ import json
 import pytest
 
 from app import readings
+from app.languages.german import GERMAN
 from app.llm import LLMError
 
 WRITTEN = {
@@ -50,6 +51,19 @@ def test_a_reading_is_written_at_the_level_asked_for(client, model):
     assert "A market on Saturday" in user
 
 
+
+def test_a_text_is_written_like_the_reading_texts_of_the_exam_of_its_level(client, model):
+    client.put("/api/language", json={"language": "de"})
+    write(client, level="A2")
+    system, _ = model.calls[0]
+    assert "Goethe-Zertifikat A2" in system
+
+
+def test_the_prompt_says_what_a_reader_of_the_level_can_read(client, model):
+    write(client, level="A1")
+    system, _ = model.calls[0]
+    assert readings.READERS["A1"] in system and readings.READERS["B1"] not in system
+
 def test_a_reading_is_kept_to_be_read_again(client, model):
     written = write(client).json()
     assert client.get(f"/api/readings/{written['id']}").json() == written
@@ -87,6 +101,14 @@ def test_readings_one_after_another_are_of_different_kinds(client, model):
     write(client)
     assert model.calls[0][0] != model.calls[1][0]
 
+
+
+def test_the_kinds_of_text_are_those_of_the_exam_of_the_level(client, model):
+    client.put("/api/language", json={"language": "de"})
+    write(client, level="A1")
+    write(client, level="A1")
+    kinds = GERMAN.reading_levels["A1"].kinds
+    assert kinds[0] in model.calls[0][0] and kinds[1] in model.calls[1][0]
 
 def test_empty_sentences_and_paragraphs_are_left_out(client, model):
     model.reply = {**WRITTEN, "paragraphs": [["  ", "Every Saturday, Mia goes to the market. "], []]}
@@ -145,6 +167,13 @@ def test_topics_for_the_level_are_suggested_in_the_learners_language(client, mod
     system, _ = model.calls[0]
     assert "B2" in system and "Korean" in system and "English" in system
 
+
+
+def test_topics_are_suggested_from_what_the_texts_of_the_exam_of_the_level_are_about(client, model):
+    client.put("/api/language", json={"language": "de"})
+    suggest(client, model, "B1")
+    system, _ = model.calls[0]
+    assert all(topic in system for topic in GERMAN.reading_levels["B1"].topics)
 
 def test_the_topics_of_earlier_readings_are_not_suggested_again(client, model):
     write(client)

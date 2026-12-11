@@ -5,6 +5,7 @@ import unicodedata
 from ..base import Language, piper
 from .openers import OPENERS
 from .patterns import PATTERNS
+from .reading import READING_LEVELS
 
 # Small numbers as words, with their figures. "Un" and "una" are left out: they are articles far
 # more often than numbers, and the gender of an article is worth hearing.
@@ -80,4 +81,5 @@ SPANISH = Language(
         "a feminine form for the learner."
     ),
     text_address='Say "tú" to the learner, in words that need neither a masculine nor a feminine form for them.',
+    reading_levels=READING_LEVELS,
 )
