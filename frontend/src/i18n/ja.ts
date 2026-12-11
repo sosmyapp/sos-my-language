@@ -359,6 +359,7 @@ const ja: Record<keyof typeof en, string> = {
   'reading.all': '‹ すべての文章',
   'reading.words': '覚える単語',
   'reading.tapHint': '単語をタップ(スマホでは長押し)すると、意味を見て保存できます。',
+  'reading.playOnHint': '文の後も止まらず、文章の最後まで読み上げます',
   'reading.export': '文章を書き出す',
   'reading.exportText': '本文',
   'reading.exportPairs': '一文ずつ',

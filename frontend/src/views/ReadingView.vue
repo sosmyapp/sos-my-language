@@ -29,16 +29,32 @@ const reading = computed(() => (store.current?.id === props.id ? store.current :
 // The sentence a saved word was found in, when the page was opened from the word.
 const wanted = computed(() => Number(route.query.sentence))
 const sentences = computed(() => reading.value?.paragraphs.flat() ?? [])
-// The text read aloud sentence by sentence, with the one being read marked.
+// The text read aloud sentence by sentence, as a video's sentences are played: the sentence it is
+// at stays marked, and reading goes on from there after a pause.
 const reader = useReadAloud(useSpeech())
-const saying = computed(() => (reader.current.value === null ? null : sentences.value[reader.current.value]?.id))
+const at = computed(() => sentences.value[reader.place.value]?.id)
+watch(
+  sentences,
+  (now) => {
+    reader.load(now.map((s) => s.text))
+    // Opened from a saved word: reading starts at its sentence.
+    const found = now.findIndex((s) => s.id === wanted.value)
+    if (found > 0) reader.step(found)
+  },
+  { immediate: true },
+)
 
 // The sentence being read is kept in sight.
-watch(saying, async (id) => {
-  if (id === null || id === undefined) return
+watch(at, async (id) => {
+  if (id === undefined || !reader.playing.value) return
   await nextTick()
   text.value?.querySelector(`[data-sentence="${id}"]`)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
 })
+
+function toggle() {
+  if (reader.playing.value) reader.pause()
+  else reader.play()
+}
 
 // The translation of each sentence, shown under it as on a video's page; asked for the first
 // time it is turned on for a reading.
@@ -53,11 +69,6 @@ watch(
   { immediate: true },
 )
 
-function readAloud() {
-  if (reader.current.value !== null) return reader.stop()
-  reader.start(sentences.value.map((s) => s.text))
-}
-
 /** Looks up a word to learn in the first sentence it is in. */
 function explain(event: MouseEvent, word: string) {
   const sentence = sentences.value.find((s) => s.text.toLowerCase().includes(word.toLowerCase()))
@@ -66,7 +77,7 @@ function explain(event: MouseEvent, word: string) {
   void lookup.lookUp(word, sentence.text, { left, right, top, bottom }, undefined, { readingLine: sentence.id })
 }
 
-onBeforeUnmount(() => reader.stop())
+onBeforeUnmount(() => reader.pause())
 
 onMounted(async () => {
   await store.open(props.id)
@@ -112,9 +123,19 @@ onMounted(async () => {
       </section>
 
       <div class="mt-3 flex flex-wrap items-center gap-2">
-        <button type="button" class="btn btn-sm" :class="reader.current.value === null ? 'btn-primary' : 'btn-outline'" @click="readAloud">
-          {{ reader.current.value === null ? t('reading.readAloud') : t('common.stop') }}
+        <button type="button" class="btn btn-sm" :aria-label="t('play.previousSentence')" @click="reader.step(-1)">
+          {{ t('play.previous') }}
         </button>
+        <button type="button" class="btn btn-primary btn-sm" @click="toggle">
+          {{ reader.playing.value ? t('play.pause') : reader.on.value ? t('reading.readAloud') : t('play.sentence') }}
+        </button>
+        <button type="button" class="btn btn-sm" :aria-label="t('play.nextSentence')" @click="reader.step(1)">
+          {{ t('play.next') }}
+        </button>
+        <label class="label cursor-pointer gap-2 text-sm" :title="t('reading.playOnHint')">
+          <input v-model="reader.on.value" type="checkbox" class="toggle toggle-sm" />
+          {{ t('play.on') }}
+        </label>
         <label class="label cursor-pointer gap-2 text-sm" :title="t('translation.hint')">
           <input v-model="store.showTranslation" type="checkbox" class="toggle toggle-sm" />
           {{ t('translation.label') }}
@@ -147,7 +168,7 @@ onMounted(async () => {
               ><span
                 :data-sentence="s.id"
                 :class="[
-                  s.id === saying ? 'rounded bg-secondary/15' : s.id === wanted ? 'rounded bg-primary/10' : '',
+                  s.id === at ? 'rounded bg-secondary/15' : '',
                   translated && store.translations[s.id] ? 'mb-2 flex flex-col' : '',
                 ]"
                 ><LookupText :text="s.text" :reading-line="s.id" :learn="reading.words" /><span

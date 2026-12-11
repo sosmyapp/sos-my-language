@@ -363,6 +363,7 @@ const pl: Record<keyof typeof en, string> = {
   'reading.all': '‹ Wszystkie teksty',
   'reading.words': 'Słowa do nauki',
   'reading.tapHint': 'Stuknij słowo (lub przytrzymaj je na telefonie), aby zobaczyć, co znaczy, i je zapisać.',
+  'reading.playOnHint': 'Czyta dalej po zdaniu, aż do końca tekstu',
   'reading.export': 'Eksportuj tekst',
   'reading.exportText': 'Tekst',
   'reading.exportPairs': 'Zdanie po zdaniu',

@@ -360,6 +360,7 @@ const ru: Record<keyof typeof en, string> = {
   'reading.all': '‹ Все тексты',
   'reading.words': 'Слова для изучения',
   'reading.tapHint': 'Нажмите на слово (на телефоне — удерживайте), чтобы увидеть значение и сохранить его.',
+  'reading.playOnHint': 'Читает дальше после предложения, до конца текста',
   'reading.export': 'Экспортировать текст',
   'reading.exportText': 'Текст',
   'reading.exportPairs': 'По предложениям',

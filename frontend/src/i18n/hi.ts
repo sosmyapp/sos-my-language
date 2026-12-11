@@ -360,6 +360,7 @@ const hi: Record<keyof typeof en, string> = {
   'reading.all': '‹ सभी पाठ',
   'reading.words': 'सीखने के शब्द',
   'reading.tapHint': 'किसी शब्द पर टैप करें (फ़ोन पर दबाए रखें) ताकि उसका अर्थ देखें और सहेजें।',
+  'reading.playOnHint': 'वाक्य के बाद भी पाठ के अंत तक पढ़ता रहता है',
   'reading.export': 'पाठ निर्यात करें',
   'reading.exportText': 'पाठ',
   'reading.exportPairs': 'वाक्य-दर-वाक्य',

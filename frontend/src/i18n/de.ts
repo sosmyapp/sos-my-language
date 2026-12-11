@@ -368,6 +368,7 @@ const de: Record<keyof typeof en, string> = {
   'reading.all': '‹ Alle Texte',
   'reading.words': 'Wörter zum Lernen',
   'reading.tapHint': 'Tippe auf ein Wort (oder halte es auf dem Handy gedrückt), um seine Bedeutung zu sehen und es zu speichern.',
+  'reading.playOnHint': 'Liest nach dem Satz weiter, bis zum Ende des Textes',
   'reading.export': 'Text exportieren',
   'reading.exportText': 'Text',
   'reading.exportPairs': 'Satz für Satz',

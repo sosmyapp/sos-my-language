@@ -356,6 +356,7 @@ export default {
   'reading.all': '‹ All texts',
   'reading.words': 'Words to learn',
   'reading.tapHint': 'Tap a word (or hold it on a phone) to see what it means and save it.',
+  'reading.playOnHint': 'Keeps reading after the sentence, to the end of the text',
   'reading.export': 'Export the text',
   'reading.exportText': 'Text',
   'reading.exportPairs': 'Sentence by sentence',

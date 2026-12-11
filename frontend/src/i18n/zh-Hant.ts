@@ -352,6 +352,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'reading.all': '‹ 所有文章',
   'reading.words': '要學的詞',
   'reading.tapHint': '點一個詞（手機上長按）可以查看意思並儲存。',
+  'reading.playOnHint': '讀完這句後繼續讀到文章結尾',
   'reading.export': '匯出文章',
   'reading.exportText': '正文',
   'reading.exportPairs': '逐句對照',

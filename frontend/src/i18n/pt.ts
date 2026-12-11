@@ -361,6 +361,7 @@ const pt: Record<keyof typeof en, string> = {
   'reading.all': '‹ Todos os textos',
   'reading.words': 'Palavras para aprender',
   'reading.tapHint': 'Toque numa palavra (ou mantenha pressionada no celular) para ver o que significa e salvá-la.',
+  'reading.playOnHint': 'Continua a ler depois da frase, até ao fim do texto',
   'reading.export': 'Exportar o texto',
   'reading.exportText': 'Texto',
   'reading.exportPairs': 'Frase a frase',

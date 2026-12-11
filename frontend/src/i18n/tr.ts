@@ -361,6 +361,7 @@ const tr: Record<keyof typeof en, string> = {
   'reading.all': '‹ Tüm metinler',
   'reading.words': 'Öğrenilecek kelimeler',
   'reading.tapHint': 'Anlamını görmek ve kaydetmek için bir kelimeye dokunun (telefonda basılı tutun).',
+  'reading.playOnHint': 'Cümleden sonra metnin sonuna kadar okumaya devam eder',
   'reading.export': 'Metni dışa aktar',
   'reading.exportText': 'Metin',
   'reading.exportPairs': 'Cümle cümle',

@@ -380,8 +380,10 @@ included), the text, and, once the translation is on the page, the translation a
 sentence by sentence (each sentence with its translation under it). Exporting never sends
 anything; the Android app has no export.
 
-"Read aloud" reads the text with your partner's voice, one sentence after another, and marks
-the sentence being read; "Stop" ends it. Like your partner's lines, it uses the local voice on
+The text is read aloud with your partner's voice as a video's sentences are played: "Play the
+sentence" reads the marked sentence, "‹ Previous" and "Next ›" move the mark, and with "Play on"
+it reads on to the end of the text. "Pause" keeps the mark where it is, so reading goes on from
+that sentence, not from the start; a text opened from a saved word starts at its sentence. Like your partner's lines, it uses the local voice on
 the desktop (the browser's while it is being downloaded) and the phone's own voice on Android.
 
 - How well a text keeps to its level depends on the model. A text may come out somewhat shorter
