@@ -6,7 +6,7 @@ of A1 Movers, A2 Key, B1 Preliminary, B2 First, C1 Advanced, and C2 Proficiency.
 that the tutor, and later a mock exam, holds them as they are.
 """
 
-from ..base import SpeakingLevel
+from ..base import ExamTask, SpeakingLevel
 
 SPEAKING_LEVELS = {
     "A1": SpeakingLevel(
@@ -17,8 +17,8 @@ SPEAKING_LEVELS = {
         "hobbies. Speak slowly, in very short sentences with the most common words; one simple "
         "question at a time, and accept short answers.",
         {
-            "Questions about you": "Hello! What's your name, and how old are you? Tell me about your school.",
-            "Describing a picture": "Look at this picture: a park with a boy on a bike and a dog. In my picture the bike is red. What colour is the bike in your picture?",
+            "Questions about you": ExamTask("Hello! What's your name, and how old are you? Tell me about your school."),
+            "Describing a picture": ExamTask("Look at this picture: a park with a boy on a bike and a dog. In my picture the bike is red. What colour is the bike in your picture?"),
         },
     ),
     "A2": SpeakingLevel(
@@ -28,8 +28,8 @@ SPEAKING_LEVELS = {
         "sentences in the present, past, and going to; everyday words of home, school, free time, "
         "and travel.",
         {
-            "Questions about you": "Good morning. What's your name? Where do you live, and who do you live with?",
-            "Asking and answering on a theme": "Let's talk about weekend activities: going to the cinema, playing sports, or shopping. Which do you like best, and why?",
+            "Questions about you": ExamTask("Good morning. What's your name? Where do you live, and who do you live with?"),
+            "Asking and answering on a theme": ExamTask("Let's talk about weekend activities: going to the cinema, playing sports, or shopping. Which do you like best, and why?"),
         },
     ),
     "B1": SpeakingLevel(
@@ -40,10 +40,10 @@ SPEAKING_LEVELS = {
         "general conversation on likes, dislikes, experiences, opinions, and habits. Connected "
         "sentences with reasons and examples.",
         {
-            "Questions about you": "Hello. Can you tell me what you do in your free time, and how long you've been doing it?",
-            "Describing a picture": "Here's a photo of a family cooking together in a kitchen. Please tell me what you can see in it.",
-            "Negotiating a decision": "A young man wants to get fitter, but he's very busy. Here are some ideas: cycling to work, joining a gym, or walking at lunchtime. Which do you think is best for him?",
-            "Discussing a question": "Do you think people do enough exercise these days? Why or why not?",
+            "Questions about you": ExamTask("Hello. Can you tell me what you do in your free time, and how long you've been doing it?"),
+            "Describing a picture": ExamTask("Here's a photo of a family cooking together in a kitchen. Please tell me what you can see in it."),
+            "Negotiating a decision": ExamTask("A young man wants to get fitter, but he's very busy. Here are some ideas: cycling to work, joining a gym, or walking at lunchtime. Which do you think is best for him?"),
+            "Discussing a question": ExamTask("Do you think people do enough exercise these days? Why or why not?"),
         },
     ),
     "B2": SpeakingLevel(
@@ -55,10 +55,10 @@ SPEAKING_LEVELS = {
         "minutes on the topic of Part 3. Natural speech at normal pace, speculating, comparing, "
         "and justifying.",
         {
-            "Questions about you": "First, I'd like to know a bit about you. What are you planning to do in the next few years?",
-            "Describing a picture": "Here are two photos: people studying alone in a library, and a group studying together in a café. Compare them, and say which way of studying is more effective.",
-            "Negotiating a decision": "Your town wants young people to spend more time outdoors. Talk about these ideas: a skate park, free sports classes, a music festival, an outdoor cinema, and community gardens. Then decide which would attract most young people.",
-            "Discussing a question": "Some people say young people spend too much time indoors these days. How far do you agree?",
+            "Questions about you": ExamTask("First, I'd like to know a bit about you. What are you planning to do in the next few years?"),
+            "Describing a picture": ExamTask("Here are two photos: people studying alone in a library, and a group studying together in a café. Compare them, and say which way of studying is more effective."),
+            "Negotiating a decision": ExamTask("Your town wants young people to spend more time outdoors. Talk about these ideas: a skate park, free sports classes, a music festival, an outdoor cinema, and community gardens. Then decide which would attract most young people."),
+            "Discussing a question": ExamTask("Some people say young people spend too much time indoors these days. How far do you agree?"),
         },
     ),
     "C1": SpeakingLevel(
@@ -70,10 +70,10 @@ SPEAKING_LEVELS = {
         "Part 4 a discussion of five minutes on issues raised in Part 3. Fluent, precise, and "
         "idiomatic; expect developed arguments, hedging, and evaluation.",
         {
-            "Questions about you": "Let's begin. What do you find most rewarding about your studies or your work, and why?",
-            "Describing a picture": "These pictures show people making difficult decisions: a doctor, a referee, and a judge. Choose two, and say what pressures they might be under and how they might be feeling.",
-            "Negotiating a decision": "Here are some factors that affect how happy people are at work: salary, colleagues, flexible hours, a sense of purpose, and opportunities to learn. Talk about how much each matters, then decide which matters most.",
-            "Discussing a question": "Some argue that job satisfaction matters more than salary. Is that a luxury only some people can afford?",
+            "Questions about you": ExamTask("Let's begin. What do you find most rewarding about your studies or your work, and why?"),
+            "Describing a picture": ExamTask("These pictures show people making difficult decisions: a doctor, a referee, and a judge. Choose two, and say what pressures they might be under and how they might be feeling."),
+            "Negotiating a decision": ExamTask("Here are some factors that affect how happy people are at work: salary, colleagues, flexible hours, a sense of purpose, and opportunities to learn. Talk about how much each matters, then decide which matters most."),
+            "Discussing a question": ExamTask("Some argue that job satisfaction matters more than salary. Is that a luxury only some people can afford?"),
         },
     ),
     "C2": SpeakingLevel(
@@ -85,10 +85,10 @@ SPEAKING_LEVELS = {
         "the examiner. Speak as an educated native speaker, with idiom, nuance, and a challenging "
         "line of argument.",
         {
-            "Questions about you": "To start with, how do you think the place where you grew up has shaped the person you are?",
-            "Negotiating a decision": "A museum is planning an exhibition on how technology has changed our lives, and these pictures are possible themes. Discuss which aspects are most significant, and agree on the two the exhibition should focus on.",
-            "Giving a short talk": "Here is your question: is it ever right to keep the truth from people for their own good? You might consider medicine, politics, and family life. Please talk for about two minutes.",
-            "Discussing a question": "Do you think public trust in experts has declined, and if so, what might restore it?",
+            "Questions about you": ExamTask("To start with, how do you think the place where you grew up has shaped the person you are?"),
+            "Negotiating a decision": ExamTask("A museum is planning an exhibition on how technology has changed our lives, and these pictures are possible themes. Discuss which aspects are most significant, and agree on the two the exhibition should focus on."),
+            "Giving a short talk": ExamTask("Here is your question: is it ever right to keep the truth from people for their own good? You might consider medicine, politics, and family life. Please talk for about two minutes."),
+            "Discussing a question": ExamTask("Do you think public trust in experts has declined, and if so, what might restore it?"),
         },
     ),
 }

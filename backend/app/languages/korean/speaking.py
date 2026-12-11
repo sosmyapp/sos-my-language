@@ -8,7 +8,7 @@ of 0-200). Every candidate answers all six and gets one grade; a level here prac
 questions of its band, with the TOPIK-CEFR alignment putting 1급-6급 at A1-C2.
 """
 
-from ..base import SpeakingLevel
+from ..base import ExamTask, SpeakingLevel
 
 OPENERS = {
     "Questions about you": "안녕하세요. 먼저 몇 가지 질문을 할게요. 이름이 뭐예요? 어느 나라에서 왔어요?",
@@ -36,8 +36,8 @@ SPEAKING_LEVELS = {
         "transport) for 40 seconds. Speak slowly in 해요체, in very short sentences with the most "
         "common words; one simple question at a time.",
         {
-            "Questions about you": "안녕하세요. 주말에 보통 뭐 해요? 누구하고 같이 해요?",
-            "A role play": "여기는 편의점이에요. 저는 점원이에요. 물하고 빵을 사고 싶어요. 저한테 말해 보세요.",
+            "Questions about you": ExamTask("안녕하세요. 주말에 보통 뭐 해요? 누구하고 같이 해요?"),
+            "A role play": ExamTask("여기는 편의점이에요. 저는 점원이에요. 물하고 빵을 사고 싶어요. 저한테 말해 보세요."),
         },
     ),
     "A2": SpeakingLevel(
@@ -47,8 +47,8 @@ SPEAKING_LEVELS = {
         "everyday situation, such as telling a taxi driver where to stop. Short sentences in 해요체 "
         "with past and future tenses and -고, -아서/어서, -(으)면; everyday words of the beginner list.",
         {
-            "Questions about you": "안녕하세요. 여행을 간다면 어디에 가고 싶어요? 거기에서 뭘 하고 싶어요?",
-            "A role play": "지금 택시를 타고 있어요. 저는 기사예요. 한국대학교 정문에 왔는데, 기숙사 앞에서 내리고 싶어요. 길을 설명해 주세요.",
+            "Questions about you": ExamTask("안녕하세요. 여행을 간다면 어디에 가고 싶어요? 거기에서 뭘 하고 싶어요?"),
+            "A role play": ExamTask("지금 택시를 타고 있어요. 저는 기사예요. 한국대학교 정문에 왔는데, 기숙사 앞에서 내리고 싶어요. 길을 설명해 주세요."),
         },
     ),
     "B1": SpeakingLevel(
@@ -59,8 +59,8 @@ SPEAKING_LEVELS = {
         "line (suggesting, advising, refusing) for 60 seconds. Connected sentences with the grammar "
         "of the intermediate list (-는데, -(으)니까, -기 때문에).",
         {
-            "Describing a picture": "민수 씨가 회사 체육 대회에 나갔어요. 처음에는 준비를 많이 했는데, 그날 비가 왔어요. 그다음에 무슨 일이 있었는지 순서대로 이야기해 주세요.",
-            "Quick replies": "제가 친구예요. \"이번 주말에 같이 등산 갈래? 아침 6시에 출발하자.\" 이 말에 대답해 보세요. 가고 싶지 않으면 이유를 말하고 다른 걸 제안해도 돼요.",
+            "Describing a picture": ExamTask("민수 씨가 회사 체육 대회에 나갔어요. 처음에는 준비를 많이 했는데, 그날 비가 왔어요. 그다음에 무슨 일이 있었는지 순서대로 이야기해 주세요."),
+            "Quick replies": ExamTask("제가 친구예요. \"이번 주말에 같이 등산 갈래? 아침 6시에 출발하자.\" 이 말에 대답해 보세요. 가고 싶지 않으면 이유를 말하고 다른 걸 제안해도 돼요."),
         },
     ),
     "B2": SpeakingLevel(
@@ -70,8 +70,8 @@ SPEAKING_LEVELS = {
         "line in a conversation on a social issue and arguing for one's own view, each in 60 seconds. "
         "Natural speech at normal pace, in formal and informal styles, with precise words.",
         {
-            "Describing a picture": "그림에서 지수 씨가 춤 대회에 나갔습니다. 연습하다가 다리를 다쳤지만 포기하지 않았습니다. 그림의 내용을 순서대로, 지수 씨의 마음과 함께 이야기해 주세요.",
-            "Quick replies": "제가 여자 역할입니다. \"인주숲에 놀이공원이 생기면 관광객도 많이 오고 지역 경제에도 좋을 것 같아요.\" 남자가 되어 반대하는 입장에서 대답해 주세요.",
+            "Describing a picture": ExamTask("그림에서 지수 씨가 춤 대회에 나갔습니다. 연습하다가 다리를 다쳤지만 포기하지 않았습니다. 그림의 내용을 순서대로, 지수 씨의 마음과 함께 이야기해 주세요."),
+            "Quick replies": ExamTask("제가 여자 역할입니다. \"인주숲에 놀이공원이 생기면 관광객도 많이 오고 지역 경제에도 좋을 것 같아요.\" 남자가 되어 반대하는 입장에서 대답해 주세요."),
         },
     ),
     "C1": SpeakingLevel(
@@ -82,8 +82,8 @@ SPEAKING_LEVELS = {
         "against, on a social, abstract, or specialist issue. Fluent, precise speech in the formal "
         "style (-습니다, -ㄴ다), with Sino-Korean words of society and science.",
         {
-            "Explaining data": "뉴스에 따르면 전기 자동차 판매량이 2015년 6천 대에서 2020년 4만 7천 대로 늘었습니다. 이 변화와 그 이유, 앞으로의 전망을 설명해 주십시오.",
-            "Discussing a question": "사과란 무엇이고, 인간관계에서 사과가 왜 중요하며, 사과할 때는 어떤 태도가 필요하다고 생각하십니까?",
+            "Explaining data": ExamTask("뉴스에 따르면 전기 자동차 판매량이 2015년 6천 대에서 2020년 4만 7천 대로 늘었습니다. 이 변화와 그 이유, 앞으로의 전망을 설명해 주십시오."),
+            "Discussing a question": ExamTask("사과란 무엇이고, 인간관계에서 사과가 왜 중요하며, 사과할 때는 어떤 태도가 필요하다고 생각하십니까?"),
         },
     ),
     "C2": SpeakingLevel(
@@ -93,8 +93,8 @@ SPEAKING_LEVELS = {
         "conclusion. Speak as an educated native speaker, with idioms and nuance; challenge the "
         "learner's arguments.",
         {
-            "Explaining data": "어느 나라의 조사 결과라고 가정해 봅시다. 1인 가구 비율이 20년 사이에 15%에서 31%로 두 배가 되었습니다. 원인과 사회적 영향, 대응 방안을 설명해 주십시오.",
-            "Discussing a question": "인공지능이 쓴 글이나 그림에도 저작권을 인정해야 한다는 주장이 있습니다. 이에 대한 찬반 입장을 정하고 논리적으로 말씀해 주십시오.",
+            "Explaining data": ExamTask("어느 나라의 조사 결과라고 가정해 봅시다. 1인 가구 비율이 20년 사이에 15%에서 31%로 두 배가 되었습니다. 원인과 사회적 영향, 대응 방안을 설명해 주십시오."),
+            "Discussing a question": ExamTask("인공지능이 쓴 글이나 그림에도 저작권을 인정해야 한다는 주장이 있습니다. 이에 대한 찬반 입장을 정하고 논리적으로 말씀해 주십시오."),
         },
     ),
 }

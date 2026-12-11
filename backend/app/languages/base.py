@@ -159,6 +159,14 @@ READING_LEVELS = MappingProxyType(
 
 
 @dataclass(frozen=True)
+class ExamTask:
+    """A task of the speaking part of the exam at a level."""
+
+    # The examiner's first line, on a theme the exam of the level would give.
+    opener: str
+
+
+@dataclass(frozen=True)
 class SpeakingLevel:
     """How the speaking part of the language's exam of a level goes, so that a conversation at
     the level, and later a mock exam, is held as it is."""
@@ -166,13 +174,12 @@ class SpeakingLevel:
     # Told to the tutor: the exam and its parts at the level, how the examiner speaks, and what
     # the learner is expected to say.
     guide: str
-    # The exam's tasks at the level, as titles of `db.EXAM_TASKS` in the order of its parts, each
-    # with the examiner's first line at the level, on a theme the exam of the level would give.
-    openers: Mapping[str, str]
+    # The exam's tasks at the level, by titles of `db.EXAM_TASKS`, in the order of its parts.
+    tasks: Mapping[str, ExamTask]
 
     @property
-    def tasks(self) -> tuple[str, ...]:
-        return tuple(self.openers)
+    def openers(self) -> dict[str, str]:
+        return {title: task.opener for title, task in self.tasks.items()}
 
 
 @dataclass(frozen=True)

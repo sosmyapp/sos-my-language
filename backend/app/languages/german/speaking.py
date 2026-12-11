@@ -6,7 +6,7 @@ to C2 (Großes Deutsches Sprachdiplom). The parts are
 named as the exam names them, so that the tutor, and later a mock exam, holds them as they are.
 """
 
-from ..base import SpeakingLevel
+from ..base import ExamTask, SpeakingLevel
 
 SPEAKING_LEVELS = {
     "A1": SpeakingLevel(
@@ -17,9 +17,9 @@ SPEAKING_LEVELS = {
         "in very short sentences with the most common words; ask one simple question at a time and "
         "accept answers of a few words.",
         {
-            "Questions about you": "Guten Tag! Stellen Sie sich bitte vor. Wie heißen Sie, und woher kommen Sie?",
-            "Asking and answering on a theme": "Unser Thema ist „Essen und Trinken“. Ich frage zuerst: Was essen Sie gern zum Frühstück?",
-            "Making requests": "Wir sind im Büro. Ich sage ein Wort, und Sie bitten mich um etwas. Das erste Wort ist „Kugelschreiber“.",
+            "Questions about you": ExamTask("Guten Tag! Stellen Sie sich bitte vor. Wie heißen Sie, und woher kommen Sie?"),
+            "Asking and answering on a theme": ExamTask("Unser Thema ist „Essen und Trinken“. Ich frage zuerst: Was essen Sie gern zum Frühstück?"),
+            "Making requests": ExamTask("Wir sind im Büro. Ich sage ein Wort, und Sie bitten mich um etwas. Das erste Wort ist „Kugelschreiber“."),
         },
     ),
     "A2": SpeakingLevel(
@@ -29,9 +29,9 @@ SPEAKING_LEVELS = {
         "together with two diaries, agreeing on a time. Short, simple sentences in Präsens and "
         "Perfekt, with weil, dass and wenn; everyday words of home, work, shopping, and free time.",
         {
-            "Questions about you": "Hallo! Ich habe eine Frage zum Thema „Geburtstag“: Wann hast du Geburtstag? Danach fragst du mich.",
-            "Telling about your life": "Erzählen Sie mir bitte etwas über Ihr Essen. Was essen Sie morgens, und was ist Ihr Lieblingsessen?",
-            "Planning something together": "Unser Freund Patrick hat bald Geburtstag. Wir wollen zusammen ein Geschenk für ihn kaufen. Wann hast du am Samstag Zeit?",
+            "Questions about you": ExamTask("Hallo! Ich habe eine Frage zum Thema „Geburtstag“: Wann hast du Geburtstag? Danach fragst du mich."),
+            "Telling about your life": ExamTask("Erzählen Sie mir bitte etwas über Ihr Essen. Was essen Sie morgens, und was ist Ihr Lieblingsessen?"),
+            "Planning something together": ExamTask("Unser Freund Patrick hat bald Geburtstag. Wir wollen zusammen ein Geschenk für ihn kaufen. Wann hast du am Samstag Zeit?"),
         },
     ),
     "B1": SpeakingLevel(
@@ -42,8 +42,8 @@ SPEAKING_LEVELS = {
         "Connected, clear sentences with reasons and examples; ask the learner to justify and to "
         "react, and keep to familiar topics of daily life, work, and society.",
         {
-            "Planning something together": "Eine Kollegin geht in Rente, und wir organisieren eine kleine Feier für sie. Wann und wo sollen wir feiern?",
-            "Giving a short talk": "Ihr Thema ist „Ehrenamt – sollte jeder etwas für die Gesellschaft tun?“. Erzählen Sie von Ihren Erfahrungen, wie es in Ihrem Land ist, nennen Sie Vor- und Nachteile und Ihre Meinung. Bitte beginnen Sie.",
+            "Planning something together": ExamTask("Eine Kollegin geht in Rente, und wir organisieren eine kleine Feier für sie. Wann und wo sollen wir feiern?"),
+            "Giving a short talk": ExamTask("Ihr Thema ist „Ehrenamt – sollte jeder etwas für die Gesellschaft tun?“. Erzählen Sie von Ihren Erfahrungen, wie es in Ihrem Land ist, nennen Sie Vor- und Nachteile und Ihre Meinung. Bitte beginnen Sie."),
         },
     ),
     "B2": SpeakingLevel(
@@ -53,8 +53,8 @@ SPEAKING_LEVELS = {
         "question of public interest, giving and defending an opinion and reacting to arguments. "
         "Natural speech at normal pace, with arguments, concessions, and precise words.",
         {
-            "Giving a short talk": "Ihr Thema ist „Sollten Kinder schon in der Grundschule programmieren lernen?“. Sie haben etwa vier Minuten. Bitte beginnen Sie.",
-            "Discussing a question": "Unsere Frage heute: Sollten Großstädte Autos aus der Innenstadt verbannen? Was meinen Sie dazu?",
+            "Giving a short talk": ExamTask("Ihr Thema ist „Sollten Kinder schon in der Grundschule programmieren lernen?“. Sie haben etwa vier Minuten. Bitte beginnen Sie."),
+            "Discussing a question": ExamTask("Unsere Frage heute: Sollten Großstädte Autos aus der Innenstadt verbannen? Was meinen Sie dazu?"),
         },
     ),
     "C1": SpeakingLevel(
@@ -65,8 +65,8 @@ SPEAKING_LEVELS = {
         "idiomatic, with complex sentences; expect the learner to argue at length and to answer "
         "precisely.",
         {
-            "Giving a short talk": "Ihr Thema ist „Lebenslanges Lernen – Chance oder Zwang?“. Gehen Sie auf verschiedene Positionen ein und kommen Sie zu einem Schluss. Bitte beginnen Sie.",
-            "Negotiating a decision": "Unsere Hochschule möchte das Studium nachhaltiger machen: weniger Flüge zu Konferenzen, ein vegetarisches Mensa-Angebot oder ein Ökostrom-Tarif. Wir sollen gemeinsam einen Vorschlag auswählen. Was halten Sie von den Möglichkeiten?",
+            "Giving a short talk": ExamTask("Ihr Thema ist „Lebenslanges Lernen – Chance oder Zwang?“. Gehen Sie auf verschiedene Positionen ein und kommen Sie zu einem Schluss. Bitte beginnen Sie."),
+            "Negotiating a decision": ExamTask("Unsere Hochschule möchte das Studium nachhaltiger machen: weniger Flüge zu Konferenzen, ein vegetarisches Mensa-Angebot oder ein Ökostrom-Tarif. Wir sollen gemeinsam einen Vorschlag auswählen. Was halten Sie von den Möglichkeiten?"),
         },
     ),
     "C2": SpeakingLevel(
@@ -80,8 +80,8 @@ SPEAKING_LEVELS = {
         "with demanding words and structures, idiom, and fine shades of meaning; challenge the "
         "learner's arguments.",
         {
-            "Giving a short talk": "Sie halten im Seminar „Globalisierung“ einen Vortrag zum Thema „Die Bedeutung von Heimat“. Wägen Sie unterschiedliche Standpunkte ab und machen Sie Ihre eigene Haltung klar. Bitte beginnen Sie.",
-            "Discussing a question": "Hat die gedruckte Zeitung angesichts der elektronischen Medien noch eine Zukunft? Entscheiden Sie sich für eine Position und beginnen Sie die Diskussion.",
+            "Giving a short talk": ExamTask("Sie halten im Seminar „Globalisierung“ einen Vortrag zum Thema „Die Bedeutung von Heimat“. Wägen Sie unterschiedliche Standpunkte ab und machen Sie Ihre eigene Haltung klar. Bitte beginnen Sie."),
+            "Discussing a question": ExamTask("Hat die gedruckte Zeitung angesichts der elektronischen Medien noch eine Zukunft? Entscheiden Sie sich für eine Position und beginnen Sie die Diskussion."),
         },
     ),
 }
