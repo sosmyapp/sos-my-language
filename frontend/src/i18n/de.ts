@@ -209,14 +209,14 @@ const de: Record<keyof typeof en, string> = {
   'video.repeat': 'Wiederholen',
   'video.speed': 'Tempo',
   'video.showText': 'Text anzeigen',
-  'video.translation': 'Übersetzung',
-  'video.translationHint': 'Jeder Satz in deiner Sprache',
+  'translation.label': 'Übersetzung',
+  'translation.hint': 'Jeder Satz in deiner Sprache',
   'video.sayAfter': 'Nachsprechen',
   'video.sayAfterHint': 'Hör dir den Satz an und sprich ihn dann selbst',
   'video.makePattern': 'Muster erstellen',
   'video.makePatternHint': 'Einen Ausdruck aus diesem Satz mit anderen Sätzen üben',
-  'video.translating': 'Die Sätze werden übersetzt… Beim ersten Mal dauert das einen Moment.',
-  'video.untranslated':
+  'translation.translating': 'Die Sätze werden übersetzt… Beim ersten Mal dauert das einen Moment.',
+  'translation.untranslated':
     '{n} Satz konnte nicht übersetzt werden. | {n} Sätze konnten nicht übersetzt werden.',
   'video.savedPattern': 'In deinen Mustern gespeichert:',
   'video.practiseIt': 'Jetzt üben',

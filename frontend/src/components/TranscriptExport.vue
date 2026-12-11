@@ -69,11 +69,11 @@ function print() {
           :disabled="!translated"
           @change="withTranslation = ($event.target as HTMLInputElement).checked"
         />
-        {{ t('video.translation') }}
+        {{ t('translation.label') }}
       </label>
       <span v-if="!translated" class="text-base-content/60">{{ t('video.exportNeedsTranslation') }}</span>
       <span v-else-if="included && videos.untranslated" role="status" class="text-warning">
-        {{ t('video.untranslated', { n: videos.untranslated }) }}
+        {{ t('translation.untranslated', { n: videos.untranslated }) }}
       </span>
     </div>
     <div class="flex flex-wrap gap-2">

@@ -363,9 +363,9 @@ onBeforeUnmount(() => recorder.release())
             <input v-model="showText" type="checkbox" class="toggle toggle-sm" />
             {{ t('video.showText') }}
           </label>
-          <label class="label cursor-pointer gap-2 text-sm" :title="t('video.translationHint')">
+          <label class="label cursor-pointer gap-2 text-sm" :title="t('translation.hint')">
             <input v-model="videos.showTranslation" type="checkbox" class="toggle toggle-sm" />
-            {{ t('video.translation') }}
+            {{ t('translation.label') }}
           </label>
           <button v-if="recorder.recording.value" class="btn btn-error btn-sm" @click="stopShadowing">
             <span class="inline-block size-2 animate-pulse rounded-full bg-current"></span>
@@ -391,7 +391,7 @@ onBeforeUnmount(() => recorder.release())
         </div>
 
         <p v-if="videos.showTranslation && videos.translating" class="mt-2 flex items-center gap-2 text-sm text-base-content/60">
-          <MorseSignal animated /> {{ t('video.translating') }}
+          <MorseSignal animated /> {{ t('translation.translating') }}
         </p>
         <div v-else-if="videos.showTranslation && videos.translateError" role="alert" class="alert alert-error alert-soft mt-2">
           {{ videos.translateError }}
@@ -402,7 +402,7 @@ onBeforeUnmount(() => recorder.release())
           role="status"
           class="alert alert-warning alert-soft mt-2"
         >
-          {{ t('video.untranslated', { n: videos.untranslated }) }}
+          {{ t('translation.untranslated', { n: videos.untranslated }) }}
           <button class="btn btn-sm" @click="videos.translate(video.id)">{{ t('common.tryAgain') }}</button>
         </div>
 
