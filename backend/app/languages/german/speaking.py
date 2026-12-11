@@ -46,10 +46,11 @@ SPEAKING_LEVELS = {
     "C1": SpeakingLevel(
         "As in the speaking part of the Goethe-Zertifikat C1: Teil 1 a talk of three to four minutes "
         "on a theme of society, science, or work (Vortrag), with examples, a weighing of positions, "
-        "and a conclusion, followed by questions; Teil 2 a discussion in which the two weigh a "
-        "question, persuade each other, and come to a joint view. Fluent, nuanced, and idiomatic, "
-        "with complex sentences; expect the learner to argue at length and to answer precisely.",
-        ("Giving a short talk", "Discussing a question"),
+        "and a conclusion, followed by questions; Teil 2 a conversation weighing the pros and cons "
+        "of the options of a proposal and negotiating a decision together. Fluent, nuanced, and "
+        "idiomatic, with complex sentences; expect the learner to argue at length and to answer "
+        "precisely.",
+        ("Giving a short talk", "Negotiating a decision"),
     ),
     "C2": SpeakingLevel(
         "As in the speaking part of the Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom: Teil 1 a "
