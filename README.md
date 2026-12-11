@@ -26,14 +26,14 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **40 topics in 9 categories**: everyday chat, work, school, shopping, food, travel, services, home, and giving your opinion.
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
-- **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type or pick from suggestions. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence. Texts are kept to read again.
+- **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type or pick from suggestions. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video or a text leads back to its place in it.
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
 - **Topics from what you read**: paste a link to an article or a speech, or its text, and get a topic to discuss it, with a short summary to talk from.
-- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, a text or page you make a topic from, and the topic and level of a text you have written go to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
+- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, a text or page you make a topic from, and the topic and level of a text you have written go to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles, and turning on a text's translation all its sentences. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
 
 The app runs locally for a single user; there is no account, server, or deployment.
 
@@ -366,8 +366,24 @@ first. Tap a word (or hold it on a phone) to see what it means and save it, as a
 word saved from a text leads back from the Words page to its sentence, which is shown marked.
 Deleting a text keeps the words saved from it, without the link.
 
-"Read aloud" reads the text with your partner's voice, one sentence after another, and marks
-the sentence being read; "Stop" ends it. Like your partner's lines, it uses the local voice on
+"Translation" shows each sentence of the text in your feedback language under it, as on a
+video's page. The first time it is turned on for a text, its sentences are sent to the LLM with
+its title and translated each on its own, as close to the original as natural wording allows, so
+that you can tell which words stand for which. The same request asks what each word to learn
+means in the text, which is then shown on its button. The translations and meanings are kept, one
+set for each language of yours, and sentences the LLM left out can be asked for again with "Try
+again".
+
+"Export the text" saves the text as Markdown or prints it; the desktop app also saves it as a PDF
+(A4). Choose the parts to include: the words to learn (with their meanings when the translation is
+included), the text, and, once the translation is on the page, the translation as a whole and
+sentence by sentence (each sentence with its translation under it). Exporting never sends
+anything; the Android app has no export.
+
+The text is read aloud with your partner's voice as a video's sentences are played: "Play the
+sentence" reads the marked sentence, "‹ Previous" and "Next ›" move the mark, and with "Play on"
+it reads on to the end of the text. "Pause" keeps the mark where it is, so reading goes on from
+that sentence, not from the start; a text opened from a saved word starts at its sentence. Like your partner's lines, it uses the local voice on
 the desktop (the browser's while it is being downloaded) and the phone's own voice on Android.
 
 - How well a text keeps to its level depends on the model. A text may come out somewhat shorter

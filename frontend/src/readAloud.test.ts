@@ -28,36 +28,83 @@ function fakeSpeech() {
 const SENTENCES = ['One.', 'Two.', 'Three.']
 
 describe('useReadAloud', () => {
-  it('reads the sentences one after another, marking the one being read', async () => {
+  it('reads the sentence it is at, and stops there', async () => {
     const speech = fakeSpeech()
     const reader = useReadAloud(speech)
-    reader.start(SENTENCES)
-    expect(reader.current.value).toBe(0)
+    reader.load(SENTENCES)
+    reader.play()
+    expect(reader.playing.value).toBe(true)
     await speech.finish()
-    expect(reader.current.value).toBe(1)
+    expect(speech.said).toEqual(['One.'])
+    expect(reader.playing.value).toBe(false)
+    expect(reader.place.value).toBe(0)
+  })
+
+  it('reads on to the end when playing on', async () => {
+    const speech = fakeSpeech()
+    const reader = useReadAloud(speech)
+    reader.load(SENTENCES)
+    reader.on.value = true
+    reader.play()
+    await speech.finish()
+    expect(reader.place.value).toBe(1)
     await speech.finish()
     await speech.finish()
     expect(speech.said).toEqual(SENTENCES)
-    expect(reader.current.value).toBeNull()
+    expect(reader.playing.value).toBe(false)
+    expect(reader.place.value).toBe(2)
   })
 
-  it('starts from a sentence', async () => {
+  it('goes on from where it was paused, not from the start', async () => {
     const speech = fakeSpeech()
     const reader = useReadAloud(speech)
-    reader.start(SENTENCES, 2)
-    expect(speech.said).toEqual(['Three.'])
+    reader.load(SENTENCES)
+    reader.on.value = true
+    reader.play()
     await speech.finish()
-    expect(reader.current.value).toBeNull()
+    reader.pause()
+    await nextTick()
+    expect(reader.playing.value).toBe(false)
+    expect(speech.speaking.value).toBe(false)
+    expect(reader.place.value).toBe(1)
+    reader.play()
+    expect(speech.said).toEqual(['One.', 'Two.', 'Two.'])
   })
 
-  it('goes no further once stopped', async () => {
+  it('moves to the sentence before or after, and reads it when reading', async () => {
     const speech = fakeSpeech()
     const reader = useReadAloud(speech)
-    reader.start(SENTENCES)
-    reader.stop()
+    reader.load(SENTENCES)
+    reader.step(1)
+    expect(reader.place.value).toBe(1)
+    expect(speech.said).toEqual([])
+    reader.play()
+    reader.step(1)
     await nextTick()
-    expect(reader.current.value).toBeNull()
-    expect(speech.said).toEqual(['One.'])
-    expect(speech.speaking.value).toBe(false)
+    expect(speech.said).toEqual(['Two.', 'Three.'])
+    expect(reader.place.value).toBe(2)
+    reader.step(1)
+    expect(reader.place.value).toBe(2)
+    reader.pause()
+    reader.step(-5)
+    expect(reader.place.value).toBe(0)
+  })
+
+  it('reads from a sentence chosen', () => {
+    const speech = fakeSpeech()
+    const reader = useReadAloud(speech)
+    reader.load(SENTENCES)
+    reader.play(2)
+    expect(speech.said).toEqual(['Three.'])
+    expect(reader.place.value).toBe(2)
+  })
+
+  it('starts again from the first sentence of another text', () => {
+    const speech = fakeSpeech()
+    const reader = useReadAloud(speech)
+    reader.load(SENTENCES)
+    reader.step(2)
+    reader.load(['Other.'])
+    expect(reader.place.value).toBe(0)
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { fileName, toMarkdown, transcript } from './transcript'
+import { fileName } from './markdown'
+import { toMarkdown, transcript } from './transcript'
 
 const VIDEO = {
   video_id: 'abc123',

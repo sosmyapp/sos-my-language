@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
-import type { Level, Reading, ReadingSummary } from '../types'
+import type { Level, Reading, ReadingSummary, ReadingTranslation } from '../types'
 
 /** Texts to read, written at the learner's level and kept to read again. */
 export const useReadingsStore = defineStore('readings', {
@@ -18,6 +18,17 @@ export const useReadingsStore = defineStore('readings', {
     current: null as Reading | null,
     opening: false,
     openError: '',
+    // Whether the sentences are shown with their translation; kept while the app is open.
+    showTranslation: false,
+    // The translations of the sentences of one reading, by sentence id, as on a video's page.
+    translations: {} as Record<number, string>,
+    // What its words to learn mean in it, by word; written with the translation.
+    meanings: {} as Record<string, string>,
+    translatedFor: null as number | null,
+    // How many of its sentences are still without a translation; asking again tries them again.
+    untranslated: 0,
+    translating: false,
+    translateError: '',
   }),
   actions: {
     async load() {
@@ -74,6 +85,31 @@ export const useReadingsStore = defineStore('readings', {
         this.openError = (e as Error).message
       } finally {
         this.opening = false
+      }
+    },
+
+    /** Has a reading's sentences translated into the learner's language; they are kept by the
+     * backend, so this is quick after the first time. */
+    async translate(id: number) {
+      if (this.translatedFor !== id) {
+        this.translations = {}
+        this.meanings = {}
+      }
+      this.translatedFor = id
+      this.untranslated = 0
+      this.translateError = ''
+      this.translating = true
+      try {
+        const found = await api<ReadingTranslation>(`/readings/${id}/translations`, { method: 'POST' })
+        if (this.translatedFor === id) {
+          this.translations = Object.fromEntries(found.lines.map((l) => [l.line, l.text]))
+          this.meanings = Object.fromEntries((found.words ?? []).map((w) => [w.word, w.meaning]))
+          this.untranslated = found.missing
+        }
+      } catch (e) {
+        if (this.translatedFor === id) this.translateError = (e as Error).message
+      } finally {
+        if (this.translatedFor === id) this.translating = false
       }
     },
 
