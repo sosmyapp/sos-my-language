@@ -3,30 +3,44 @@
 them. A TOPIK text is short, at most about 500 characters; these are longer, so that a text is
 worth reading, but keep the sentences, the grammar, and the words of the level."""
 
+from ..base import ReadingLevel
+
 READING_LEVELS = {
-    "A1": "Like the reading texts of TOPIK I at level 1: short notices, messages, and a few sentences "
-    "about oneself. 4 to 8 sentences, 100 to 200 characters. Sentences of 15 to 30 characters "
-    "in -습니다/-ㅂ니다 (or -아요/-어요 in a message), with the basic particles; a clause with -고 "
-    "at most. Only concrete words of daily life: family, school, food, times, places.",
-    "A2": "Like the reading texts of TOPIK I at level 2: a short account of something that happened, "
-    "or a simple paragraph that explains a thing. 200 to 400 characters. Sentences of 20 to 40 "
-    "characters in -습니다, joined with -고, -아서/-어서, -는데, -(으)면, -(으)ㄹ 때, and 그래서, "
-    "with -고 싶다, -아/어 보다, -아/어 주다, and short noun-modifying clauses. Everyday words, a "
-    "few common Sino-Korean ones (박물관, 방학).",
-    "B1": "Like the reading texts of TOPIK II at level 3: a notice, a short informational text, or a "
-    "personal essay. 300 to 600 characters. The written style -다/-ㄴ다/-는다. Sentences of 30 to "
-    "50 characters, with -거나, -지만, -기 때문에, -(으)ㄴ/는 것, and -다고 하다. Words of general "
-    "topics with more Sino-Korean nouns (정책, 열량); a few new words the context makes clear.",
-    "B2": "Like the reading texts of TOPIK II at level 4: an explanatory text about science, society, "
-    "money, or a person's life. 500 to 800 characters. The written style. Sentences of 50 to 80 "
-    "characters with several clauses, nominalisation with -음/-기, -다면, 반면, 또한, and the "
-    "passive. Abstract Sino-Korean words (분류, 장기적) and some idiomatic verbs (앞장서다).",
-    "C1": "Like the reading texts of TOPIK II at level 5: an editorial, a book review, or a text on a "
-    "social issue. 700 to 1000 characters. The written style. Sentences of 40 to 90 characters "
-    "with long noun-modifying clauses, -다가, -(으)며, and hedged endings (-(으)ㄹ 것으로 보인다, "
-    "-(으)ㄹ 수 있을 것이다). Dense abstract and specialist Sino-Korean words and idiomatic verbs "
-    "(떠넘기다, 퇴색되다). The writer's stance, partly implied.",
-    "C2": "Like the hardest reading texts of TOPIK II, at level 6: an academic text, an editorial, or "
-    "a passage of a novel. 900 to 1200 characters. Any structure a skilled writer uses. Rare and "
-    "subtle words, four-character idioms (사자성어), and what is meant without being said.",
+    "A1": ReadingLevel(
+        "Like the reading texts of TOPIK I at level 1: short notices, messages, and a few sentences "
+        "about oneself. 4 to 8 sentences, 100 to 200 characters. Sentences of 15 to 30 characters "
+        "in -습니다/-ㅂ니다 (or -아요/-어요 in a message), with the basic particles; a clause with -고 "
+        "at most. Only concrete words of daily life: family, school, food, times, places."
+    ),
+    "A2": ReadingLevel(
+        "Like the reading texts of TOPIK I at level 2: a short account of something that happened, "
+        "or a simple paragraph that explains a thing. 200 to 400 characters. Sentences of 20 to 40 "
+        "characters in -습니다, joined with -고, -아서/-어서, -는데, -(으)면, -(으)ㄹ 때, and 그래서, "
+        "with -고 싶다, -아/어 보다, -아/어 주다, and short noun-modifying clauses. Everyday words, a "
+        "few common Sino-Korean ones (박물관, 방학)."
+    ),
+    "B1": ReadingLevel(
+        "Like the reading texts of TOPIK II at level 3: a notice, a short informational text, or a "
+        "personal essay. 300 to 600 characters. The written style -다/-ㄴ다/-는다. Sentences of 30 to "
+        "50 characters, with -거나, -지만, -기 때문에, -(으)ㄴ/는 것, and -다고 하다. Words of general "
+        "topics with more Sino-Korean nouns (정책, 열량); a few new words the context makes clear."
+    ),
+    "B2": ReadingLevel(
+        "Like the reading texts of TOPIK II at level 4: an explanatory text about science, society, "
+        "money, or a person's life. 500 to 800 characters. The written style. Sentences of 50 to 80 "
+        "characters with several clauses, nominalisation with -음/-기, -다면, 반면, 또한, and the "
+        "passive. Abstract Sino-Korean words (분류, 장기적) and some idiomatic verbs (앞장서다)."
+    ),
+    "C1": ReadingLevel(
+        "Like the reading texts of TOPIK II at level 5: an editorial, a book review, or a text on a "
+        "social issue. 700 to 1000 characters. The written style. Sentences of 40 to 90 characters "
+        "with long noun-modifying clauses, -다가, -(으)며, and hedged endings (-(으)ㄹ 것으로 보인다, "
+        "-(으)ㄹ 수 있을 것이다). Dense abstract and specialist Sino-Korean words and idiomatic verbs "
+        "(떠넘기다, 퇴색되다). The writer's stance, partly implied."
+    ),
+    "C2": ReadingLevel(
+        "Like the hardest reading texts of TOPIK II, at level 6: an academic text, an editorial, or "
+        "a passage of a novel. 900 to 1200 characters. Any structure a skilled writer uses. Rare and "
+        "subtle words, four-character idioms (사자성어), and what is meant without being said."
+    ),
 }

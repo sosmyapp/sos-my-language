@@ -16,20 +16,6 @@ router = APIRouter(prefix="/api")
 Level = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
 Topic = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)]
 
-# The kinds of text, taken in turn.
-KINDS = [
-    "a short story",
-    "a news article",
-    "an email or a letter",
-    "a dialogue",
-    "a blog post",
-    "a guide or a set of instructions",
-    "an opinion piece",
-    "a diary entry",
-    "an interview",
-    "a description of a place or a thing",
-]
-
 # How many readings back the words to learn are not asked for again.
 RECENT = 10
 
@@ -120,10 +106,11 @@ def _recent_words(conn) -> list[str]:
     return list(dict.fromkeys(word for row in rows for word in json.loads(row["words"])))
 
 
-def _kind(conn) -> str:
-    """The kind of text after the last one written in the language being learned."""
+def _kind(conn, level: str) -> str:
+    """The kind of text of the level after the last one written in the language being learned."""
     (count,) = conn.execute("SELECT COUNT(*) FROM readings WHERE target = ?", (current_language().code,)).fetchone()
-    return KINDS[count % len(KINDS)]
+    kinds = current_language().reading_levels[level].kinds
+    return kinds[count % len(kinds)]
 
 
 def _write(topic: str, level: str, kind: str, avoid: list[str]) -> Written:
@@ -136,7 +123,7 @@ def _write(topic: str, level: str, kind: str, avoid: list[str]) -> Written:
             target=target.name,
             kind=kind,
             level=level,
-            guide=target.reading_levels[level],
+            guide=target.reading_levels[level].guide,
             schema=Written.model_json_schema(),
         ),
         request,
@@ -207,7 +194,7 @@ def suggest_topics(body: ForLevel) -> Suggestions:
 def write_reading(body: NewReading) -> Reading:
     """Has the model write a text on a topic at a level, and keeps it."""
     with get_connection() as conn:
-        kind, avoid = _kind(conn), _recent_words(conn)
+        kind, avoid = _kind(conn, body.level), _recent_words(conn)
     try:
         written = _write(body.topic, body.level, kind, avoid)
     except LLMError as e:
