@@ -43,6 +43,12 @@ describe('backendLaunch', () => {
     expect(env.UV_PYTHON_INSTALL_DIR).toBe('/Users/me/Library/Application Support/SOS My Language/python')
   })
 
+  it("keeps the caches of the backend's libraries in the same folder, not in ~/.cache on Linux", () => {
+    // onnxruntime, which the speech models run on, writes ~/.cache/Microsoft/ on Linux otherwise.
+    const { env } = backendLaunch(options)
+    expect(env.XDG_CACHE_HOME).toBe('/Users/me/Library/Application Support/SOS My Language/cache')
+  })
+
   it('leaves the choice of Python to the project, which pins it for every way of running', () => {
     // backend/.python-version is shipped with the app; see tests/package.test.ts.
     expect(backendLaunch(options).args).not.toContain('--python')
@@ -55,6 +61,7 @@ describe('backendLaunch', () => {
     expect(env.UV_CACHE_DIR).toBeUndefined()
     expect(env.UV_PYTHON_INSTALL_DIR).toBeUndefined()
     expect(env.PYTHONPYCACHEPREFIX).toBeUndefined()
+    expect(env.XDG_CACHE_HOME).toBeUndefined()
     expect(env.PYTHONDONTWRITEBYTECODE).toBe('1')
     expect(args).not.toContain('--frozen')
     expect(args).not.toContain('--no-dev')

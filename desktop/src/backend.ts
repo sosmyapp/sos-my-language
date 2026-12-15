@@ -36,6 +36,9 @@ export function backendLaunch({ project, frontend, userData, port, env, python }
     // Python's compiled files go here too, not into the app bundle, which must stay unchanged.
     // Without them every launch compiles the packages again, which takes seconds.
     launchEnv.PYTHONPYCACHEPREFIX = join(userData, 'pycache')
+    // Libraries that keep a cache of their own follow XDG_CACHE_HOME; on Linux, onnxruntime
+    // (under the speech models) would otherwise write ~/.cache/Microsoft/.
+    launchEnv.XDG_CACHE_HOME = join(userData, 'cache')
     // The packaged app needs only what runs the server, not the test tools.
     args.push('--frozen', '--no-dev')
     // uv installs the Python named in the project's .python-version, which ships with the app.
