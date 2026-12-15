@@ -37,7 +37,7 @@
 계정 가입이나 서버가 없는 1인용 앱입니다.
 
 ## 설치
-**Apple Silicon Mac**, **64비트 Windows**, **Android**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-language/releases/latest)에서 받을 수 있습니다.
+**Apple Silicon Mac**, **64비트 Windows**, **64비트 Linux**, **Android**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-language/releases/latest)에서 받을 수 있습니다.
 
 ### macOS
 
@@ -57,6 +57,14 @@
 
 Windows 앱은 macOS 앱보다 훨씬 덜 써 봤습니다. 자동화된 검사 외에는 Windows 11 가상 머신에서 한 번(설치, 첫 실행, 말하기) 확인한 것이 전부입니다. 문제가 있으면 이슈로 알려 주세요.
 
+### Linux
+64비트 PC(x86-64)에서 쓸 수 있습니다. `.deb`나 `.AppImage` 파일이 올라온 첫 릴리스부터 제공됩니다.
+
+- **Debian, Ubuntu 계열**: `SOS-My-Language-<버전>-amd64.deb`를 내려받아 `sudo apt install ./SOS-My-Language-<버전>-amd64.deb`로 설치합니다. 필요한 라이브러리도 함께 설치됩니다. 앱 메뉴에서 **SOS My Language**를 엽니다.
+- **그 밖의 배포판**: `SOS-My-Language-<버전>-x86_64.AppImage`를 내려받아 실행 권한을 준 뒤(`chmod +x`) 실행합니다. Ubuntu 24.04 이상에서는 샌드박스 오류로 AppImage가 열리지 않을 수 있으니 `.deb`를 쓰세요.
+
+처음 실행할 때 macOS와 마찬가지로 Python과 Python 패키지, 이어서 음성 모델을 내려받습니다. 마이크는 데스크톱의 사운드 시스템(PipeWire나 PulseAudio)으로 쓰므로 따로 허용할 권한이 없습니다. Windows 앱처럼 Linux 앱도 자동화된 검사와 컨테이너에서만 확인했고, 데스크톱에서 직접 써 보지는 못했습니다. 문제가 있으면 이슈로 알려 주세요.
+
 ### Android
 Android 8.0 이상, 64비트 ARM 휴대폰에서 쓸 수 있습니다. `.apk` 파일이 올라온 첫 릴리스부터 제공됩니다.
 
@@ -70,7 +78,7 @@ Android 8.0 이상, 64비트 ARM 휴대폰에서 쓸 수 있습니다. `.apk` �
 - AI 모델은 Google Gemini, Anthropic Claude, OpenAI, OpenRouter 중에서 고릅니다.
 - 새 버전을 스스로 확인하지 않으므로 새 `.apk`를 덮어 설치하세요. 데이터는 유지됩니다. 앱을 지우면 데이터도 지워지고 Android 백업에도 포함되지 않습니다.
 
-Intel Mac, Linux용 설치 파일은 아직 없습니다. [소스에서 실행](README.md#run-from-source)할 수 있습니다.
+Intel Mac용 설치 파일은 아직 없습니다. [소스에서 실행](README.md#run-from-source)할 수 있습니다.
 
 ## 업데이트
 설치한 앱은 열 때마다 새 버전이 있는지 확인합니다. 새 버전이 있으면 알림 창이 뜨고, "Update and Restart"를 누르면(데스크톱 앱의 알림 창은 아직 영어입니다) 앱이 새 버전을 내려받아 스스로 교체한 뒤 다시 열립니다. 설정은 그대로 유지됩니다. 메뉴의 **SOS My Language → Check for Updates…**나 설정 맨 아래의 **업데이트 확인**으로 직접 확인할 수도 있고, 그 칸에 지금 버전이 나옵니다. 설정에서 확인하면 결과가 화면에 한국어로 나오고, 새 버전이 있으면 "업데이트하고 다시 시작" 버튼이 생깁니다. 안드로이드에서는 내려받기 링크를 보여 줍니다.
@@ -78,12 +86,13 @@ Intel Mac, Linux용 설치 파일은 아직 없습니다. [소스에서 실행](
 - 업데이트 뒤에 macOS가 마이크 권한을 다시 물을 수 있습니다.
 - 앱을 Applications 폴더로 옮기지 않고 실행한 경우 등 스스로 교체할 수 없을 때는 다운로드 페이지를 열어 줍니다.
 - Windows에서는 새 버전을 알려 주고 다운로드 페이지를 엽니다. 새 설치 파일을 그대로 실행하면 되고, 데이터는 유지됩니다.
+- Linux도 마찬가지입니다. 새 `.deb`를 덮어 설치하거나 AppImage 파일을 새것으로 바꾸면 되고, 데이터는 유지됩니다.
 
 ## 처음 열 때
 앱을 처음 열면 **어떤 언어를 연습할지** 먼저 묻습니다. 고르기 전에는 아무것도 내려받지 않습니다. 언어를 고르면 화면 위에 "음성 모델을 내려받는 중"이 뜨고, 그 언어의 음성 인식 모델(약 480MB)과 상대 음성 모델(영어 약 350MB, 독일어 약 114MB, 한국어 약 400MB, 러시아어·스페인어 약 63MB)을 한 번 내려받습니다. 다른 언어의 모델은 그 언어로 처음 바꿀 때 내려받습니다. 진행률이 표시되고, 받는 동안에도 앱을 쓸 수 있습니다. 그동안 상대 목소리는 시스템 기본 음성으로 나오고, 음성 인식 모델을 다 받기 전에 말한 내용은 다운로드가 끝난 뒤 자동으로 이어서 처리됩니다.
 
 ## 삭제
-앱이 저장하거나 내려받는 것(내 데이터, 음성 모델, 실행에 필요한 파일)은 모두 `~/Library/Application Support/SOS My Language/` 폴더 하나에 있습니다(Windows는 `%APPDATA%\SOS My Language\`). macOS는 앱을 휴지통에 넣어도 이 폴더를 지우지 않으므로, 완전히 삭제하려면 앱과 이 폴더를 함께 지우면 됩니다.
+앱이 저장하거나 내려받는 것(내 데이터, 음성 모델, 실행에 필요한 파일)은 모두 `~/Library/Application Support/SOS My Language/` 폴더 하나에 있습니다(Windows는 `%APPDATA%\SOS My Language\`, Linux는 `~/.config/SOS My Language/`). macOS는 앱을 휴지통에 넣어도 이 폴더를 지우지 않으므로, 완전히 삭제하려면 앱과 이 폴더를 함께 지우면 됩니다.
 
 ## 처음 설정
 연습할 언어를 고르고 나면 **설정** 화면이 나옵니다. 아래 이름은 한국어 화면 기준입니다.
