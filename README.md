@@ -38,7 +38,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 The app runs locally for a single user; there is no account, server, or deployment.
 
 ## Install
-Installers for **Apple Silicon Macs**, **64-bit Windows**, and **Android** are attached to each
+Installers for **Apple Silicon Macs**, **64-bit Windows**, **64-bit Linux**, and **Android** are attached to each
 [release](https://github.com/sosmyapp/sos-my-language/releases/latest).
 
 ### macOS
@@ -71,6 +71,22 @@ The Windows app has been tried far less than the macOS one: once, in a Windows 1
 machine (installing, the first launch, and speaking), beside the automated checks. Please open
 an issue if something does not work.
 
+### Linux
+For 64-bit PCs (x86-64), from the first release that lists a `.deb` or `.AppImage` file.
+
+- **Debian, Ubuntu, and their relatives**: download `SOS-My-Language-<version>-amd64.deb` and
+  install it with `sudo apt install ./SOS-My-Language-<version>-amd64.deb`, which also installs
+  the libraries it needs. Open **SOS My Language** from the applications menu.
+- **Other distributions**: download `SOS-My-Language-<version>-x86_64.AppImage`, make it
+  executable (`chmod +x SOS-My-Language-<version>-x86_64.AppImage`), and run it. On Ubuntu 24.04
+  or later use the `.deb` instead: Ubuntu may stop the AppImage at launch with a sandbox error.
+
+The first launch downloads Python and the Python packages, and then the speech models, as on
+macOS. The microphone is used through the desktop's sound system (PipeWire or PulseAudio), so
+there is no permission to allow. Like the Windows app, the Linux app has been tried only by
+automated checks and in a container, not on a desktop by hand. Please open an issue if
+something does not work.
+
 ### Android
 For Android 8.0 or later on a 64-bit ARM phone, from the first release that lists an `.apk` file.
 
@@ -90,17 +106,20 @@ The Android app runs on the phone alone, without a computer, and differs from th
 - It does not look for new versions: install a newer `.apk` over it, and your data is kept. Its
   data is removed with the app and is not part of Android's backups.
 
-On Intel Macs and Linux there is no installer yet; [run it from source](#run-from-source).
+On Intel Macs there is no installer yet; [run it from source](#run-from-source).
 
 ### Where files are kept, and uninstalling
 Everything the installed app puts on disk is in one folder,
-`~/Library/Application Support/SOS My Language/` (on Windows, `%APPDATA%\SOS My Language\`):
+`~/Library/Application Support/SOS My Language/` (on Windows, `%APPDATA%\SOS My Language\`; on
+Linux, `~/.config/SOS My Language/`):
 
 - `data/` — your conversations, settings, and the speech models
 - `venv/`, `uv-cache/`, `python/` — the Python packages and Python itself, set up on the first launch
+- `cache/` — what the Python packages keep for themselves
 
 To back up or move your conversations, copy `data/`. Nothing is written to shared caches such
-as `~/.cache`. Deleting the app leaves this folder in
+as `~/.cache`, except, on Linux, the small caches that the desktop's own libraries keep for every
+app (fonts, graphics). Deleting the app leaves this folder in
 place, so to uninstall completely, move the app to the Trash and then delete that folder.
 
 ### Updates
@@ -119,6 +138,8 @@ download the new version.
   download page instead.
 - On Windows the app tells you about a new version and opens the download page; run the new
   installer over the old version. Your data is kept.
+- On Linux it does the same: install the new `.deb` over the old one, or replace the AppImage
+  file with the new one. Your data is kept.
 
 ## First setup
 The first thing the app asks is **which language you want to practise**. Nothing is downloaded
@@ -507,13 +528,17 @@ The desktop app is an Electron window that starts and stops the backend for you.
 cd desktop
 npm install
 npm run dev    # run from this checkout, using backend/data
-npm run dist   # build desktop/release/SOS My Language-<version>-arm64.dmg
+npm run dist   # build the installer for this system in desktop/release/ (the .dmg on a Mac)
 ```
 
 `npm run dist` first downloads the uv release pinned in `desktop/scripts/fetch-uv.mjs` (checked
 against its SHA-256) into `desktop/vendor/`, to bundle it into the app, so the built app needs
 nothing else installed. Releases are built and published by GitHub Actions when a version tag is
 pushed; see [docs/git-workflow/versioning.md](docs/git-workflow/versioning.md).
+
+On Linux it builds an AppImage and a Debian package; their files are named `sos-my-language`,
+since Chromium's sandbox cannot start the app from a folder with spaces in its name
+(`/opt/SOS My Language`).
 
 The packaged app keeps its files in `~/Library/Application Support/SOS My Language/`; see
 [Where files are kept, and uninstalling](#where-files-are-kept-and-uninstalling).
@@ -547,8 +572,9 @@ cd backend && uv run --env-file .env pytest -m live
 ```
 
 Opening a pull request into `main`, and every later push to it, runs all three suites, the live tests (with a key kept as the
-repository secret `GEMINI_API_KEY`; without it they skip themselves), the frontend build, and the
-desktop type check (`.github/workflows/ci.yml`).
+repository secret `GEMINI_API_KEY`; without it they skip themselves), the frontend build, the
+desktop type check, and builds of the Windows installer and the Linux packages
+(`.github/workflows/ci.yml`).
 
 ## Adding a language
 Everything that differs from one language to the next is in one place,
