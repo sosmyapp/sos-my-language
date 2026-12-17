@@ -38,7 +38,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 The app runs locally for a single user; there is no account, server, or deployment.
 
 ## Install
-Installers for **Apple Silicon Macs**, **64-bit Windows**, **64-bit Linux**, and **Android** are attached to each
+Installers for **Apple Silicon Macs**, **64-bit Windows**, **64-bit Linux** (PC and ARM), and **Android** are attached to each
 [release](https://github.com/sosmyapp/sos-my-language/releases/latest).
 
 ### macOS
@@ -72,14 +72,22 @@ machine (installing, the first launch, and speaking), beside the automated check
 an issue if something does not work.
 
 ### Linux
-For 64-bit PCs (x86-64), from the first release that lists a `.deb` or `.AppImage` file.
+For 64-bit PCs (x86-64), from the first release that lists a `.deb` or `.AppImage` file, and
+for 64-bit ARM (arm64, for example Linux in a virtual machine on an Apple Silicon Mac), from the
+first release that lists an `-arm64` file. Take the files for your processor:
+`dpkg --print-architecture` (or `uname -m`) prints `amd64` (`x86_64`) for a PC and `arm64`
+(`aarch64`) for ARM. A package for the other processor does not install: apt then says that
+every library it needs "is not installable".
 
-- **Debian, Ubuntu, and their relatives**: download `SOS-My-Language-<version>-amd64.deb` and
-  install it with `sudo apt install ./SOS-My-Language-<version>-amd64.deb`, which also installs
-  the libraries it needs. Open **SOS My Language** from the applications menu.
-- **Other distributions**: download `SOS-My-Language-<version>-x86_64.AppImage`, make it
-  executable (`chmod +x SOS-My-Language-<version>-x86_64.AppImage`), and run it. On Ubuntu 24.04
-  or later use the `.deb` instead: Ubuntu may stop the AppImage at launch with a sandbox error.
+- **Debian, Ubuntu, and their relatives**: download `SOS-My-Language-<version>-amd64.deb` (or
+  `-arm64.deb`) and install it in a terminal with
+  `sudo apt install ./SOS-My-Language-<version>-amd64.deb` (or the `-arm64.deb`), which also
+  installs the libraries it needs. Opening the file in Ubuntu's App Center may fail with only
+  "Something went wrong". Open **SOS My Language** from the applications menu.
+- **Other distributions**: download `SOS-My-Language-<version>-x86_64.AppImage` (or
+  `-arm64.AppImage`), make it executable (`chmod +x SOS-My-Language-<version>-x86_64.AppImage`),
+  and run it. On Ubuntu 24.04 or later use the `.deb` instead: Ubuntu may stop the AppImage at
+  launch with a sandbox error.
 
 The first launch downloads Python and the Python packages, and then the speech models, as on
 macOS. The microphone is used through the desktop's sound system (PipeWire or PulseAudio), so
@@ -536,8 +544,8 @@ against its SHA-256) into `desktop/vendor/`, to bundle it into the app, so the b
 nothing else installed. Releases are built and published by GitHub Actions when a version tag is
 pushed; see [docs/git-workflow/versioning.md](docs/git-workflow/versioning.md).
 
-On Linux it builds an AppImage and a Debian package; their files are named `sos-my-language`,
-since Chromium's sandbox cannot start the app from a folder with spaces in its name
+On Linux it builds an AppImage and a Debian package for the processor of the machine it runs on
+(x64 or arm64, next to the uv fetched for it); their files are named `sos-my-language`, since Chromium's sandbox cannot start the app from a folder with spaces in its name
 (`/opt/SOS My Language`).
 
 The packaged app keeps its files in `~/Library/Application Support/SOS My Language/`; see

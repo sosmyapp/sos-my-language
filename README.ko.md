@@ -37,7 +37,7 @@
 계정 가입이나 서버가 없는 1인용 앱입니다.
 
 ## 설치
-**Apple Silicon Mac**, **64비트 Windows**, **64비트 Linux**, **Android**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-language/releases/latest)에서 받을 수 있습니다.
+**Apple Silicon Mac**, **64비트 Windows**, **64비트 Linux**(PC, ARM), **Android**용 설치 파일을 [최신 릴리스](https://github.com/sosmyapp/sos-my-language/releases/latest)에서 받을 수 있습니다.
 
 ### macOS
 
@@ -58,10 +58,10 @@
 Windows 앱은 macOS 앱보다 훨씬 덜 써 봤습니다. 자동화된 검사 외에는 Windows 11 가상 머신에서 한 번(설치, 첫 실행, 말하기) 확인한 것이 전부입니다. 문제가 있으면 이슈로 알려 주세요.
 
 ### Linux
-64비트 PC(x86-64)에서 쓸 수 있습니다. `.deb`나 `.AppImage` 파일이 올라온 첫 릴리스부터 제공됩니다.
+64비트 PC(x86-64)용은 `.deb`나 `.AppImage` 파일이 올라온 첫 릴리스부터, 64비트 ARM(arm64, 예: Apple Silicon Mac의 가상 머신에서 돌리는 Linux)용은 `-arm64` 파일이 올라온 첫 릴리스부터 제공됩니다. 프로세서에 맞는 파일을 받으세요. `dpkg --print-architecture`(또는 `uname -m`)가 PC면 `amd64`(`x86_64`), ARM이면 `arm64`(`aarch64`)를 출력합니다. 다른 프로세서용 패키지는 설치되지 않고, apt가 필요한 라이브러리마다 "is not installable"이라고 표시합니다.
 
-- **Debian, Ubuntu 계열**: `SOS-My-Language-<버전>-amd64.deb`를 내려받아 `sudo apt install ./SOS-My-Language-<버전>-amd64.deb`로 설치합니다. 필요한 라이브러리도 함께 설치됩니다. 앱 메뉴에서 **SOS My Language**를 엽니다.
-- **그 밖의 배포판**: `SOS-My-Language-<버전>-x86_64.AppImage`를 내려받아 실행 권한을 준 뒤(`chmod +x`) 실행합니다. Ubuntu 24.04 이상에서는 샌드박스 오류로 AppImage가 열리지 않을 수 있으니 `.deb`를 쓰세요.
+- **Debian, Ubuntu 계열**: `SOS-My-Language-<버전>-amd64.deb`(또는 `-arm64.deb`)를 내려받아 터미널에서 `sudo apt install ./SOS-My-Language-<버전>-amd64.deb`(또는 `-arm64.deb`)로 설치합니다. 필요한 라이브러리도 함께 설치됩니다. Ubuntu의 App Center로 파일을 열면 "Something went wrong"만 뜨고 실패할 수 있습니다. 앱 메뉴에서 **SOS My Language**를 엽니다.
+- **그 밖의 배포판**: `SOS-My-Language-<버전>-x86_64.AppImage`(또는 `-arm64.AppImage`)를 내려받아 실행 권한을 준 뒤(`chmod +x`) 실행합니다. Ubuntu 24.04 이상에서는 샌드박스 오류로 AppImage가 열리지 않을 수 있으니 `.deb`를 쓰세요.
 
 처음 실행할 때 macOS와 마찬가지로 Python과 Python 패키지, 이어서 음성 모델을 내려받습니다. 마이크는 데스크톱의 사운드 시스템(PipeWire나 PulseAudio)으로 쓰므로 따로 허용할 권한이 없습니다. Windows 앱처럼 Linux 앱도 자동화된 검사와 컨테이너에서만 확인했고, 데스크톱에서 직접 써 보지는 못했습니다. 문제가 있으면 이슈로 알려 주세요.
 
