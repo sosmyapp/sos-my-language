@@ -639,6 +639,42 @@ CREATE TABLE IF NOT EXISTS reading_word_meanings (
     meaning TEXT NOT NULL,
     PRIMARY KEY (reading, language, word)
 );
+
+-- A task to write a text for, like one of the exam of a CEFR level, made by the model, and what
+-- the learner wrote. `part`, `kind`, `least`, `most`, and `minutes` are those of the exam's task
+-- (`WritingTask`); `task` is JSON: what the learner is asked to write. `feedback` is JSON, written
+-- when the text is handed in; until then the text is a draft.
+CREATE TABLE IF NOT EXISTS writings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    target TEXT NOT NULL,
+    level TEXT NOT NULL,
+    part TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    least INTEGER NOT NULL,
+    most INTEGER,
+    minutes INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    task TEXT NOT NULL,
+    text TEXT NOT NULL DEFAULT '',
+    feedback TEXT,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+-- A fix to a text handed in, kept to be practised next to the corrections. It keeps the title of
+-- the task, so it outlives the text, without a link to it.
+CREATE TABLE IF NOT EXISTS writing_mistakes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    target TEXT NOT NULL,
+    writing INTEGER REFERENCES writings(id) ON DELETE SET NULL,
+    title TEXT NOT NULL,
+    said TEXT NOT NULL,
+    improved TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    practiced INTEGER NOT NULL DEFAULT 0,
+    practiced_at TEXT,
+    written INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
 """
 )
 

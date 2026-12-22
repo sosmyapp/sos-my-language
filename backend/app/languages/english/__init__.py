@@ -6,6 +6,7 @@ from .patterns import PATTERNS
 from .reading import READING_LEVELS
 from .speaking import OPENERS as EXAM_OPENERS
 from .speaking import SPEAKING_LEVELS
+from .writing import WRITING_LEVELS
 
 # Short forms that are spelled differently from their words, and the ones that follow no rule.
 IRREGULAR = {"won't": "will not", "can't": "can not", "cannot": "can not", "shan't": "shall not", "let's": "let us"}
@@ -73,4 +74,5 @@ ENGLISH = Language(
     instruction_example="Say that you regret not leaving earlier.",
     reading_levels=READING_LEVELS,
     speaking_levels=SPEAKING_LEVELS,
+    writing_levels=WRITING_LEVELS,
 )

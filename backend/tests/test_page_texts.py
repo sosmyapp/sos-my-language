@@ -9,6 +9,7 @@ import pytest
 
 from app.db import CATEGORIES, SEED_TOPICS
 from app.languages import LANGUAGES
+from app.languages.base import WRITING_KINDS
 from app.patterns import OWN_LEVEL
 
 PAGE_TEXTS = Path(__file__).parent.parent.parent / "frontend" / "src" / "i18n"
@@ -16,7 +17,7 @@ CONTENT = sorted(PAGE_TEXTS.glob("content.*.json"))
 
 
 def built_in() -> set[str]:
-    texts = {*CATEGORIES, OWN_LEVEL}
+    texts = {*CATEGORIES, OWN_LEVEL, *WRITING_KINDS}
     for title, situation, _ in SEED_TOPICS:
         texts |= {title, situation}
     for language in LANGUAGES.values():

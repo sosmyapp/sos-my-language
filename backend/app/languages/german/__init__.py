@@ -6,6 +6,7 @@ from .patterns import PATTERNS
 from .reading import READING_LEVELS
 from .speaking import OPENERS as EXAM_OPENERS
 from .speaking import SPEAKING_LEVELS
+from .writing import WRITING_LEVELS
 
 # Words are compared with "ß" spelled "ss", so "dreißig" is listed as "dreissig".
 NUMBERS = dict(
@@ -68,4 +69,5 @@ GERMAN = Language(
     text_address='Say "du" to the learner.',
     reading_levels=READING_LEVELS,
     speaking_levels=SPEAKING_LEVELS,
+    writing_levels=WRITING_LEVELS,
 )

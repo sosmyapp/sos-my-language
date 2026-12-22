@@ -6,6 +6,7 @@ from .patterns import PATTERNS
 from .reading import READING_LEVELS
 from .speaking import OPENERS as EXAM_OPENERS
 from .speaking import SPEAKING_LEVELS
+from .writing import WRITING_LEVELS
 
 # Native Korean numbers said on their own ("고양이가 셋 있어요"), with their figures. The forms
 # before a counter ("세 마리") and the Sino-Korean ones ("일", "이", "사") are left out: each is
@@ -64,4 +65,6 @@ KOREAN = Language(
     text_address="Speak to the learner in 해요체.",
     reading_levels=READING_LEVELS,
     speaking_levels=SPEAKING_LEVELS,
+    writing_levels=WRITING_LEVELS,
+    writing_unit="characters",
 )

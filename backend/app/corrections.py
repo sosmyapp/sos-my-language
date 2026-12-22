@@ -14,19 +14,20 @@ router = APIRouter(prefix="/api")
 
 class SavedCorrection(BaseModel):
     """A sentence to practise again: a correction made in a saved conversation, a sentence got
-    wrong in pattern practice, or one of a video not said or written right after it. It also says how often
+    wrong in pattern practice, a fix to a text written for a task, or one of a video not said or written right after it. It also says how often
     it was practised since."""
 
-    # "m" and the id of the learner's line it was made on, or "p" or "s" and the id of the mistake.
+    # "m" and the id of the learner's line it was made on, or "p", "s", or "w" and the id of the mistake.
     id: str
-    # "expression" for a better way of saying something (a conversation's correction or a pattern
-    # mistake), to be learned; "shadowing" for a sentence of a video not said right after it, or not written right as heard.
+    # "expression" for a better way of saying something (a conversation's correction, a pattern
+    # mistake, or a fix to a text written), to be learned; "shadowing" for a sentence of a video not said right after it, or not written right as heard.
     kind: Literal["expression", "shadowing"]
-    # Where it comes from: one of the three is set, or none for a sentence of a video since
-    # deleted. `title` is the conversation's title, the pattern's formula, or the video's title.
+    # Where it comes from: one of the four is set, or none for a video or a text since
+    # deleted. `title` is that of the conversation, the video, or the text's task, or the pattern's formula.
     conversation_id: int | None = None
     pattern_id: str | None = None
     video: int | None = None
+    writing: int | None = None
     # For a shadowing mistake: where the sentence stands in its video.
     position: int | None = None
     title: str
@@ -189,6 +190,7 @@ KINDS = {
     "m": ("messages", "correction_improved"),
     "p": ("pattern_mistakes", "improved"),
     "s": ("shadowing_mistakes", "improved"),
+    "w": ("writing_mistakes", "improved"),
 }
 NOW = "strftime('%Y-%m-%dT%H:%M:%SZ', 'now')"
 
@@ -204,27 +206,31 @@ def _locate(correction_id: str) -> tuple[str, str, int]:
 @router.get("/corrections", response_model=list[SavedCorrection])
 def list_corrections() -> list[SavedCorrection]:
     """Every correction of the saved conversations, every sentence got wrong in pattern practice,
-    and every sentence of a video not said or written right after it, in the language being
+    every fix to a text written for a task, and every sentence of a video not said or written right after it, in the language being
     practised, newest first."""
     with get_connection() as conn:
         rows = conn.execute(
             """
             SELECT 'm' || m.id AS id, 'expression' AS kind, m.conversation_id, NULL AS pattern_id, NULL AS video,
-                   NULL AS position, c.title, NULL AS prompt,
+                   NULL AS writing, NULL AS position, c.title, NULL AS prompt,
                    m.correction_original AS original, m.correction_improved AS improved,
                    m.correction_explanation AS explanation, m.practiced, m.practiced_at, m.written,
                    COALESCE(m.corrected_at, c.started_at) AS made_at, m.id AS row
             FROM messages m JOIN conversations c ON c.id = m.conversation_id
             WHERE m.correction_improved IS NOT NULL AND m.dismissed = 0 AND c.target = :target
             UNION ALL
-            SELECT 'p' || id, 'expression', NULL, pattern_id, NULL, NULL, pattern, prompt, said, improved, explanation,
+            SELECT 'p' || id, 'expression', NULL, pattern_id, NULL, NULL, NULL, pattern, prompt, said, improved, explanation,
                    practiced, practiced_at, written, created_at, id
             FROM pattern_mistakes WHERE target = :target
             UNION ALL
-            SELECT 's' || s.id, 'shadowing', NULL, NULL, l.video, l.position, s.title, NULL, s.said, s.improved,
-                   s.explanation, s.practiced, s.practiced_at, s.written, s.created_at, s.id
+            SELECT 's' || s.id, 'shadowing', NULL, NULL, l.video, NULL, l.position, s.title, NULL, s.said,
+                   s.improved, s.explanation, s.practiced, s.practiced_at, s.written, s.created_at, s.id
             FROM shadowing_mistakes s LEFT JOIN video_lines l ON l.id = s.line
             WHERE s.target = :target
+            UNION ALL
+            SELECT 'w' || id, 'expression', NULL, NULL, NULL, writing, NULL, title, NULL, said, improved, explanation,
+                   practiced, practiced_at, written, created_at, id
+            FROM writing_mistakes WHERE target = :target
             ORDER BY made_at DESC, row DESC
             """,
             {"target": current_language().code},
@@ -273,7 +279,8 @@ def attempt(correction_id: str, body: AttemptRequest) -> Attempt:
 
 @router.delete("/corrections/{correction_id}", status_code=204)
 def remove(correction_id: str) -> Response:
-    """Take a correction off the list. One made in a conversation stays in that conversation."""
+    """Take a correction off the list. One made in a conversation stays in that conversation, and one
+    made in a text in its feedback."""
     table, improved, row_id = _locate(correction_id)
     with get_connection() as conn:
         if table == "messages":

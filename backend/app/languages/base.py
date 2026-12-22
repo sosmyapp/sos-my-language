@@ -202,6 +202,64 @@ class SpeakingLevel:
         return {title: task.opener for title, task in self.tasks.items()}
 
 
+# What a task has the learner write, as the pages name it.
+WRITING_KINDS = (
+    "An email",
+    "A letter",
+    "A message",
+    "A form about yourself",
+    "About yourself",
+    "A diary entry",
+    "A forum post",
+    "An opinion",
+    "An essay",
+    "An article",
+    "A story",
+    "Describing a scene",
+    "Explaining data",
+    "Answers about a text",
+    "Retelling a text",
+    "Rewriting a text",
+    "Points for a talk",
+    "Advice",
+)
+
+
+@dataclass(frozen=True)
+class WritingTask:
+    """A task of the writing part of the exam at a level."""
+
+    # The part of the exam, as the exam names it ("Teil 2"); empty for a task of the app's own.
+    part: str
+    # One of WRITING_KINDS.
+    kind: str
+    # Told to the model that makes the task: the situation, what the learner has to cover, and
+    # for whom they write.
+    guide: str
+    # How long the text is to be, in the language's `writing_unit`: from `least` to `most`; about
+    # that long when they are equal, and at least that long when there is no `most`.
+    least: int
+    most: int | None
+    # How long the learner has for it. Where the exam gives one time for all its tasks, a share.
+    minutes: int
+    # What the learner is given besides the instructions: a "text" to read, a "table" of figures,
+    # "pictures" (described in the learner's own language), or nothing.
+    gives: str = ""
+
+
+@dataclass(frozen=True)
+class WritingLevel:
+    """How the writing part of the language's exam of a level goes."""
+
+    # The exam of the level, by its own name ("Goethe-Zertifikat B1").
+    exam: str
+    # Told to the model: what a text of a learner of the level is like, and what the exam looks at.
+    guide: str
+    tasks: tuple[WritingTask, ...]
+    # False where the exam of the level has no writing: the tasks are then the app's own.
+    in_exam: bool = True
+
+
 @dataclass(frozen=True)
 class Pattern:
     id: str
@@ -277,6 +335,8 @@ class Language:
     instruction_example: str
     # How the speaking part of the language's exam goes at each level.
     speaking_levels: Mapping[str, SpeakingLevel]
+    # What is written in the exam at each level.
+    writing_levels: Mapping[str, WritingLevel]
     # How the partner addresses the learner, where the language makes a difference of it: in a
     # conversation, in the first line of the learner's own topic, and in that of a text's topic.
     # Whether the spaces between words can be taken from what speech recognition writes. Where
@@ -288,6 +348,8 @@ class Language:
     text_address: str = ""
     # What a text to read of each level is like.
     reading_levels: Mapping[str, ReadingLevel] = READING_LEVELS
+    # What the length of a text the learner writes is counted in: "words", or "characters" with the spaces.
+    writing_unit: str = "words"
 
     @property
     def default_voice(self) -> str:

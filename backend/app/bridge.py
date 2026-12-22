@@ -29,6 +29,7 @@ from . import (  # noqa: E402
     translations,
     videos,
     word_lookup,
+    writings,
 )
 from .plain import APIRouter, HTTPException, ValidationError  # noqa: E402
 
@@ -59,6 +60,7 @@ ROUTES = [
         translations.router,
         videos.router,
         word_lookup.router,
+        writings.router,
     )
     for route in router.routes
 ]
