@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import LookupText from '../components/LookupText.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import MarkedWords from '../components/MarkedWords.vue'
 import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import WritingField from '../components/WritingField.vue'
@@ -240,13 +241,7 @@ onBeforeUnmount(() => {
               <template v-else-if="isWriting">
                 <p>
                   <span class="text-base-content/60">{{ t('drill.youWrote') }}</span>
-                  <template v-for="(piece, i) in store.results[c.id].marked" :key="i">
-                    {{ ' ' }}<span v-if="piece.right">{{ piece.text }}</span
-                    ><mark v-else-if="piece.text" class="bg-transparent font-semibold text-error underline decoration-wavy">{{ piece.text }}</mark
-                    ><span v-else class="badge badge-error badge-soft badge-sm">{{
-                      revealed.has(c.id) ? `+ ${piece.missing}` : t('corrections.gap')
-                    }}</span>
-                  </template>
+                  <MarkedWords :pieces="store.results[c.id].marked ?? []" :named="revealed.has(c.id)" />
                 </p>
                 <!-- There can be another right way to put it, which only the learner can tell from the answer. -->
                 <button v-if="revealed.has(c.id)" class="btn btn-ghost btn-xs mt-1" :disabled="busy" @click="store.countAnyway(c.id)">
