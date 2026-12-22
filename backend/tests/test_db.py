@@ -111,3 +111,33 @@ def test_sentences_of_videos_from_before_dictation_have_not_been_written():
     with get_connection() as conn:
         rows = conn.execute("SELECT shadowed, best, written, best_written FROM video_lines")
         assert [tuple(row) for row in rows] == [(2, 80, 0, None)]
+
+
+def test_a_database_that_is_behind_by_several_changes_is_brought_up_to_date():
+    # Each change on its own is tested above; an update of the app makes them all at once.
+    with get_connection() as conn:
+        conn.executescript(
+            """
+            DROP TABLE saved_words;
+            CREATE TABLE saved_words (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, sentence TEXT NOT NULL DEFAULT ''
+            );
+            DROP TABLE pattern_progress;
+            CREATE TABLE pattern_progress (
+                target TEXT NOT NULL, pattern_id TEXT NOT NULL, sessions INTEGER NOT NULL DEFAULT 0,
+                last_correct INTEGER, last_total INTEGER, practiced_at TEXT, PRIMARY KEY (target, pattern_id)
+            );
+            INSERT INTO pattern_progress VALUES ('en', 'should-have', 2, 4, 5, '2026-12-01T10:00:00Z');
+            DROP TABLE video_lines;
+            CREATE TABLE video_lines (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, video INTEGER NOT NULL, position INTEGER NOT NULL,
+                start REAL NOT NULL, end REAL NOT NULL, text TEXT NOT NULL,
+                shadowed INTEGER NOT NULL DEFAULT 0, best INTEGER
+            );
+            """
+        )
+    init_db()
+    with get_connection() as conn:
+        assert [tuple(row) for row in conn.execute("SELECT mode, sessions FROM pattern_progress")] == [("speaking", 2)]
+        assert "best_written" in [column["name"] for column in conn.execute("PRAGMA table_info(video_lines)")]
+        assert "line" in [column["name"] for column in conn.execute("PRAGMA table_info(saved_words)")]
