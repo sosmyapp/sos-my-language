@@ -123,10 +123,11 @@ export type CorrectionKind = 'expression' | 'shadowing'
 export interface SavedCorrection {
   id: string
   kind: CorrectionKind
-  /** Where it comes from: one of the three is set, or none for a video since deleted. `title` is the conversation's, the pattern's, or the video's. */
+  /** Where it comes from: one of the four is set, or none for a video or a text since deleted. `title` is the conversation's, the pattern's, the video's, or that of the text's task. */
   conversation_id: number | null
   pattern_id: string | null
   video: number | null
+  writing: number | null
   /** For a sentence of a video not said right after it: where it stands in the video. */
   position: number | null
   title: string
@@ -409,4 +410,74 @@ export interface Reading extends ReadingSummary {
   paragraphs: ReadingSentence[][]
   // The words of it worth learning at its level, as they are written in it.
   words: string[]
+}
+
+/** What the length of a text the learner writes is counted in. */
+export type WritingUnit = 'words' | 'characters'
+
+/** The tasks of the writing part of the exam of a level. */
+export interface WritingLevel {
+  level: Level
+  exam: string
+  /** False where the exam has no writing part like this: the tasks are then the app's own. */
+  in_exam: boolean
+  tasks: { part: string; kind: string; least: number; most: number | null; minutes: number }[]
+}
+
+/** A task to write a text for, and the text, as listed. */
+export interface WritingSummary {
+  id: number
+  title: string
+  level: Level
+  /** What is to be written ("An email"), a built-in text of the backend. */
+  kind: string
+  /** The exam and the part of it the task is like; the part is empty for a task of the app's own. */
+  exam: string
+  part: string
+  created_at: string
+  /** Whether the text was handed in. */
+  done: boolean
+}
+
+export type Verdict = 'met' | 'partly' | 'missed'
+
+export interface WritingNote {
+  verdict: Verdict
+  note: string
+}
+
+export interface WritingFeedback {
+  summary: string
+  /** How each point of the task was covered, by its number (from 1). */
+  points: (WritingNote & { number: number })[]
+  structure: WritingNote
+  style: WritingNote
+  vocabulary: WritingNote
+  grammar: WritingNote
+  corrections: Correction[]
+  /** An example answer: the sentences of each paragraph. */
+  example: string[][]
+}
+
+export interface Writing extends WritingSummary {
+  unit: WritingUnit
+  /** How long the text is to be: about `least` when `most` is the same, at least that without a `most`. */
+  least: number
+  most: number | null
+  minutes: number
+  task: {
+    title: string
+    instructions: string[]
+    points: string[]
+    /** What is given to write about: the sentences of each paragraph of a text, or figures, or
+     * what pictures show, in the learner's own language. */
+    material: string[][]
+    table: { label: string; value: string }[]
+    pictures: string[]
+    /** The task in the learner's own language; empty when that is the one practised. */
+    own: string
+  }
+  text: string
+  /** Null until the text is handed in. */
+  feedback: WritingFeedback | null
 }

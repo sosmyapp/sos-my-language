@@ -10,6 +10,7 @@ const saved = (id: string, improved: string, practiced = 0, kind: CorrectionKind
   conversation_id: 1,
   pattern_id: null,
   video: null,
+  writing: null,
   position: null,
   title: 'Small talk',
   prompt: null,
@@ -232,6 +233,7 @@ describe('the source of a correction', () => {
   })
 
   it('is none for a sentence of a video since deleted', () => {
+    expect(source({ ...saved('w4', 'x'), conversation_id: null, writing: 9 })).toEqual({ name: 'writing', params: { id: 9 } })
     expect(source({ ...saved('s3', 'x'), conversation_id: null })).toBeNull()
   })
 })

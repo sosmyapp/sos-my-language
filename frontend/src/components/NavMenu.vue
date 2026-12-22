@@ -10,6 +10,7 @@ const LINKS = [
   { to: '/patterns', text: 'nav.patterns' },
   { to: '/videos', text: 'nav.videos' },
   { to: '/readings', text: 'nav.reading' },
+  { to: '/writings', text: 'nav.writing' },
   { to: '/corrections', text: 'nav.corrections' },
   { to: '/words', text: 'nav.words' },
   { to: '/history', text: 'nav.history' },
@@ -58,7 +59,7 @@ watch(() => route.fullPath, close)
     <button
       ref="button"
       type="button"
-      class="btn btn-ghost btn-square text-neutral-content hover:bg-neutral-content/10 lg:hidden"
+      class="btn btn-ghost btn-square text-neutral-content hover:bg-neutral-content/10 min-[72rem]:hidden"
       :aria-label="t('nav.menu')"
       :aria-expanded="open"
       aria-controls="nav-links"
@@ -70,12 +71,12 @@ watch(() => route.fullPath, close)
     </button>
     <ul
       id="nav-links"
-      class="menu gap-1 max-lg:absolute max-lg:top-full max-lg:right-0 max-lg:z-40 max-lg:mt-2 max-lg:max-h-[calc(100dvh-5rem)] max-lg:w-56 max-lg:flex-nowrap max-lg:overflow-y-auto max-lg:rounded-box max-lg:border max-lg:border-neutral-content/30 max-lg:bg-neutral max-lg:text-base max-lg:shadow-lg lg:menu-horizontal lg:px-0"
-      :class="open ? '' : 'max-lg:hidden'"
+      class="menu gap-1 max-[72rem]:absolute max-[72rem]:top-full max-[72rem]:right-0 max-[72rem]:z-40 max-[72rem]:mt-2 max-[72rem]:max-h-[calc(100dvh-5rem)] max-[72rem]:w-56 max-[72rem]:flex-nowrap max-[72rem]:overflow-y-auto max-[72rem]:rounded-box max-[72rem]:border max-[72rem]:border-neutral-content/30 max-[72rem]:bg-neutral max-[72rem]:text-base max-[72rem]:shadow-lg min-[72rem]:menu-horizontal min-[72rem]:px-0"
+      :class="open ? '' : 'max-[72rem]:hidden'"
     >
       <li v-for="link in LINKS" :key="link.to">
         <RouterLink
-          class="hover:bg-neutral-content/10 max-lg:py-2.5"
+          class="hover:bg-neutral-content/10 max-[72rem]:py-2.5"
           :to="link.to"
           :active-class="link.to === '/' ? '' : ACTIVE"
           :exact-active-class="ACTIVE"

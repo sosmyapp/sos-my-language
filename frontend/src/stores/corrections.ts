@@ -32,11 +32,12 @@ interface Checked {
   practiced: number
 }
 
-/** Where a correction comes from: its conversation, its pattern, or its sentence in a video;
- * null for a sentence of a video since deleted. */
+/** Where a correction comes from: its conversation, its pattern, its sentence in a video, or the
+ * text it was made in; null for one of a video or a text since deleted. */
 export function source(c: SavedCorrection): RouteLocationRaw | null {
   if (c.pattern_id !== null) return { name: 'pattern', params: { id: c.pattern_id } }
   if (c.video !== null) return { name: 'video', params: { id: c.video }, query: { line: c.position ?? 0 } }
+  if (c.writing !== null) return { name: 'writing', params: { id: c.writing } }
   if (c.conversation_id !== null) return { name: 'conversation', params: { id: c.conversation_id } }
   return null
 }
