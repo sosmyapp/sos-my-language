@@ -1,9 +1,11 @@
-"""Corrections from saved conversations, practised by saying the better sentence aloud."""
+"""Corrections from saved conversations, practised by saying the better sentence aloud or writing it."""
 
+from difflib import SequenceMatcher
 from typing import Literal
 
-from .conversation import _spoken, alike
+from .conversation import END_MARKS, _spoken, as_written, written_alike
 from .db import current_language, get_connection
+from .settings import Mode
 from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
 router = APIRouter(prefix="/api")
@@ -35,16 +37,29 @@ class SavedCorrection(BaseModel):
     # How many times the better sentence was said correctly, and when it last was.
     practiced: int
     practiced_at: str | None
+    # How many times it was written correctly.
+    written: int
 
 
 class AttemptRequest(BaseModel):
-    text: str = Field(min_length=1, description="What the learner said, as transcribed.")
+    text: str = Field(min_length=1, pattern=r"\S", description="What the learner said, as transcribed, or wrote.")
+    mode: Mode = "speaking"
+
+
+class Piece(BaseModel):
+    """A word the learner wrote, and whether it is right; an empty one stands where words are missing."""
+
+    text: str
+    right: bool
 
 
 class Attempt(BaseModel):
     matched: bool
     # Words of the better sentence that were not heard, in its order.
     missing: list[str]
+    # In writing: the words written, when they are not all right.
+    marked: list[Piece]
+    # How many times it was said right by now, or in writing: written right.
     practiced: int
 
 
@@ -98,6 +113,20 @@ def _missing(said: list[str], wanted: list[str]) -> list[str]:
     return [word for word in wanted if not heard.take([word])]
 
 
+def _marked(text: str, answer: str) -> list[Piece]:
+    """The words the learner wrote, each right or not beside the answer. Where words are missing it
+    says so, but not which: they are the learner's to find."""
+    wrote, wanted = as_written(text).split(), as_written(answer).split()
+    # The last mark is no part of the last word: it may be missing.
+    bare, bare_wanted = ([*words[:-1], words[-1].rstrip(END_MARKS)] for words in (wrote, wanted))
+    pieces: list[Piece] = []
+    for kind, start, end, _, _ in SequenceMatcher(None, bare, bare_wanted, autojunk=False).get_opcodes():
+        if kind == "insert":
+            pieces.append(Piece(text="", right=False))
+        pieces.extend(Piece(text=word, right=kind == "equal") for word in wrote[start:end])
+    return pieces
+
+
 # Where each kind of correction is stored, by the letter its id starts with: the table, and the
 # column that holds the better sentence.
 KINDS = {
@@ -127,17 +156,17 @@ def list_corrections() -> list[SavedCorrection]:
             SELECT 'm' || m.id AS id, 'expression' AS kind, m.conversation_id, NULL AS pattern_id, NULL AS video,
                    NULL AS position, c.title, NULL AS prompt,
                    m.correction_original AS original, m.correction_improved AS improved,
-                   m.correction_explanation AS explanation, m.practiced, m.practiced_at,
+                   m.correction_explanation AS explanation, m.practiced, m.practiced_at, m.written,
                    COALESCE(m.corrected_at, c.started_at) AS made_at, m.id AS row
             FROM messages m JOIN conversations c ON c.id = m.conversation_id
             WHERE m.correction_improved IS NOT NULL AND m.dismissed = 0 AND c.target = :target
             UNION ALL
             SELECT 'p' || id, 'expression', NULL, pattern_id, NULL, NULL, pattern, prompt, said, improved, explanation,
-                   practiced, practiced_at, created_at, id
+                   practiced, practiced_at, written, created_at, id
             FROM pattern_mistakes WHERE target = :target
             UNION ALL
             SELECT 's' || s.id, 'shadowing', NULL, NULL, l.video, l.position, s.title, NULL, s.said, s.improved,
-                   s.explanation, s.practiced, s.practiced_at, s.created_at, s.id
+                   s.explanation, s.practiced, s.practiced_at, s.written, s.created_at, s.id
             FROM shadowing_mistakes s LEFT JOIN video_lines l ON l.id = s.line
             WHERE s.target = :target
             ORDER BY made_at DESC, row DESC
@@ -149,14 +178,26 @@ def list_corrections() -> list[SavedCorrection]:
 
 @router.post("/corrections/{correction_id}/attempts", response_model=Attempt)
 def attempt(correction_id: str, body: AttemptRequest) -> Attempt:
-    """Check what the learner said against the better sentence; a match is counted as practice."""
+    """Check what the learner said or wrote against the better sentence; a match is counted as
+    practice, for speaking and writing apart."""
     table, improved, row_id = _locate(correction_id)
     with get_connection() as conn:
         row = conn.execute(
-            f"SELECT {improved} AS improved, practiced FROM {table} WHERE id = ? AND {improved} IS NOT NULL", (row_id,)
+            f"SELECT {improved} AS improved, practiced, written FROM {table} WHERE id = ? AND {improved} IS NOT NULL", (row_id,)
         ).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail="Correction not found")
+        if body.mode == "writing":
+            # The last mark may be missing on either side: a correction is often only a phrase.
+            matched = written_alike(body.text, row["improved"]) or written_alike(row["improved"], body.text)
+            if matched:
+                conn.execute(f"UPDATE {table} SET written = written + 1 WHERE id = ?", (row_id,))
+            return Attempt(
+                matched=matched,
+                missing=[],
+                marked=[] if matched else _marked(body.text, row["improved"]),
+                practiced=row["written"] + matched,
+            )
         said, wanted = _words(body.text), _words(row["improved"])
         matched = _contains(said, wanted)
         if matched:
@@ -164,6 +205,7 @@ def attempt(correction_id: str, body: AttemptRequest) -> Attempt:
     return Attempt(
         matched=matched,
         missing=[] if matched else _missing(said, wanted),
+        marked=[],
         practiced=row["practiced"] + matched,
     )
 
@@ -196,7 +238,7 @@ def keep_mistake(pattern_id: str, pattern: str, prompt: str, said: str, improved
             ON CONFLICT (target, pattern_id, prompt) DO UPDATE SET
                 pattern = excluded.pattern, said = excluded.said, improved = excluded.improved,
                 explanation = excluded.explanation, practiced = 0, practiced_at = NULL,
-                created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                written = 0, created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
             """,
             (current_language().code, pattern_id, pattern, prompt, said, improved, explanation),
         )

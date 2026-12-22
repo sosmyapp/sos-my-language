@@ -71,3 +71,23 @@ def test_conversations_from_before_writing_are_kept_as_spoken():
     init_db()
     with get_connection() as conn:
         assert [row["mode"] for row in conn.execute("SELECT mode FROM conversations")] == ["speaking"]
+
+
+def test_corrections_from_before_writing_have_not_been_written():
+    with get_connection() as conn:
+        conn.executescript(
+            """
+            DROP TABLE shadowing_mistakes;
+            CREATE TABLE shadowing_mistakes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, line INTEGER, title TEXT NOT NULL,
+                said TEXT NOT NULL, improved TEXT NOT NULL, explanation TEXT NOT NULL,
+                practiced INTEGER NOT NULL DEFAULT 0, practiced_at TEXT, created_at TEXT NOT NULL DEFAULT ''
+            );
+            INSERT INTO shadowing_mistakes (target, title, said, improved, explanation, practiced)
+            VALUES ('en', 'A video', 'a', 'b', 'c', 3);
+            """
+        )
+    init_db()
+    init_db()
+    with get_connection() as conn:
+        assert [tuple(row) for row in conn.execute("SELECT practiced, written FROM shadowing_mistakes")] == [(3, 0)]

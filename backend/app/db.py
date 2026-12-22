@@ -446,6 +446,7 @@ CREATE TABLE IF NOT EXISTS messages (
     correction_explanation TEXT,
     practiced INTEGER NOT NULL DEFAULT 0,
     practiced_at TEXT,
+    written INTEGER NOT NULL DEFAULT 0,
     corrected_at TEXT,
     dismissed INTEGER NOT NULL DEFAULT 0
 );
@@ -558,6 +559,7 @@ CREATE TABLE IF NOT EXISTS pattern_mistakes (
     explanation TEXT NOT NULL DEFAULT '',
     practiced INTEGER NOT NULL DEFAULT 0,
     practiced_at TEXT,
+    written INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     UNIQUE (target, pattern_id, prompt)
 );
@@ -575,6 +577,7 @@ CREATE TABLE IF NOT EXISTS shadowing_mistakes (
     explanation TEXT NOT NULL,
     practiced INTEGER NOT NULL DEFAULT 0,
     practiced_at TEXT,
+    written INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
@@ -672,6 +675,14 @@ def _add_mode_to_conversations(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE conversations ADD COLUMN mode TEXT NOT NULL DEFAULT 'speaking'")
 
 
+def _add_written_to_corrections(conn: sqlite3.Connection) -> None:
+    """For a database from before corrections were practised in writing: `written` counts how often
+    the better sentence was written right, as `practiced` counts how often it was said right."""
+    for table in ("messages", "pattern_mistakes", "shadowing_mistakes"):
+        if "written" not in [column["name"] for column in conn.execute(f"PRAGMA table_info({table})")]:
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN written INTEGER NOT NULL DEFAULT 0")
+
+
 def _add_mode_to_pattern_progress(conn: sqlite3.Connection) -> None:
     """For a database from before patterns were practised in writing: what is there was spoken.
     The mode is part of the table's key, which SQLite cannot change, so the table is made anew."""
@@ -715,6 +726,7 @@ def init_db() -> None:
         _add_level_to_conversations(conn)
         _add_mode_to_conversations(conn)
         _add_mode_to_pattern_progress(conn)
+        _add_written_to_corrections(conn)
         _refresh_exam_tasks(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
