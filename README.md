@@ -28,7 +28,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it, or write it, in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, or write it down as dictation, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type, pick from suggestions (from the exam's topics or from any area of life), or leave to chance. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
-- **Write at your level**: get a task like those of the writing part of your level's exam (an email, an opinion, an essay, explaining figures…), write the text with the length and, if you like, the time of the exam, and get feedback: what of the task you covered, how the text is built, its tone, words, and grammar, the corrections, and an example answer. The corrections join the others to be practised.
+- **Write at your level**: get a task like those of the writing part of your level's exam (an email, an opinion, an essay, explaining figures…), write the text with the length and, if you like, the time of the exam, and get feedback: what of the task you covered, how the text is built, its tone, words, and grammar, the corrections, and an example answer. The corrections join the others to be practised. Or write freely, without an exam: a diary entry, a story, an opinion, an explanation, a review, or anything you like, and see your text put more naturally.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud, or put the wrong one right in writing, until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video or a text leads back to its place in it.
@@ -498,6 +498,19 @@ the task and your text to the LLM, once for each task. It answers in your langua
 - up to ten corrections, which are also added to the Corrections page (deleting the text keeps them
   there);
 - an example answer at the level.
+
+**Exam tasks | Free writing** at the top of the page chooses between those tasks and writing that has
+nothing to do with an exam. Free writing has the same six kinds in every language (`FREE_KINDS` in
+`writings.py`):
+
+- a diary entry, a story to go on with, an opinion, an explanation, and a review: "Get an idea" has the
+  LLM give one, on your topic or on an area of life taken at random, and "Suggest topics" gives five
+  topics that suit the kind. The length is a suggestion for the level, and there is no timer.
+- anything: "Start writing" opens an empty page at once, without the LLM, for example for an email you
+  really want to send. The text is named after its first line.
+
+The feedback on free writing is on the language only, not on whether a task was done, and instead of an
+example answer it ends with your own text put more naturally.
 
 There is no score: an LLM judges the same text differently from one time to the next, and none of this
 is an exam result.
