@@ -285,7 +285,8 @@ onBeforeUnmount(() => {
             >{{ t('practice.savedAfter') }}
           </p>
         </template>
-        <div ref="bottom"></div>
+        <!-- Scrolled to with room for the bar that stays at the bottom of the window, which would cover it. -->
+        <div ref="bottom" class="scroll-mb-48"></div>
       </section>
 
       <div v-if="error || store.error" role="alert" class="alert alert-error alert-soft mt-4">
