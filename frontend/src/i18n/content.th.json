@@ -335,5 +335,10 @@
   "Retelling a text": "เล่าบทอ่านใหม่",
   "Rewriting a text": "เขียนข้อความใหม่",
   "Points for a talk": "ประเด็นสำหรับการพูด",
-  "Advice": "คำแนะนำ"
+  "Advice": "คำแนะนำ",
+  "An email to a friend": "อีเมลถึงเพื่อน",
+  "A formal email": "อีเมลแบบเป็นทางการ",
+  "A letter recommending something": "จดหมายแนะนำสิ่งที่น่าสนใจ",
+  "An official letter": "จดหมายราชการ",
+  "A letter about a person": "จดหมายเกี่ยวกับบุคคล"
 }

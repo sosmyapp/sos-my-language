@@ -54,7 +54,7 @@ WRITING_LEVELS = {
         (
             WritingTask(
                 "Aufgabe 1",
-                "An email",
+                "An email to a friend",
                 "A personal email to a friend, with du, about something that happened to the learner. Three "
                 "points: describe it, give a reason for something, and suggest a meeting.",
                 80, 80, 20,
@@ -70,7 +70,7 @@ WRITING_LEVELS = {
             ),
             WritingTask(
                 "Aufgabe 3",
-                "An email",
+                "A formal email",
                 "A short, polite email, with Sie, to someone such as a teacher or a manager: the learner "
                 "apologises and explains why, or asks for something. Two points.",
                 40, 40, 15,

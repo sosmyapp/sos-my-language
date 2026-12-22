@@ -74,7 +74,7 @@ WRITING_LEVELS = {
         (
             WritingTask(
                 "Задание 1",
-                "A letter",
+                "A letter recommending something",
                 "A letter to a friend that recommends two or three offers with enough information to choose. The "
                 "text given is four short adverts, one paragraph each, 20 to 30 words.",
                 50, 70, 20,
@@ -82,14 +82,14 @@ WRITING_LEVELS = {
             ),
             WritingTask(
                 "Задание 2",
-                "A letter",
+                "An official letter",
                 "An official, businesslike letter or note, such as a request with reasons or an explanation to an "
                 "office. One or two points.",
                 50, 70, 15,
             ),
             WritingTask(
                 "Задание 3",
-                "A letter",
+                "A letter about a person",
                 "A friendly letter to a colleague that characterises a person the learner recommends for something. "
                 "Five or six points: their character, education, professional qualities, experience, interests, and "
                 "a situation that shows what they are like.",

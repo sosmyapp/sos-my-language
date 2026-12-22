@@ -80,6 +80,13 @@ def test_a_language_says_what_is_written_in_its_exam_at_every_level(language):
             assert bool(task.part) == level.in_exam
 
 
+@pytest.mark.parametrize("language", LANGUAGES.values(), ids=lambda language: language.code)
+def test_the_tasks_of_a_level_are_told_apart_by_their_names(language):
+    for name, level in language.writing_levels.items():
+        kinds = [task.kind for task in level.tasks]
+        assert len(set(kinds)) == len(kinds), f"{name}: {kinds}"
+
+
 def test_the_tasks_of_each_level_are_listed_for_the_language_practised(client, german):
     listed = client.get("/api/writing-tasks").json()
     assert listed["unit"] == "words"

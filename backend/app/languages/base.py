@@ -205,7 +205,12 @@ class SpeakingLevel:
 # What a task has the learner write, as the pages name it.
 WRITING_KINDS = (
     "An email",
+    "An email to a friend",
+    "A formal email",
     "A letter",
+    "A letter recommending something",
+    "An official letter",
+    "A letter about a person",
     "A message",
     "A form about yourself",
     "About yourself",
