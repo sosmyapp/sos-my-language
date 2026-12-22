@@ -470,9 +470,9 @@ and which words were missing. Speech recognition mishears too, so a try can be c
 No LLM is used for this.
 
 With **Writing** chosen, the better sentence of an expression is hidden, and you put the crossed-out one
-right yourself from the explanation. What you write is compared letter by letter, so spelling,
+right yourself; "Show a hint" shows the explanation, which often names the answer. What you write is compared letter by letter, so spelling,
 capitals, and punctuation count (only the mark at the very end does not); the words that are not
-right are underlined, and "＿" stands where some are missing. "Show the answer" shows the better
+right are underlined, and a label stands where some are missing (with the answer shown, it names them). "Show the answer" shows the better
 sentence, after which a sentence that is right in another way can be counted by hand; writing it again
 hides it again. Right answers in writing are counted apart from those in speaking. The sentences
 of videos are only practised by speaking.

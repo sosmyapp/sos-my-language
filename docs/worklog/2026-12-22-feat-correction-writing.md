@@ -15,12 +15,13 @@ corrections by writing, with the better sentence hidden so that it is not merely
 - **Switch** on the Corrections page, shared with the other pages. It applies to the expressions;
   the sentences of videos are only said (dictation is a possible next step), so the switch is
   locked on their tab.
-- **Hidden answer**: in writing the learner puts the crossed-out sentence right from the
-  explanation. The answer is shown on request or once it was written right, and hidden again to
+- **Hidden answer**: in writing the learner sees only the crossed-out sentence (and, for a
+  pattern, the sentence asked for). The explanation often names the answer, so it is a hint shown
+  on request. The answer is shown on request or once it was written right, and hidden again to
   write it once more. Where the explanation quotes the whole answer, that is blanked out too.
 - **Checking** (`corrections.py`): letter by letter, without an LLM; only the mark at the very end
-  may differ. Words that are not right are marked, and a gap shows where words are missing without
-  naming them. After the answer is shown, a sentence that is right in another way can be counted
+  may differ. Words that are not right are marked, and a label shows where words are missing,
+  which names them once the answer is shown. After the answer is shown, a sentence that is right in another way can be counted
   by hand, as for speech that was misheard.
 - **Counts** (`db.py`): a new `written` column, apart from `practiced`, in the three tables a
   correction can be in. A new wrong try at a pattern sentence resets both.
