@@ -413,7 +413,7 @@ of life and knowledge (animals, space, history, inventions, music, ...), for wor
 exam. Each time five areas are taken at random, each looked at from an angle taken at random (a
 person, a place, an event, how something works, a short story, ...), so the topics are concrete
 and change from one time to the next, and they are unlike those you have read about or were just
-shown. Choose one, or type your own. "Write on any topic" writes a text on a topic from any area
+shown. Choose one, or type your own. "Get a text on any topic" writes a text on a topic from any area
 at once.
 
 What a text of each level is like is taken from the reading texts of the exams of the language
