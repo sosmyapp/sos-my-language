@@ -227,6 +227,9 @@ const uk: Record<keyof typeof en, string> = {
   'video.showText': 'Показувати текст',
   'translation.label': 'Переклад',
   'translation.hint': 'Кожне речення вашою мовою',
+  'video.dictate': 'Диктант',
+  'video.dictateHint': 'Прослухайте речення й запишіть, що почули',
+  'video.dictated': 'Записів: {n}; найкращий результат — {best}%',
   'video.sayAfter': 'Повторювати вголос',
   'video.sayAfterHint': 'Послухайте речення, а потім скажіть його самі',
   'video.makePattern': 'Створити шаблон',
@@ -258,6 +261,8 @@ const uk: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Повторювати вголос',
   'corrections.noExpressions':
     'Виразів поки немає. Тут збираються виправлені речення з ваших розмов і тренування шаблонів.',
+  'corrections.introDictation': 'Речення з відео, які не вдалося повністю повторити або записати. Речення приховано: прослухайте його й запишіть, що чуєте. Правопис перевіряється, великі літери й розділові знаки — ні.',
+  'corrections.noDictation': 'Речень із відео поки немає. Тут збираються речення з помилками в диктанті.',
   'corrections.noShadowing':
     'Речень із відео поки немає. Тут зберігається речення з відео, яке під час повторення було почуто не повністю.',
   'corrections.counts': 'Практикувати: {remaining} · сказано правильно: {practiced}',

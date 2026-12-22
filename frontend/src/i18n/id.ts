@@ -226,6 +226,9 @@ const id: Record<keyof typeof en, string> = {
   'video.showText': 'Tampilkan teks',
   'translation.label': 'Terjemahan',
   'translation.hint': 'Tiap kalimat dalam bahasamu',
+  'video.dictate': 'Dikte',
+  'video.dictateHint': 'Dengarkan kalimatnya, lalu tulis yang kamu dengar',
+  'video.dictated': 'Ditulis {n} kali; terbaik {best}%',
   'video.sayAfter': 'Tirukan',
   'video.sayAfterHint': 'Dengarkan kalimatnya, lalu ucapkan sendiri',
   'video.makePattern': 'Buat pola',
@@ -257,6 +260,8 @@ const id: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Tirukan',
   'corrections.noExpressions':
     'Belum ada ungkapan. Kalimat yang diperbaiki dari percakapan dan latihan pola dikumpulkan di sini.',
+  'corrections.introDictation': 'Kalimat video yang belum kamu tirukan atau tulis dengan benar semuanya. Kalimatnya disembunyikan: dengarkan dan tulis yang kamu dengar. Ejaan dinilai, huruf besar dan tanda baca tidak.',
+  'corrections.noDictation': 'Belum ada kalimat dari video. Kalimat yang salah saat dikte disimpan di sini.',
   'corrections.noShadowing':
     'Belum ada kalimat dari video. Kalimat video yang tidak terdengar utuh saat kamu menirukannya disimpan di sini.',
   'corrections.counts': '{remaining} perlu dilatih · {practiced} sudah benar',

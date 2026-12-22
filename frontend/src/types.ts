@@ -189,6 +189,9 @@ export interface SavedVideoLine extends VideoLine {
   /** How often it was shadowed, and the best score so far (0-100); null before the first try. */
   shadowed: number
   best: number | null
+  /** The same for writing it down as heard. */
+  written: number
+  best_written: number | null
 }
 
 /** How one try at saying a sentence after the video went. */

@@ -222,6 +222,9 @@ export default {
   'video.showText': 'Show the text',
   'translation.label': 'Translation',
   'translation.hint': 'Each sentence in your language',
+  'video.dictate': 'Dictation',
+  'video.dictateHint': 'Listen to the sentence, then write down what you heard',
+  'video.dictated': 'Written {n} time; best {best}% | Written {n} times; best {best}%',
   'video.sayAfter': 'Say it after',
   'video.sayAfterHint': 'Listen to the sentence, then say it yourself',
   'video.makePattern': 'Make a pattern',
@@ -253,6 +256,8 @@ export default {
   'corrections.shadowing': 'Shadowing',
   'corrections.noExpressions':
     'No expressions yet. The better sentences from your conversations and pattern practice are collected here.',
+  'corrections.introDictation': 'The sentences of videos you did not say or write down in full. Each is hidden: listen to it and write down what you hear. Spelling counts; capitals and punctuation do not.',
+  'corrections.noDictation': 'No sentences from videos yet. A sentence you did not write down right in dictation is kept here.',
   'corrections.noShadowing':
     'No sentences from videos yet. A sentence that was not all heard when you said it after a video is kept here.',
   'corrections.counts': '{remaining} to practise · {practiced} said right',

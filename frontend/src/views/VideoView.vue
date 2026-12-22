@@ -3,16 +3,20 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { api } from '../api'
 import LookupText from '../components/LookupText.vue'
+import MarkedWords from '../components/MarkedWords.vue'
+import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import TranscriptExport from '../components/TranscriptExport.vue'
+import WritingField from '../components/WritingField.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useYouTubePlayer } from '../composables/useYouTubePlayer'
 import { isNative } from '../native'
+import { useDictationStore } from '../stores/dictation'
 import { useLookupStore } from '../stores/lookup'
 import { usePatternsStore } from '../stores/patterns'
 import { useShadowStore } from '../stores/shadow'
 import { useVideosStore } from '../stores/videos'
-import type { PatternStatus, Video } from '../types'
+import type { PatternStatus, SavedVideoLine, Video } from '../types'
 import { clock, lineAt, pick, resumeFrom, stepFrom } from '../video'
 import { LEVELS, useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
@@ -20,7 +24,7 @@ import { t, tc } from '../i18n'
 const settings = useSettingsStore()
 
 // A saved video, listened to one sentence at a time or played on without stopping, and
-// shadowed: said after the speaker.
+// shadowed (said after the speaker) or, in writing, taken down as heard.
 const props = defineProps<{ id: number }>()
 
 // A sentence's start is worked out from its subtitle line, so playing starts a moment early.
@@ -89,6 +93,18 @@ const playOn = ref(false)
 const rate = ref(1)
 const showText = ref(true)
 
+// Dictation: in writing, a sentence is hidden until it was written right or is asked for.
+const dictation = useDictationStore()
+const isWriting = computed(() => settings.mode === 'writing')
+const dictating = ref<number | null>(null) // The sentence being written, by its place.
+const text = ref('')
+const field = ref<InstanceType<typeof WritingField> | null>(null)
+const next = ref<HTMLButtonElement | null>(null)
+const concealed = (line?: SavedVideoLine) => isWriting.value && !!line && !dictation.shown.has(line.id)
+const dictated = computed(() => (dictating.value === null ? undefined : lines.value[dictating.value]))
+// While a sentence is being written, the video stops at its end.
+const goesOn = computed(() => playOn.value && dictating.value === null)
+
 const lines = computed(() => video.value?.lines ?? [])
 // The chosen sentence while it plays on its own or before anything was played; otherwise the
 // one being said.
@@ -112,9 +128,10 @@ function play(index: number) {
     shadow.clear()
     stopMarking()
   }
+  if (dictating.value !== null && index !== dictating.value) openDictation(index)
   chosen.value = index
   const start = Math.max(0, line.start - LEAD)
-  if (playOn.value) player.playFrom(start)
+  if (goesOn.value) player.playFrom(start)
   else player.playPart(start, line.end, repeat.value)
 }
 
@@ -124,7 +141,7 @@ function step(by: 1 | -1) {
 
 function toggle() {
   if (player.playing.value) player.pause()
-  else if (playOn.value) player.playFrom(resumeFrom(lines.value, chosen.value, player.time.value, LEAD))
+  else if (goesOn.value) player.playFrom(resumeFrom(lines.value, chosen.value, player.time.value, LEAD))
   else play(current.value < 0 ? 0 : current.value)
 }
 
@@ -133,6 +150,7 @@ const phrase = computed(() => (marked.value ? markWords.value.slice(marked.value
 
 function startMarking() {
   if (current.value < 0) return
+  dictating.value = null
   chosen.value = current.value
   player.pause()
   patterns.makeError = ''
@@ -174,6 +192,46 @@ async function stopShadowing() {
   else if (line) await shadow.attempt(line, audio)
 }
 
+function openDictation(index: number) {
+  const line = lines.value[index]
+  if (!line) return
+  dictation.start(line.id)
+  text.value = ''
+  dictating.value = index
+  void nextTick(() => {
+    // The video goes to the top of the window, so that there is room for the field and the result.
+    panel.value?.scrollIntoView?.({ block: 'start' })
+    field.value?.focus({ preventScroll: true })
+  })
+}
+
+function startDictation() {
+  const index = current.value
+  if (index < 0) return
+  stopMarking()
+  openDictation(index)
+  play(index)
+}
+
+async function checkDictation() {
+  const line = dictated.value
+  if (!line || dictation.checking) return
+  await dictation.check(line, text.value)
+  if (dictation.result?.matched) {
+    // Enter goes on to the next sentence.
+    await nextTick()
+    next.value?.focus()
+  }
+}
+
+// What is under way in one mode is not carried on in the other.
+watch(isWriting, () => {
+  dictating.value = null
+  dictation.clear()
+  shadow.clear()
+  stopMarking()
+})
+
 // Scrolls a sentence to just below the video, with the ones after it in sight.
 function showUnderVideo(index: number) {
   const top = list.value?.querySelector(`[data-line="${index}"]`)?.getBoundingClientRect().top
@@ -188,6 +246,8 @@ async function load() {
   chosen.value = -1
   exporting.value = false
   shadow.clear()
+  dictation.clear()
+  dictating.value = null
   stopMarking()
   recorder.release()
   try {
@@ -275,7 +335,10 @@ onBeforeUnmount(() => recorder.release())
 
     <template v-else-if="video">
       <header class="mt-2">
-        <h1 class="text-2xl font-semibold">{{ video.title }}</h1>
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <h1 class="min-w-0 flex-1 basis-60 text-2xl font-semibold">{{ video.title }}</h1>
+          <ModeSwitch :disabled="recorder.recording.value || shadow.checking || dictation.checking" />
+        </div>
         <p class="text-sm text-base-content/70">
           <template v-if="video.channel">{{ video.channel }} · </template>{{ t('common.sentences', { n: lines.length })
           }}<template v-if="video.generated">{{ t('video.automaticNote') }}</template>
@@ -342,15 +405,15 @@ onBeforeUnmount(() => recorder.release())
         <div class="mt-3 flex flex-wrap items-center gap-2">
           <button class="btn btn-sm" :disabled="!player.ready.value" :aria-label="t('play.previousSentence')" @click="step(-1)">{{ t('play.previous') }}</button>
           <button class="btn btn-primary btn-sm" :disabled="!player.ready.value" @click="toggle">
-            {{ player.playing.value ? t('play.pause') : playOn ? t('video.playVideo') : t('play.sentence') }}
+            {{ player.playing.value ? t('play.pause') : goesOn ? t('video.playVideo') : t('play.sentence') }}
           </button>
           <button class="btn btn-sm" :disabled="!player.ready.value" :aria-label="t('play.nextSentence')" @click="step(1)">{{ t('play.next') }}</button>
           <label class="label cursor-pointer gap-2 text-sm" :title="t('video.playOnHint')">
-            <input v-model="playOn" type="checkbox" class="toggle toggle-sm" />
+            <input v-model="playOn" type="checkbox" class="toggle toggle-sm" :disabled="dictating !== null" />
             {{ t('play.on') }}
           </label>
           <label class="label cursor-pointer gap-2 text-sm">
-            <input v-model="repeat" type="checkbox" class="toggle toggle-sm" :disabled="playOn" />
+            <input v-model="repeat" type="checkbox" class="toggle toggle-sm" :disabled="goesOn" />
             {{ t('video.repeat') }}
           </label>
           <label class="flex items-center gap-2 text-sm">
@@ -359,7 +422,7 @@ onBeforeUnmount(() => recorder.release())
               <option v-for="r in RATES" :key="r" :value="r">{{ r }}×</option>
             </select>
           </label>
-          <label class="label cursor-pointer gap-2 text-sm">
+          <label v-if="!isWriting" class="label cursor-pointer gap-2 text-sm">
             <input v-model="showText" type="checkbox" class="toggle toggle-sm" />
             {{ t('video.showText') }}
           </label>
@@ -367,7 +430,16 @@ onBeforeUnmount(() => recorder.release())
             <input v-model="videos.showTranslation" type="checkbox" class="toggle toggle-sm" />
             {{ t('translation.label') }}
           </label>
-          <button v-if="recorder.recording.value" class="btn btn-error btn-sm" @click="stopShadowing">
+          <button
+            v-if="isWriting"
+            class="btn btn-sm btn-neutral"
+            :disabled="!player.ready.value || current < 0 || dictation.checking"
+            :title="t('video.dictateHint')"
+            @click="startDictation"
+          >
+            {{ t('video.dictate') }}
+          </button>
+          <button v-else-if="recorder.recording.value" class="btn btn-error btn-sm" @click="stopShadowing">
             <span class="inline-block size-2 animate-pulse rounded-full bg-current"></span>
             {{ t('common.stop') }}
           </button>
@@ -382,7 +454,7 @@ onBeforeUnmount(() => recorder.release())
           </button>
           <button
             class="btn btn-sm"
-            :disabled="!player.ready.value || current < 0 || marking !== null"
+            :disabled="!player.ready.value || current < 0 || marking !== null || concealed(lines[current])"
             :title="t('video.makePatternHint')"
             @click="startMarking"
           >
@@ -442,6 +514,46 @@ onBeforeUnmount(() => recorder.release())
           </template>
         </div>
 
+        <div v-if="dictated" class="mt-2 rounded-box bg-base-100 p-3 text-sm">
+          <p v-if="!concealed(dictated)" class="mb-2 text-base font-medium" :class="dictation.result?.matched ? 'text-success' : ''">
+            <LookupText :text="dictated.text" :line="dictated.id" />
+          </p>
+          <WritingField
+            v-else
+            ref="field"
+            v-model="text"
+            :label="t('drill.writeIn', { language: settings.learningName })"
+            :readonly="dictation.checking"
+            @enter="checkDictation"
+          />
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <button v-if="concealed(dictated)" class="btn btn-primary btn-sm" :disabled="dictation.checking || !text.trim()" @click="checkDictation">
+              {{ t('drill.check') }}
+            </button>
+            <button
+              v-else-if="dictating! < lines.length - 1"
+              ref="next"
+              class="btn btn-primary btn-sm"
+              @click="play(dictating! + 1)"
+            >
+              {{ t('drill.nextSentence') }}
+            </button>
+            <button class="btn btn-sm" @click="play(dictating!)">{{ t('common.hearIt') }}</button>
+            <button v-if="concealed(dictated)" class="btn btn-ghost btn-sm" :disabled="dictation.checking" @click="dictation.shown.add(dictated.id)">
+              {{ t('drill.showAnswer') }}
+            </button>
+            <button class="btn btn-ghost btn-sm" :disabled="dictation.checking" @click="dictating = null">{{ t('common.close') }}</button>
+          </div>
+          <div v-if="dictation.result?.line === dictated.id" class="mt-2" aria-live="polite">
+            <p v-if="dictation.result.matched" class="font-medium text-success">{{ t('corrections.thatsIt') }}</p>
+            <p v-else>
+              <span class="badge badge-neutral badge-soft badge-sm">{{ dictation.result.accuracy }}%</span>
+              {{ ' ' }}<span class="text-base-content/60">{{ t('drill.youWrote') }}</span>
+              <MarkedWords :pieces="dictation.result.marked" :named="!concealed(dictated)" />
+            </p>
+          </div>
+        </div>
+
         <div v-if="shadow.checking" class="mt-2 flex items-center gap-2 text-sm text-base-content/60">
           <MorseSignal animated /> {{ t('common.listening') }}
         </div>
@@ -457,8 +569,8 @@ onBeforeUnmount(() => recorder.release())
           </p>
           <p class="mt-1 text-base-content/60">{{ t('common.youSaid') }} {{ result.heard }}</p>
         </div>
-        <div v-if="micError || shadow.error" role="alert" class="alert alert-error alert-soft mt-2">
-          {{ micError || shadow.error }}
+        <div v-if="micError || shadow.error || dictation.error" role="alert" class="alert alert-error alert-soft mt-2">
+          {{ micError || shadow.error || dictation.error }}
         </div>
       </div>
 
@@ -483,7 +595,7 @@ onBeforeUnmount(() => recorder.release())
               {{ clock(line.start) }}
             </button>
             <span class="flex flex-col">
-              <LookupText v-if="showText" :text="line.text" :line="line.id" />
+              <LookupText v-if="isWriting ? !concealed(line) : showText" :text="line.text" :line="line.id" />
               <span v-else class="italic text-base-content/40">{{ t('video.sentenceN', { n: i + 1 }) }}</span>
               <span
                 v-if="videos.showTranslation && videos.translatedFor === video.id && videos.translations[line.id]"
@@ -491,8 +603,18 @@ onBeforeUnmount(() => recorder.release())
                 >{{ videos.translations[line.id] }}</span
               >
             </span>
+            <template v-if="isWriting">
+              <span
+                v-if="line.best_written !== null"
+                class="badge badge-soft badge-sm ml-auto shrink-0"
+                :class="line.best_written === 100 ? 'badge-success' : 'badge-neutral'"
+                :title="t('video.dictated', { n: line.written, best: line.best_written })"
+              >
+                {{ line.best_written }}%
+              </span>
+            </template>
             <span
-              v-if="line.best !== null"
+              v-else-if="line.best !== null"
               class="badge badge-soft badge-sm ml-auto shrink-0"
               :class="line.best === 100 ? 'badge-success' : 'badge-neutral'"
               :title="t('video.shadowed', { n: line.shadowed, best: line.best })"

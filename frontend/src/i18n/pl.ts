@@ -228,6 +228,9 @@ const pl: Record<keyof typeof en, string> = {
   'video.showText': 'Pokaż tekst',
   'translation.label': 'Tłumaczenie',
   'translation.hint': 'Każde zdanie w Twoim języku',
+  'video.dictate': 'Dyktando',
+  'video.dictateHint': 'Posłuchaj zdania i zapisz, co słyszysz',
+  'video.dictated': 'Liczba zapisów: {n}; najlepszy wynik: {best}%',
   'video.sayAfter': 'Powtarzanie',
   'video.sayAfterHint': 'Posłuchaj zdania, a potem powiedz je na głos',
   'video.makePattern': 'Utwórz wzorzec',
@@ -259,6 +262,8 @@ const pl: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Powtarzanie',
   'corrections.noExpressions':
     'Nie ma jeszcze wyrażeń. Tutaj zbierają się poprawione zdania z rozmów i ćwiczenia wzorców.',
+  'corrections.introDictation': 'Zdania z filmów, których nie udało się w całości powtórzyć lub zapisać. Zdanie jest ukryte: posłuchaj go i zapisz, co słyszysz. Pisownia się liczy, wielkie litery i interpunkcja nie.',
+  'corrections.noDictation': 'Nie ma jeszcze zdań z filmów. Tutaj trafiają zdania zapisane z błędem w dyktandzie.',
   'corrections.noShadowing':
     'Nie ma jeszcze zdań z filmów. Tutaj trafia zdanie z filmu, które przy powtarzaniu nie zostało usłyszane w całości.',
   'corrections.counts': 'Do przećwiczenia: {remaining} · Powiedziane dobrze: {practiced}',

@@ -219,6 +219,9 @@ const ko: Record<keyof typeof en, string> = {
   'video.showText': '글자 보기',
   'translation.label': '번역',
   'translation.hint': '문장마다 내 언어로 된 번역',
+  'video.dictate': '받아쓰기',
+  'video.dictateHint': '문장을 듣고 들은 대로 써 보세요',
+  'video.dictated': '{n}번 받아씀 · 최고 {best}%',
   'video.sayAfter': '따라 말하기',
   'video.sayAfterHint': '문장을 들은 뒤 직접 말해 보세요',
   'video.makePattern': '패턴 만들기',
@@ -249,6 +252,8 @@ const ko: Record<keyof typeof en, string> = {
   'corrections.shadowing': '따라 말하기',
   'corrections.noExpressions':
     '아직 표현이 없습니다. 대화와 패턴 연습에서 고친 문장이 여기에 모입니다.',
+  'corrections.introDictation': '영상에서 따라 말하거나 받아쓸 때 다 맞지 않은 문장이 여기에 모입니다. 문장은 가려져 있으니, 듣고 들은 대로 써 보세요. 철자는 보지만 대소문자와 문장 부호는 보지 않습니다.',
+  'corrections.noDictation': '아직 영상 문장이 없습니다. 영상의 문장을 받아쓸 때 틀린 문장이 여기에 모입니다.',
   'corrections.noShadowing':
     '아직 영상 문장이 없습니다. 영상의 문장을 따라 말할 때 다 들리지 않은 문장이 여기에 모입니다.',
   'corrections.counts': '연습할 것 {remaining}개 · 맞게 말한 것 {practiced}개',

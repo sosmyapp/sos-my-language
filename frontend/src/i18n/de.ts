@@ -229,6 +229,9 @@ const de: Record<keyof typeof en, string> = {
   'video.showText': 'Text anzeigen',
   'translation.label': 'Übersetzung',
   'translation.hint': 'Jeder Satz in deiner Sprache',
+  'video.dictate': 'Diktat',
+  'video.dictateHint': 'Hör dir den Satz an und schreib auf, was du gehört hast',
+  'video.dictated': '{n}-mal geschrieben; Bestwert {best} %',
   'video.sayAfter': 'Nachsprechen',
   'video.sayAfterHint': 'Hör dir den Satz an und sprich ihn dann selbst',
   'video.makePattern': 'Muster erstellen',
@@ -261,6 +264,8 @@ const de: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Nachsprechen',
   'corrections.noExpressions':
     'Noch keine Ausdrücke. Hier werden die verbesserten Sätze aus deinen Gesprächen und dem Musterüben gesammelt.',
+  'corrections.introDictation': 'Die Sätze aus Videos, die du nicht ganz richtig nachgesprochen oder aufgeschrieben hast. Der Satz ist verdeckt: Hör ihn dir an und schreib auf, was du hörst. Die Rechtschreibung zählt, Großschreibung und Satzzeichen nicht.',
+  'corrections.noDictation': 'Noch keine Sätze aus Videos. Ein Satz, den du im Diktat nicht richtig geschrieben hast, wird hier gesammelt.',
   'corrections.noShadowing':
     'Noch keine Sätze aus Videos. Ein Satz aus einem Video, der beim Nachsprechen nicht ganz zu hören war, wird hier aufbewahrt.',
   'corrections.counts': '{remaining} zu üben · {practiced} richtig gesagt',

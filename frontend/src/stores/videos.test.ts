@@ -24,8 +24,8 @@ const ADDED: Video = {
   added_at: '2026-11-21T11:00:00Z',
   level: null,
   lines: [
-    { id: 11, start: 1, end: 2, text: 'One.', shadowed: 0, best: null },
-    { id: 12, start: 2, end: 3, text: 'Two.', shadowed: 0, best: null },
+    { id: 11, start: 1, end: 2, text: 'One.', shadowed: 0, best: null, written: 0, best_written: null },
+    { id: 12, start: 2, end: 3, text: 'Two.', shadowed: 0, best: null, written: 0, best_written: null },
   ],
 }
 const SUGGESTED: VideoSuggestion = {

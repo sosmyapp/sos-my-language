@@ -226,6 +226,9 @@ const tr: Record<keyof typeof en, string> = {
   'video.showText': 'Metni göster',
   'translation.label': 'Çeviri',
   'translation.hint': 'Her cümle kendi dilinde',
+  'video.dictate': 'Dikte',
+  'video.dictateHint': 'Cümleyi dinle, sonra duyduğunu yaz',
+  'video.dictated': '{n} kez yazdın; en iyi %{best}',
   'video.sayAfter': 'Ardından söyle',
   'video.sayAfterHint': 'Cümleyi dinle, sonra kendin söyle',
   'video.makePattern': 'Kalıp oluştur',
@@ -257,6 +260,8 @@ const tr: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Ardından söyle',
   'corrections.noExpressions':
     'Henüz ifade yok. Konuşmalarından ve kalıp pratiğinden düzeltilmiş cümleler burada toplanır.',
+  'corrections.introDictation': 'Videolardan tam olarak tekrarlayamadığın veya yazamadığın cümleler. Cümle gizli: dinle ve duyduğunu yaz. Yazım sayılır, büyük harfler ve noktalama sayılmaz.',
+  'corrections.noDictation': 'Henüz videolardan cümle yok. Diktede yanlış yazdığın cümleler burada toplanır.',
   'corrections.noShadowing':
     'Henüz videolardan cümle yok. Bir videonun ardından söylediğinde tamamı duyulmayan cümle burada saklanır.',
   'corrections.counts': '{remaining} çalışılacak · {practiced} doğru söylendi',

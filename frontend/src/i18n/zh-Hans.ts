@@ -219,6 +219,9 @@ const zhHans: Record<keyof typeof en, string> = {
   'video.showText': '显示文字',
   'translation.label': '翻译',
   'translation.hint': '用你的语言显示每一句',
+  'video.dictate': '听写',
+  'video.dictateHint': '听完句子，写下你听到的内容',
+  'video.dictated': '已听写 {n} 次 · 最高 {best}%',
   'video.sayAfter': '跟读',
   'video.sayAfterHint': '先听这一句，再自己说一遍',
   'video.makePattern': '做成句型',
@@ -249,6 +252,8 @@ const zhHans: Record<keyof typeof en, string> = {
   'corrections.shadowing': '跟读',
   'corrections.noExpressions':
     '还没有表达。对话和句型练习中改正的句子会收集在这里。',
+  'corrections.introDictation': '这里收集了视频中没有完全跟读对或听写对的句子。句子先藏起来了：请听一听，写下你听到的内容。拼写算在内，大小写和标点不算。',
+  'corrections.noDictation': '还没有视频句子。听写时写错的句子会收集在这里。',
   'corrections.noShadowing':
     '还没有视频中的句子。跟读视频时没有全部听清的句子会收集在这里。',
   'corrections.counts': '待练习 {remaining} · 已说对 {practiced}',

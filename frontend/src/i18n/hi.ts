@@ -226,6 +226,9 @@ const hi: Record<keyof typeof en, string> = {
   'video.showText': 'टेक्स्ट दिखाएं',
   'translation.label': 'अनुवाद',
   'translation.hint': 'हर वाक्य आपकी भाषा में',
+  'video.dictate': 'श्रुतलेख',
+  'video.dictateHint': 'वाक्य सुनें, फिर जो सुना वह लिखें',
+  'video.dictated': '{n} बार लिखा; सबसे अच्छा {best}%',
   'video.sayAfter': 'सुनकर बोलें',
   'video.sayAfterHint': 'वाक्य सुनें, फिर खुद बोलें',
   'video.makePattern': 'पैटर्न बनाएं',
@@ -257,6 +260,8 @@ const hi: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'सुनकर बोलें',
   'corrections.noExpressions':
     'अभी कोई अभिव्यक्ति नहीं है। बातचीत और पैटर्न अभ्यास के सुधारे गए वाक्य यहाँ जमा होते हैं।',
+  'corrections.introDictation': 'वीडियो के वे वाक्य जो सुनकर बोलने या लिखने में पूरे सही नहीं हुए। वाक्य छिपा हुआ है: उसे सुनें और जो सुनाई दे वह लिखें। वर्तनी देखी जाती है, बड़े-छोटे अक्षर और विराम चिह्न नहीं।',
+  'corrections.noDictation': 'अभी वीडियो का कोई वाक्य नहीं है। श्रुतलेख में गलत हुए वाक्य यहां रखे जाते हैं।',
   'corrections.noShadowing':
     'अभी वीडियो का कोई वाक्य नहीं है। वीडियो के बाद बोलते समय जो वाक्य पूरा सुनाई नहीं दिया, वह यहाँ रखा जाता है।',
   'corrections.counts': '{remaining} का अभ्यास बाकी · {practiced} सही बोले गए',

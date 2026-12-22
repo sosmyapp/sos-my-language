@@ -226,6 +226,9 @@ const bn: Record<keyof typeof en, string> = {
   'video.showText': 'লেখা দেখান',
   'translation.label': 'অনুবাদ',
   'translation.hint': 'প্রতিটি বাক্য আপনার ভাষায়',
+  'video.dictate': 'শ্রুতিলিখন',
+  'video.dictateHint': 'বাক্যটি শুনুন, তারপর যা শুনলেন তা লিখুন',
+  'video.dictated': '{n} বার লেখা হয়েছে; সেরা {best}%',
   'video.sayAfter': 'শুনে বলুন',
   'video.sayAfterHint': 'বাক্যটি শুনুন, তারপর নিজে বলুন',
   'video.makePattern': 'প্যাটার্ন বানান',
@@ -257,6 +260,8 @@ const bn: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'শুনে বলুন',
   'corrections.noExpressions':
     'এখনও কোনো প্রকাশভঙ্গি নেই। কথোপকথন আর প্যাটার্ন অনুশীলনের সংশোধিত বাক্য এখানে জমা হয়।',
+  'corrections.introDictation': 'ভিডিওর যেসব বাক্য শুনে বলা বা লেখা পুরো ঠিক হয়নি। বাক্যটি লুকানো আছে: শুনুন আর যা শোনেন তা লিখুন। বানান দেখা হয়, বড়-ছোট হাতের অক্ষর আর যতিচিহ্ন নয়।',
+  'corrections.noDictation': 'এখনো ভিডিওর কোনো বাক্য নেই। শ্রুতিলিখনে ভুল হওয়া বাক্য এখানে রাখা হয়।',
   'corrections.noShadowing':
     'এখনও ভিডিওর কোনো বাক্য নেই। ভিডিওর পরে বলার সময় যে বাক্য পুরোটা শোনা যায়নি, তা এখানে রাখা হয়।',
   'corrections.counts': 'অনুশীলন বাকি {remaining}টি · ঠিক বলেছেন {practiced}টি',

@@ -19,7 +19,7 @@ function enter(event: KeyboardEvent) {
   if (!event.repeat) emit('enter')
 }
 
-defineExpose({ focus: () => field.value?.focus() })
+defineExpose({ focus: (options?: FocusOptions) => field.value?.focus(options) })
 </script>
 
 <template>
