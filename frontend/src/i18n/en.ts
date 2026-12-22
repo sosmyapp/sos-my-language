@@ -277,6 +277,7 @@ export default {
   'history.corrections': '{n} correction | {n} corrections',
   'history.delete': 'Delete the conversation {title}',
   'history.back': '‹ History',
+  'history.continue': 'Continue this conversation',
   'history.again': 'Practice this topic again',
   'history.summarize': 'Summarize this conversation',
   'history.cannotOpen': 'This conversation could not be opened.',

@@ -273,6 +273,7 @@ const ko: Record<keyof typeof en, string> = {
   'history.corrections': '교정 {n}개',
   'history.delete': '대화 {title} 삭제',
   'history.back': '‹ 기록',
+  'history.continue': '이 대화 이어서 하기',
   'history.again': '이 주제 다시 연습',
   'history.summarize': '이 대화 요약하기',
   'history.cannotOpen': '이 대화를 열 수 없습니다.',

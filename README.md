@@ -278,7 +278,9 @@ summary is kept: your partner knows it during the conversation, and you can open
 practice page. The text itself is not stored, and at most 30,000 characters of it are used.
 
 Each line is saved in the local database as it is said, so a conversation is on the History
-page even if the app is closed in the middle of it. A conversation can be deleted there.
+page even if the app is closed in the middle of it. A conversation can be deleted there, or gone
+on with: **Continue this conversation** opens it where it was left, in the mode and at the level it
+was held in, also when its topic has been deleted since.
 
 **Wrap up** ends a conversation with a summary: its numbers (turns, corrections, average clarity
 and pace) and a short review written by the LLM from the whole conversation and its corrections,

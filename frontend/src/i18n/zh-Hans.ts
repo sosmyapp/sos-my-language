@@ -273,6 +273,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'history.corrections': '{n} 处纠错',
   'history.delete': '删除对话“{title}”',
   'history.back': '‹ 历史记录',
+  'history.continue': '继续这次对话',
   'history.again': '再练一次这个话题',
   'history.summarize': '总结这次对话',
   'history.cannotOpen': '无法打开这次对话。',

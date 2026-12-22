@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
+import { fromSaved } from '../history'
 import { t } from '../i18n'
 import { transcribe, type Spoken, type Transcript } from '../transcribe'
-import type { Card, Correction, Delivery, Level, Message, Mode, Phase, Review, Topic } from '../types'
+import type { Card, Correction, Delivery, Level, Message, Mode, Phase, Review, SavedConversation, Topic } from '../types'
 
 /** The conversation in progress with the tutor. */
 export const usePracticeStore = defineStore('practice', {
@@ -27,8 +28,8 @@ export const usePracticeStore = defineStore('practice', {
     review: null as Review | null,
   }),
   getters: {
-    /** The learner has said something: the mode can no longer change. */
-    underWay: (state) => state.messages.length > 1,
+    /** The learner has said something, or the conversation is saved: the mode can no longer change. */
+    underWay: (state) => state.messages.length > 1 || state.conversationId !== null,
     /** The learner spoke last: the tutor's reply is missing (it failed) or on its way. */
     awaitingReply: (state) => state.messages[state.messages.length - 1]?.role === 'learner',
     /** Something was said and answered, and it has not been reviewed yet. */
@@ -52,6 +53,17 @@ export const usePracticeStore = defineStore('practice', {
       this.conversationId = null
       this.unsaved = false
       this.review = null
+    },
+
+    /** Goes on with a saved conversation where it was left, as it was held. Its topic is null when
+     * that has been removed; the conversation knows what it is about by itself. */
+    resume(saved: SavedConversation, topic: Topic | null) {
+      const { title, situation, background } = saved
+      const removed = { id: 0, opener: '', custom: true, category: null, levels: [], tasks: {} }
+      this.begin(topic ?? { ...removed, title, situation, background }, saved.level, saved.mode)
+      this.messages = saved.messages.map(fromSaved)
+      this.conversationId = saved.id
+      this.review = saved.review
     },
 
     /** Shows what the picture of a card shows in the learner's own language, once the backend has

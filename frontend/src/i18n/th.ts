@@ -279,6 +279,7 @@ const th: Record<keyof typeof en, string> = {
   'history.corrections': 'ข้อแก้ไข {n} ข้อ',
   'history.delete': 'ลบบทสนทนา {title}',
   'history.back': '‹ ประวัติ',
+  'history.continue': 'คุยต่อจากบทสนทนานี้',
   'history.again': 'ฝึกหัวข้อนี้อีกครั้ง',
   'history.summarize': 'สรุปบทสนทนานี้',
   'history.cannotOpen': 'เปิดบทสนทนานี้ไม่ได้',

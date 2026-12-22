@@ -53,8 +53,20 @@ def test_progress_from_before_writing_is_kept_as_speaking():
 
 def test_conversations_from_before_writing_are_kept_as_spoken():
     with get_connection() as conn:
-        conn.execute("ALTER TABLE conversations DROP COLUMN mode")
-        conn.execute("INSERT INTO conversations (target, title, situation) VALUES ('en', 'Small talk', 'A chat.')")
+        # Made as it was, not by dropping the column: older versions of SQLite cannot drop the last
+        # column of a table with comments.
+        conn.executescript(
+            """
+            DROP TABLE conversations;
+            CREATE TABLE conversations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL,
+                topic_id INTEGER REFERENCES topics(id) ON DELETE SET NULL, title TEXT NOT NULL,
+                situation TEXT NOT NULL, started_at TEXT NOT NULL DEFAULT '', review TEXT,
+                background TEXT, level TEXT
+            );
+            INSERT INTO conversations (target, title, situation) VALUES ('en', 'Small talk', 'A chat.');
+            """
+        )
     init_db()
     init_db()
     with get_connection() as conn:

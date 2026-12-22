@@ -281,6 +281,7 @@ const bn: Record<keyof typeof en, string> = {
   'history.corrections': '{n}টি সংশোধন',
   'history.delete': '{title} কথোপকথনটি মুছুন',
   'history.back': '‹ ইতিহাস',
+  'history.continue': 'এই কথোপকথন চালিয়ে যান',
   'history.again': 'এই বিষয়টি আবার অনুশীলন করুন',
   'history.summarize': 'এই কথোপকথনের সারাংশ করুন',
   'history.cannotOpen': 'এই কথোপকথনটি খোলা যায়নি।',

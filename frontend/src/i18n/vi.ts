@@ -279,6 +279,7 @@ const vi: Record<keyof typeof en, string> = {
   'history.corrections': '{n} lỗi đã sửa',
   'history.delete': 'Xóa cuộc trò chuyện {title}',
   'history.back': '‹ Lịch sử',
+  'history.continue': 'Tiếp tục cuộc trò chuyện này',
   'history.again': 'Luyện lại chủ đề này',
   'history.summarize': 'Tóm tắt cuộc trò chuyện này',
   'history.cannotOpen': 'Không mở được cuộc trò chuyện này.',
