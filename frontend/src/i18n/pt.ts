@@ -135,8 +135,13 @@ const pt: Record<keyof typeof en, string> = {
   'review.next': 'O que praticar a seguir',
   'review.phrases': 'Vale experimentar na próxima vez',
 
+  'mode.label': 'Praticar',
+  'mode.speaking': 'Falando',
+  'mode.writing': 'Escrevendo',
   'patterns.intro':
     'Escolha um padrão de frase. Você vê uma frase no seu idioma e a diz em {language}, cinco frases por rodada. Os padrões que você cria a partir de uma frase de um vídeo ficam em “Seus”.',
+  'patterns.introWriting':
+    'Escolha um padrão de frase. Você vê uma frase no seu idioma e a escreve em {language}, cinco frases por rodada. A ortografia também conta. Os padrões que você cria a partir de uma frase de um vídeo ficam em “Seus”.',
   'patterns.practised': 'Praticado {n} vez | Praticado {n} vezes',
   'patterns.inVideo': 'No vídeo',
   'patterns.delete': 'Apagar o padrão {pattern}',
@@ -158,6 +163,9 @@ const pt: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' para você praticar de novo.',
   'drill.sayAgain': 'Dizer de novo',
   'drill.sayIn': 'Diga em {language}',
+  'drill.writeIn': 'Escreva em {language}',
+  'drill.check': 'Conferir',
+  'drill.youWrote': 'Você escreveu:',
   'drill.nextSentence': 'Próxima frase',
   'drill.finish': 'Terminar',
   'drill.showAnswer': 'Mostrar a resposta',

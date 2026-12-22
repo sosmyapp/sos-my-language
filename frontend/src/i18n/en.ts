@@ -131,8 +131,13 @@ export default {
   'review.next': 'Work on next',
   'review.phrases': 'Worth trying next time',
 
+  'mode.label': 'Practise by',
+  'mode.speaking': 'Speaking',
+  'mode.writing': 'Writing',
   'patterns.intro':
     'Pick a sentence pattern. You see a sentence in your language and say it in {language}, five sentences a round. Patterns you make from a sentence of a video are under “Yours”.',
+  'patterns.introWriting':
+    'Pick a sentence pattern. You see a sentence in your language and write it in {language}, five sentences a round. Spelling counts too. Patterns you make from a sentence of a video are under “Yours”.',
   'patterns.practised': 'Practised {n} time | Practised {n} times',
   'patterns.inVideo': 'In the video',
   'patterns.delete': 'Delete the pattern {pattern}',
@@ -154,6 +159,9 @@ export default {
   'drill.keptAfter': ' to practise again.',
   'drill.sayAgain': 'Say it again',
   'drill.sayIn': 'Say it in {language}',
+  'drill.writeIn': 'Write it in {language}',
+  'drill.check': 'Check',
+  'drill.youWrote': 'You wrote:',
   'drill.nextSentence': 'Next sentence',
   'drill.finish': 'Finish',
   'drill.showAnswer': 'Show the answer',

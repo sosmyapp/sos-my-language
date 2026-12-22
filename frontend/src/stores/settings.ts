@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from '../api'
 import { languageName, t } from '../i18n'
-import type { LearningLanguage, Level, LLMSettings, Theme, VoiceStatus } from '../types'
+import type { LearningLanguage, Level, LLMSettings, Mode, Theme, VoiceStatus } from '../types'
 import { useModelsStore } from './models'
 
 /** The languages a learner's own can be: corrections are explained in it, and the pages are shown
@@ -44,6 +44,7 @@ interface Saved {
   feedback_language: string | null
   theme: Theme
   level?: Level | ''
+  mode?: Mode
 }
 
 export const useSettingsStore = defineStore('settings', {
@@ -52,6 +53,8 @@ export const useSettingsStore = defineStore('settings', {
     theme: '' as Theme,
     // The learner's level in the language being practised; '' until they give one.
     level: '' as Level | '',
+    // Whether sentences are practised by saying or by writing them, as chosen last.
+    mode: 'speaking' as Mode,
     error: null as string | null,
     // null until loaded.
     llm: null as LLMSettings | null,
@@ -75,6 +78,7 @@ export const useSettingsStore = defineStore('settings', {
         const saved = await api<Saved>('/settings')
         this.theme = saved.theme
         this.level = saved.level ?? ''
+        this.mode = saved.mode ?? 'speaking'
         if (saved.feedback_language) this.feedbackLanguage = saved.feedback_language
         // First visit: start from the browser's language; the user can change it any time.
         else await this.setFeedbackLanguage(browserLanguage())
@@ -159,6 +163,16 @@ export const useSettingsStore = defineStore('settings', {
         this.level = level
       } catch (e) {
         this.error = t('settings.levelFailed', { error: (e as Error).message })
+      }
+    },
+    /** Practises by speaking or by writing from now on, at once: only remembering it can fail. */
+    async setMode(mode: Mode) {
+      this.error = null
+      this.mode = mode
+      try {
+        await api('/settings', { method: 'PUT', json: { mode } })
+      } catch (e) {
+        this.error = (e as Error).message
       }
     },
     async setFeedbackLanguage(language: string) {

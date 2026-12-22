@@ -137,8 +137,13 @@ const pl: Record<keyof typeof en, string> = {
   'review.next': 'Nad czym popracować',
   'review.phrases': 'Warto spróbować następnym razem',
 
+  'mode.label': 'Sposób ćwiczenia',
+  'mode.speaking': 'Mówienie',
+  'mode.writing': 'Pisanie',
   'patterns.intro':
     'Wybierz wzorzec zdania. W każdej rundzie zobaczysz pięć zdań w swoim języku — każde z nich powiedz w języku: {language}. Wzorce utworzone ze zdań z filmów znajdziesz w kategorii „Twoje”.',
+  'patterns.introWriting':
+    'Wybierz wzorzec zdania. W każdej rundzie zobaczysz pięć zdań w swoim języku — każde z nich napisz w języku: {language}. Liczy się też pisownia. Wzorce utworzone ze zdań z filmów znajdziesz w kategorii „Twoje”.',
   'patterns.practised': 'Ćwiczono {n}×',
   'patterns.inVideo': 'W filmie',
   'patterns.delete': 'Usuń wzorzec: {pattern}',
@@ -160,6 +165,9 @@ const pl: Record<keyof typeof en, string> = {
   'drill.keptAfter': ', żeby poćwiczyć jeszcze raz.',
   'drill.sayAgain': 'Powiedz jeszcze raz',
   'drill.sayIn': 'Powiedz to w języku: {language}',
+  'drill.writeIn': 'Napisz to w języku: {language}',
+  'drill.check': 'Sprawdź',
+  'drill.youWrote': 'Twoje zdanie:',
   'drill.nextSentence': 'Następne zdanie',
   'drill.finish': 'Zakończ',
   'drill.showAnswer': 'Pokaż odpowiedź',

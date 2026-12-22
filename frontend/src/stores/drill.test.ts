@@ -14,6 +14,7 @@ const PATTERN: PatternStatus = {
   last_correct: null,
   last_total: null,
   practiced_at: null,
+  written: { sessions: 0, last_correct: null, last_total: null, practiced_at: null },
   custom: false,
   video: null,
   position: null,
@@ -152,7 +153,7 @@ describe('drill', () => {
     const drill = useDrillStore()
     await drill.start(PATTERN)
     await drill.attempt(AUDIO)
-    expect(backend.sent[`${BASE}/check`]).toEqual({ ...EXERCISES.items[0], said: 'I should have leave.' })
+    expect(backend.sent[`${BASE}/check`]).toEqual({ ...EXERCISES.items[0], said: 'I should have leave.', mode: 'speaking' })
     expect(drill.last).toEqual({ heard: 'I should have leave.', ...WRONG })
     expect(drill.phase).toBe('idle')
   })
@@ -205,7 +206,7 @@ describe('drill', () => {
     await drill.next()
     expect(drill.phase).toBe('done')
     expect(drill.score).toBe(1)
-    expect(backend.sent[`${BASE}/results`]).toEqual({ correct: 1, total: 2 })
+    expect(backend.sent[`${BASE}/results`]).toEqual({ correct: 1, total: 2, mode: 'speaking' })
     // The list shows the new progress without loading again.
     expect(patterns.byId('should-have')?.sessions).toBe(1)
   })
@@ -229,5 +230,50 @@ describe('drill', () => {
     await drill.start(OTHER).catch(() => {})
     await slow
     expect(drill.pattern?.id).toBe('id-like')
+  })
+
+  it('has a written sentence judged as writing, without transcribing anything', async () => {
+    const backend = fakeBackend({ [`${BASE}/check`]: [200, WRONG] })
+    const drill = useDrillStore()
+    await drill.start(PATTERN, 'writing')
+    await drill.write('  I should have leave. ')
+    expect(backend.sent[`${BASE}/check`]).toEqual({ ...EXERCISES.items[0], said: 'I should have leave.', mode: 'writing' })
+    expect(backend.calls).not.toContain('/transcribe')
+    expect(drill.last).toEqual({ heard: 'I should have leave.', ...WRONG })
+    expect(drill.firstTries).toEqual([false, null])
+    expect(drill.phase).toBe('idle')
+  })
+
+  it('does not have an empty text judged', async () => {
+    const backend = fakeBackend({})
+    const drill = useDrillStore()
+    await drill.start(PATTERN, 'writing')
+    await drill.write('   ')
+    expect(backend.calls).not.toContain(`${BASE}/check`)
+    expect(drill.last).toBeNull()
+  })
+
+  it('records a written round as writing', async () => {
+    const backend = fakeBackend({ [`${BASE}/results`]: [200, PATTERN] })
+    const drill = useDrillStore()
+    await drill.start(PATTERN, 'writing')
+    drill.reveal()
+    await drill.next()
+    drill.reveal()
+    await drill.next()
+    expect(backend.sent[`${BASE}/results`]).toEqual({ correct: 0, total: 2, mode: 'writing' })
+  })
+
+  it('is under way from the first try to the end of the round, when the mode has to stay', async () => {
+    fakeBackend({ [`${BASE}/results`]: [200, PATTERN] })
+    const drill = useDrillStore()
+    await drill.start(PATTERN)
+    expect(drill.underWay).toBe(false)
+    drill.reveal()
+    await drill.next()
+    expect(drill.underWay).toBe(true)
+    drill.reveal()
+    await drill.next()
+    expect(drill.underWay).toBe(false)
   })
 })

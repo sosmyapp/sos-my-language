@@ -136,8 +136,13 @@ const uk: Record<keyof typeof en, string> = {
   'review.next': 'Над чим попрацювати',
   'review.phrases': 'Варто спробувати наступного разу',
 
+  'mode.label': 'Спосіб практики',
+  'mode.speaking': 'Усно',
+  'mode.writing': 'Письмово',
   'patterns.intro':
     'Оберіть шаблон речення. Ви бачите речення своєю мовою і кажете його мовою, яку вивчаєте ({language}), — по п’ять речень за раунд. Шаблони, які ви створили з речень відео, зібрано в категорії «Ваші».',
+  'patterns.introWriting':
+    'Оберіть шаблон речення. Ви бачите речення своєю мовою і пишете його мовою, яку вивчаєте ({language}), — по п’ять речень за раунд. Правопис теж враховується. Шаблони, які ви створили з речень відео, зібрано в категорії «Ваші».',
   'patterns.practised': 'Пройдено раундів: {n}',
   'patterns.inVideo': 'У відео',
   'patterns.delete': 'Видалити шаблон «{pattern}»',
@@ -159,6 +164,9 @@ const uk: Record<keyof typeof en, string> = {
   'drill.keptAfter': '», щоб ви могли попрактикувати ще раз.',
   'drill.sayAgain': 'Сказати ще раз',
   'drill.sayIn': 'Сказати ({language})',
+  'drill.writeIn': 'Написати ({language})',
+  'drill.check': 'Перевірити',
+  'drill.youWrote': 'Ви написали:',
   'drill.nextSentence': 'Наступне речення',
   'drill.finish': 'Завершити',
   'drill.showAnswer': 'Показати відповідь',

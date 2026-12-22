@@ -131,8 +131,13 @@ const zhHant: Record<keyof typeof en, string> = {
   'review.next': '接下來要加強的地方',
   'review.phrases': '下次可以試試的說法',
 
+  'mode.label': '練習方式',
+  'mode.speaking': '說',
+  'mode.writing': '寫',
   'patterns.intro':
     '選一個句型。你會看到一句用你的語言寫的句子,再用{language}說出來,每回合五句。用影片裡的句子做成的句型會放在「我的」。',
+  'patterns.introWriting':
+    '選一個句型。你會看到一句用你的語言寫的句子,再用{language}寫出來,每回合五句,拼寫也算在內。用影片裡的句子做成的句型會放在「我的」。',
   'patterns.practised': '已練習 {n} 次',
   'patterns.inVideo': '在影片中看',
   'patterns.delete': '刪除句型「{pattern}」',
@@ -154,6 +159,9 @@ const zhHant: Record<keyof typeof en, string> = {
   'drill.keptAfter': '」,之後可以再練習。',
   'drill.sayAgain': '再說一次',
   'drill.sayIn': '用{language}說',
+  'drill.writeIn': '用{language}寫',
+  'drill.check': '檢查',
+  'drill.youWrote': '你寫的是:',
   'drill.nextSentence': '下一句',
   'drill.finish': '完成',
   'drill.showAnswer': '顯示答案',

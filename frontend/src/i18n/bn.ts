@@ -135,8 +135,13 @@ const bn: Record<keyof typeof en, string> = {
   'review.next': 'এরপর যা নিয়ে কাজ করবেন',
   'review.phrases': 'পরের বার ব্যবহার করে দেখুন',
 
+  'mode.label': 'অনুশীলনের ধরন',
+  'mode.speaking': 'বলা',
+  'mode.writing': 'লেখা',
   'patterns.intro':
     'একটি বাক্যের প্যাটার্ন বেছে নিন। নিজের ভাষায় একটি বাক্য দেখবেন আর সেটি {language} ভাষায় বলবেন; প্রতি রাউন্ডে পাঁচটি বাক্য। ভিডিওর বাক্য থেকে আপনার বানানো প্যাটার্নগুলো “নিজের” ক্যাটাগরিতে থাকে।',
+  'patterns.introWriting':
+    'একটি বাক্যের প্যাটার্ন বেছে নিন। নিজের ভাষায় একটি বাক্য দেখবেন আর সেটি {language} ভাষায় লিখবেন; প্রতি রাউন্ডে পাঁচটি বাক্য। বানানও দেখা হয়। ভিডিওর বাক্য থেকে আপনার বানানো প্যাটার্নগুলো “নিজের” ক্যাটাগরিতে থাকে।',
   'patterns.practised': '{n} বার অনুশীলন করেছেন',
   'patterns.inVideo': 'ভিডিওতে দেখুন',
   'patterns.delete': '{pattern} প্যাটার্নটি মুছুন',
@@ -158,6 +163,9 @@ const bn: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' পাতায় রাখা হলো।',
   'drill.sayAgain': 'আবার বলুন',
   'drill.sayIn': '{language} ভাষায় বলুন',
+  'drill.writeIn': '{language} ভাষায় লিখুন',
+  'drill.check': 'যাচাই করুন',
+  'drill.youWrote': 'আপনি লিখেছেন:',
   'drill.nextSentence': 'পরের বাক্য',
   'drill.finish': 'শেষ করুন',
   'drill.showAnswer': 'উত্তর দেখান',

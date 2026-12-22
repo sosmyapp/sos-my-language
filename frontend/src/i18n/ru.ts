@@ -135,8 +135,13 @@ const ru: Record<keyof typeof en, string> = {
   'review.next': 'Над чем поработать',
   'review.phrases': 'Стоит попробовать в следующий раз',
 
+  'mode.label': 'Способ практики',
+  'mode.speaking': 'Устно',
+  'mode.writing': 'Письменно',
   'patterns.intro':
     'Выберите шаблон предложения. Вы видите предложение на своём языке и переводите его вслух на {language} — по пять предложений за раунд. Шаблоны, которые вы создали из предложений видео, находятся в категории «Свои».',
+  'patterns.introWriting':
+    'Выберите шаблон предложения. Вы видите предложение на своём языке и переводите его письменно на {language} — по пять предложений за раунд. Правописание тоже учитывается. Шаблоны, которые вы создали из предложений видео, находятся в категории «Свои».',
   'patterns.practised': 'Раундов пройдено: {n}',
   'patterns.inVideo': 'В видео',
   'patterns.delete': 'Удалить шаблон {pattern}',
@@ -158,6 +163,9 @@ const ru: Record<keyof typeof en, string> = {
   'drill.keptAfter': '», чтобы потренироваться ещё.',
   'drill.sayAgain': 'Сказать ещё раз',
   'drill.sayIn': 'Перевести вслух на {language}',
+  'drill.writeIn': 'Перевести письменно на {language}',
+  'drill.check': 'Проверить',
+  'drill.youWrote': 'Вы написали:',
   'drill.nextSentence': 'Следующее предложение',
   'drill.finish': 'Закончить',
   'drill.showAnswer': 'Показать ответ',

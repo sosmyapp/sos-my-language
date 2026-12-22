@@ -131,8 +131,13 @@ const zhHans: Record<keyof typeof en, string> = {
   'review.next': '接下来要练的',
   'review.phrases': '下次可以试试的表达',
 
+  'mode.label': '练习方式',
+  'mode.speaking': '说',
+  'mode.writing': '写',
   'patterns.intro':
     '选一个句型。你会看到一句用你的语言写的话，请用{language}把它说出来，每轮五句。用视频里的句子做成的句型在“我的”分类下。',
+  'patterns.introWriting':
+    '选一个句型。你会看到一句用你的语言写的话，请用{language}把它写出来，每轮五句，拼写也算在内。用视频里的句子做成的句型在“我的”分类下。',
   'patterns.practised': '已练习 {n} 次',
   'patterns.inVideo': '在视频中查看',
   'patterns.delete': '删除句型“{pattern}”',
@@ -154,6 +159,9 @@ const zhHans: Record<keyof typeof en, string> = {
   'drill.keptAfter': '，方便以后再练。',
   'drill.sayAgain': '再说一遍',
   'drill.sayIn': '用{language}说',
+  'drill.writeIn': '用{language}写',
+  'drill.check': '检查',
+  'drill.youWrote': '你写的是：',
   'drill.nextSentence': '下一句',
   'drill.finish': '完成',
   'drill.showAnswer': '显示答案',
