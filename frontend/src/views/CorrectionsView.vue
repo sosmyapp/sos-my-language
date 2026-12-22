@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import LookupText from '../components/LookupText.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import MarkedWords from '../components/MarkedWords.vue'
 import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import WritingField from '../components/WritingField.vue'
@@ -11,8 +12,8 @@ import { useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
 import type { SavedCorrection } from '../types'
 
-// Every correction from the saved conversations, pattern practice, and shadowing, to practise by saying the better sentence aloud or,
-// for the expressions, by writing it.
+// Every correction from the saved conversations, pattern practice, and shadowing, to practise by saying the better sentence aloud or by
+// writing it; a sentence of a video is written as it is heard.
 const store = useCorrectionsStore()
 const settings = useSettingsStore()
 const speech = useSpeech()
@@ -43,6 +44,8 @@ async function startWriting(id: string) {
   // Once the answer was seen, it is written from memory: without the hint too.
   if (revealed.delete(id) || store.results[id]?.matched) hinted.delete(id)
   delete store.results[id]
+  const item = store.items.find((c) => c.id === id)
+  if (item?.kind === 'shadowing') speech.speak(item.improved)
   await nextTick()
   field.value?.[0]?.focus()
 }
@@ -75,9 +78,11 @@ const shown = computed(() => store.ofKind.filter((c) => showPracticed.value || s
 const practiced = computed(() => store.ofKind.length - store.remaining)
 // Better expressions from conversations and patterns, apart from sentences of videos not said right after them.
 const TABS = [
-  { kind: 'expression', label: 'corrections.expressions', none: 'corrections.noExpressions' },
-  { kind: 'shadowing', label: 'corrections.shadowing', none: 'corrections.noShadowing' },
+  { kind: 'expression', label: 'corrections.expressions', none: 'corrections.noExpressions', intro: 'corrections.introWriting' },
+  { kind: 'shadowing', label: 'corrections.shadowing', none: 'corrections.noShadowing', intro: 'corrections.introDictation' },
 ] as const
+// In writing, the sentences of videos are for dictation.
+const labelOf = (tab: (typeof TABS)[number]) => (isWriting.value && tab.kind === 'shadowing' ? 'video.dictate' : tab.label)
 const tab = computed(() => TABS.find((tab) => tab.kind === store.kind)!)
 const busy = computed(() => speaking.value !== null || store.checking !== null)
 
@@ -121,11 +126,10 @@ onBeforeUnmount(() => {
   <main class="mx-auto max-w-3xl p-4 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h1 class="text-2xl font-semibold">{{ t('nav.corrections') }}</h1>
-      <!-- The sentences of videos are only said. -->
-      <ModeSwitch :mode="store.mode" :disabled="busy || store.kind === 'shadowing'" />
+      <ModeSwitch :disabled="busy" />
     </div>
     <p class="text-sm text-base-content/70">
-      {{ t(isWriting ? 'corrections.introWriting' : 'corrections.intro') }}
+      {{ t(isWriting ? tab.intro : 'corrections.intro') }}
     </p>
 
     <div v-if="store.loading" class="flex justify-center py-16">
@@ -151,13 +155,13 @@ onBeforeUnmount(() => {
           :class="tab.kind === store.kind ? 'btn-primary' : 'btn-ghost bg-base-100'"
           @click="store.kind = tab.kind"
         >
-          {{ t(tab.label) }}
+          {{ t(labelOf(tab)) }}
           <span v-if="store.left[tab.kind]" class="badge badge-sm">{{ store.left[tab.kind] }}</span>
         </button>
       </div>
 
       <p v-if="store.items.length && !store.ofKind.length" class="mt-4 text-base-content/70">
-        {{ t(tab.none) }}
+        {{ t(isWriting && tab.kind === 'shadowing' ? 'corrections.noDictation' : tab.none) }}
       </p>
 
       <div v-else-if="store.items.length" class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -177,11 +181,14 @@ onBeforeUnmount(() => {
           <div class="card-body gap-2">
             <template v-if="c.kind === 'shadowing'">
               <!-- What was heard is not a wrong sentence, so it is not crossed out. -->
-              <p class="text-lg font-medium"><LookupText :text="c.improved" /></p>
-              <p class="text-sm">
-                <span class="text-base-content/60">{{ t('corrections.heard') }}</span> {{ c.original }}
-              </p>
-              <p class="text-sm text-base-content/70">{{ c.explanation }}</p>
+              <p v-if="!hidden(c)" class="text-lg font-medium"><LookupText :text="c.improved" /></p>
+              <!-- One that was only written was not heard. -->
+              <template v-if="!isWriting && c.original">
+                <p class="text-sm">
+                  <span class="text-base-content/60">{{ t('corrections.heard') }}</span> {{ c.original }}
+                </p>
+                <p class="text-sm text-base-content/70">{{ c.explanation }}</p>
+              </template>
             </template>
             <template v-else>
               <p v-if="c.prompt" class="text-sm text-base-content/70">{{ c.prompt }}</p>
@@ -200,13 +207,15 @@ onBeforeUnmount(() => {
             />
 
             <div class="flex flex-wrap items-center gap-2">
-              <button v-if="!hidden(c)" class="btn btn-sm" @click="speech.speak(c.improved)">{{ t('common.hearIt') }}</button>
+              <button v-if="!hidden(c) || c.kind === 'shadowing'" class="btn btn-sm" @click="speech.speak(c.improved)">{{ t('common.hearIt') }}</button>
               <template v-if="isWriting">
                 <button v-if="writing === c.id" class="btn btn-primary btn-sm" :disabled="busy || !text.trim()" @click="checkWriting(c.id)">
                   {{ t('drill.check') }}
                 </button>
-                <button v-else class="btn btn-primary btn-sm" :disabled="busy" @click="startWriting(c.id)">{{ t('corrections.writeIt') }}</button>
-                <button v-if="hidden(c) && c.explanation && !hinted.has(c.id)" class="btn btn-ghost btn-sm" @click="hinted.add(c.id)">
+                <button v-else class="btn btn-primary btn-sm" :disabled="busy" @click="startWriting(c.id)">
+                  {{ t(c.kind === 'shadowing' ? 'video.dictate' : 'corrections.writeIt') }}
+                </button>
+                <button v-if="hidden(c) && c.kind === 'expression' && c.explanation && !hinted.has(c.id)" class="btn btn-ghost btn-sm" @click="hinted.add(c.id)">
                   {{ t('corrections.showHint') }}
                 </button>
                 <button v-if="hidden(c)" class="btn btn-ghost btn-sm" :disabled="busy" @click="reveal(c.id)">{{ t('drill.showAnswer') }}</button>
@@ -230,7 +239,7 @@ onBeforeUnmount(() => {
                 <button class="btn btn-error btn-xs" @click="remove(c.id)">{{ t('corrections.removeForGood') }}</button>
                 <button class="btn btn-ghost btn-xs" @click="confirming = null">{{ t('common.keep') }}</button>
               </template>
-              <button v-else class="btn btn-ghost btn-xs" :aria-label="t('corrections.removeOne', { sentence: hidden(c) ? c.original : c.improved })" @click="confirming = c.id">
+              <button v-else class="btn btn-ghost btn-xs" :aria-label="t('corrections.removeOne', { sentence: !hidden(c) ? c.improved : c.kind === 'shadowing' ? c.title : c.original })" @click="confirming = c.id">
                 {{ t('corrections.remove') }}
               </button>
             </div>
@@ -240,13 +249,7 @@ onBeforeUnmount(() => {
               <template v-else-if="isWriting">
                 <p>
                   <span class="text-base-content/60">{{ t('drill.youWrote') }}</span>
-                  <template v-for="(piece, i) in store.results[c.id].marked" :key="i">
-                    {{ ' ' }}<span v-if="piece.right">{{ piece.text }}</span
-                    ><mark v-else-if="piece.text" class="bg-transparent font-semibold text-error underline decoration-wavy">{{ piece.text }}</mark
-                    ><span v-else class="badge badge-error badge-soft badge-sm">{{
-                      revealed.has(c.id) ? `+ ${piece.missing}` : t('corrections.gap')
-                    }}</span>
-                  </template>
+                  <MarkedWords :pieces="store.results[c.id].marked ?? []" :named="revealed.has(c.id)" />
                 </p>
                 <!-- There can be another right way to put it, which only the learner can tell from the answer. -->
                 <button v-if="revealed.has(c.id)" class="btn btn-ghost btn-xs mt-1" :disabled="busy" @click="store.countAnyway(c.id)">

@@ -219,6 +219,9 @@ const zhHant: Record<keyof typeof en, string> = {
   'video.showText': '顯示文字',
   'translation.label': '翻譯',
   'translation.hint': '每一句都附上你的語言的翻譯',
+  'video.dictate': '聽寫',
+  'video.dictateHint': '聽完句子,寫下你聽到的內容',
+  'video.dictated': '已聽寫 {n} 次,最佳 {best}%',
   'video.sayAfter': '跟讀',
   'video.sayAfterHint': '先聽句子,再自己說一遍',
   'video.makePattern': '建立句型',
@@ -249,6 +252,8 @@ const zhHant: Record<keyof typeof en, string> = {
   'corrections.shadowing': '跟讀',
   'corrections.noExpressions':
     '還沒有表達。對話和句型練習中訂正的句子會收集在這裡。',
+  'corrections.introDictation': '這裡收集了影片中沒有完全跟讀對或聽寫對的句子。句子先藏起來了:請聽一聽,寫下你聽到的內容。拼寫算在內,大小寫和標點不算。',
+  'corrections.noDictation': '還沒有影片句子。聽寫時寫錯的句子會收集在這裡。',
   'corrections.noShadowing':
     '還沒有影片中的句子。跟讀影片時沒有全部聽清的句子會收集在這裡。',
   'corrections.counts': '待練習 {remaining} 句 · 已說對 {practiced} 句',

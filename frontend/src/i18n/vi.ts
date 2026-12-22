@@ -224,6 +224,9 @@ const vi: Record<keyof typeof en, string> = {
   'video.showText': 'Hiện chữ',
   'translation.label': 'Bản dịch',
   'translation.hint': 'Từng câu bằng ngôn ngữ của bạn',
+  'video.dictate': 'Nghe chép',
+  'video.dictateHint': 'Nghe câu rồi viết lại những gì bạn nghe được',
+  'video.dictated': 'Đã viết {n} lần; cao nhất {best}%',
   'video.sayAfter': 'Nói theo',
   'video.sayAfterHint': 'Nghe câu, rồi tự mình nói lại',
   'video.makePattern': 'Tạo mẫu câu',
@@ -255,6 +258,8 @@ const vi: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Nói theo',
   'corrections.noExpressions':
     'Chưa có cách diễn đạt nào. Các câu đã sửa từ hội thoại và luyện mẫu câu được gom ở đây.',
+  'corrections.introDictation': 'Những câu trong video mà bạn chưa nói theo hoặc chép lại đúng hết. Câu được ẩn đi: hãy nghe và viết những gì bạn nghe được. Chính tả có tính, chữ hoa và dấu câu thì không.',
+  'corrections.noDictation': 'Chưa có câu nào từ video. Những câu bạn chép sai sẽ được giữ ở đây.',
   'corrections.noShadowing':
     'Chưa có câu nào từ video. Câu trong video mà bạn nói theo chưa được nghe trọn vẹn sẽ được giữ ở đây.',
   'corrections.counts': '{remaining} câu cần luyện · {practiced} câu đã nói đúng',

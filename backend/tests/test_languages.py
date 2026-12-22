@@ -534,6 +534,13 @@ def test_a_korean_video_sentence_is_shadowed_whatever_the_spaces(client, korean,
     assert shadowed["accuracy"] == 100
     shadowed = client.post(f"/api/video-lines/{second['id']}/attempts", json={"text": "저는학생"}).json()
     assert [word["heard"] for word in shadowed["words"]] == [True, False]
+    # Nor can spaces be heard in dictation; the letters are checked.
+    dictated = client.post(f"/api/video-lines/{first['id']}/dictations", json={"text": "지금 몇시예요"}).json()
+    assert (dictated["matched"], dictated["accuracy"]) == (True, 100)
+    dictated = client.post(f"/api/video-lines/{first['id']}/dictations", json={"text": "지금 몇시에요"}).json()
+    assert [(piece["text"], piece["right"]) for piece in dictated["marked"]] == [("지금", True), ("몇시에요", False)]
+    dictated = client.post(f"/api/video-lines/{first['id']}/dictations", json={"text": "몇시예요"}).json()
+    assert [(piece["text"], piece["missing"]) for piece in dictated["marked"]] == [("", "지금"), ("몇시예요", "")]
 
 
 class FakeSupertonic:

@@ -12,7 +12,7 @@ from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from html import unescape
 
-from .corrections import Heard, _words
+from .corrections import Heard, Piece, _words, dictated
 from .db import current_language, get_connection
 from .languages import LEVELS
 from .llm import LLMError, complete, parse_json_reply
@@ -74,6 +74,9 @@ class SavedLine(Line):
     # How often it was shadowed, and the best score so far (0-100); None before the first try.
     shadowed: int = 0
     best: int | None = None
+    # The same for writing it down as heard.
+    written: int = 0
+    best_written: int | None = None
 
 
 class Said(BaseModel):
@@ -94,6 +97,22 @@ class Shadowed(BaseModel):
     words: list[ShadowedWord]
     shadowed: int
     best: int
+
+
+class Dictation(BaseModel):
+    text: str = Field(min_length=1, pattern=r"\S", description="What the learner wrote down.")
+
+
+class Dictated(BaseModel):
+    """How one try at writing a sentence down as heard went."""
+
+    matched: bool
+    # The share of the sentence that is right, 0-100.
+    accuracy: int
+    # The words written, when they are not all right.
+    marked: list[Piece]
+    written: int
+    best_written: int
 
 
 class Hit(BaseModel):
@@ -465,7 +484,7 @@ def _load(conn: sqlite3.Connection, where: str, value: object) -> Video | None:
     if found is None:
         return None
     rows = conn.execute(
-        "SELECT id, start, end, text, shadowed, best FROM video_lines WHERE video = ? ORDER BY position",
+        "SELECT id, start, end, text, shadowed, best, written, best_written FROM video_lines WHERE video = ? ORDER BY position",
         (found["id"],),
     ).fetchall()
     return Video(**dict(found), lines=[SavedLine(**dict(row)) for row in rows])
@@ -662,3 +681,39 @@ def shadow(line: int, body: Said) -> Shadowed:
                 (found["target"], line, found["title"], body.text, found["text"], _not_heard(words, _words(body.text))),
             )
     return Shadowed(accuracy=accuracy, words=words, shadowed=found["shadowed"] + 1, best=best)
+
+
+@router.post("/video-lines/{line}/dictations", response_model=Dictated)
+def dictate(line: int, body: Dictation) -> Dictated:
+    """Compare what the learner wrote down with the sentence they heard: its spelling, not what
+    cannot be heard."""
+    with get_connection() as conn:
+        found = conn.execute(
+            "SELECT l.text, l.written, l.best_written, v.title, v.target"
+            " FROM video_lines l JOIN videos v ON v.id = l.video WHERE l.id = ?",
+            (line,),
+        ).fetchone()
+        if found is None:
+            raise HTTPException(status_code=404, detail="Sentence not found")
+        accuracy, marked = dictated(body.text, found["text"])
+        best = max(accuracy, found["best_written"] or 0)
+        conn.execute("UPDATE video_lines SET written = written + 1, best_written = ? WHERE id = ?", (best, line))
+        if accuracy < 100:
+            # Kept with the corrections, to be written again; what was said of it stays.
+            conn.execute(
+                """
+                INSERT INTO shadowing_mistakes (target, line, title, said, improved, explanation)
+                VALUES (?, ?, ?, '', ?, '')
+                ON CONFLICT (line) DO UPDATE SET
+                    title = excluded.title, improved = excluded.improved, written = 0,
+                    created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                """,
+                (found["target"], line, found["title"], found["text"]),
+            )
+    return Dictated(
+        matched=accuracy == 100,
+        accuracy=accuracy,
+        marked=[] if accuracy == 100 else marked,
+        written=found["written"] + 1,
+        best_written=best,
+    )

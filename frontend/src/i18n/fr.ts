@@ -226,6 +226,9 @@ const fr: Record<keyof typeof en, string> = {
   'video.showText': 'Afficher le texte',
   'translation.label': 'Traduction',
   'translation.hint': 'Chaque phrase dans votre langue',
+  'video.dictate': 'Dictée',
+  'video.dictateHint': 'Écoutez la phrase, puis écrivez ce que vous avez entendu',
+  'video.dictated': 'Écrite {n} fois ; meilleur score : {best} %',
   'video.sayAfter': 'Répéter la phrase',
   'video.sayAfterHint': 'Écoutez la phrase, puis dites-la à votre tour',
   'video.makePattern': 'Créer une structure',
@@ -257,6 +260,8 @@ const fr: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'Répéter la phrase',
   'corrections.noExpressions':
     'Pas encore d’expressions. Les phrases améliorées de vos conversations et de l’entraînement aux structures sont réunies ici.',
+  'corrections.introDictation': 'Les phrases de vidéos que vous n’avez pas répétées ou écrites entièrement. La phrase est cachée : écoutez-la et écrivez ce que vous entendez. L’orthographe compte, pas les majuscules ni la ponctuation.',
+  'corrections.noDictation': 'Aucune phrase de vidéo pour l’instant. Les phrases mal écrites en dictée sont conservées ici.',
   'corrections.noShadowing':
     'Pas encore de phrases de vidéos. Une phrase de vidéo qui n’a pas été entendue en entier quand vous l’avez répétée est gardée ici.',
   'corrections.counts': '{remaining} à travailler · {practiced} bien dites',

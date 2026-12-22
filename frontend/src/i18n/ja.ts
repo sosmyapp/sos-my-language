@@ -224,6 +224,9 @@ const ja: Record<keyof typeof en, string> = {
   'video.showText': '文字を表示',
   'translation.label': '翻訳',
   'translation.hint': '各文を自分の言語で表示',
+  'video.dictate': '書き取り',
+  'video.dictateHint': '文を聞いて、聞こえたとおりに書いてみましょう',
+  'video.dictated': '{n}回書きました · 最高 {best}%',
   'video.sayAfter': 'あとについて言う',
   'video.sayAfterHint': '文を聞いてから、自分で言ってみましょう',
   'video.makePattern': 'パターンを作る',
@@ -255,6 +258,8 @@ const ja: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'あとについて言う',
   'corrections.noExpressions':
     'まだ表現はありません。会話とパターン練習で直された文がここに集まります。',
+  'corrections.introDictation': '動画のあとについて言うときや書き取りで、全部は正しくできなかった文がここに集まります。文は隠れています。聞いて、聞こえたとおりに書いてみましょう。つづりは見ますが、大文字・小文字と句読点は見ません。',
+  'corrections.noDictation': '動画の文はまだありません。書き取りで間違えた文がここに集まります。',
   'corrections.noShadowing':
     'まだ動画の文はありません。動画のあとについて言ったとき、すべて聞き取れなかった文がここに集まります。',
   'corrections.counts': '練習する文 {remaining}件 · 正しく言えた文 {practiced}件',

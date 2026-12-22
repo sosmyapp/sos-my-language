@@ -169,14 +169,12 @@ describe('corrections in writing', () => {
     useSettingsStore().mode = 'writing'
     const store = useCorrectionsStore()
     await store.load()
-    // Said right once, but not written yet; the sentences of videos are only said.
-    expect(store.left).toEqual({ expression: 2, shadowing: 0 })
+    // Said right once, but not written yet.
+    expect(store.left).toEqual({ expression: 2, shadowing: 1 })
     await store.write('p2', ' I went to the beach. ')
     expect(backend.sent['/corrections/p2/attempts']).toEqual({ text: 'I went to the beach.', mode: 'writing' })
     expect(store.items[1]).toMatchObject({ practiced: 1, written: 1 })
     expect(store.remaining).toBe(1)
-    store.kind = 'shadowing'
-    expect(store.mode).toBe('speaking')
   })
 
   it('shows which words are not right, and lets the learner count another right answer', async () => {

@@ -91,3 +91,23 @@ def test_corrections_from_before_writing_have_not_been_written():
     init_db()
     with get_connection() as conn:
         assert [tuple(row) for row in conn.execute("SELECT practiced, written FROM shadowing_mistakes")] == [(3, 0)]
+
+
+def test_sentences_of_videos_from_before_dictation_have_not_been_written():
+    with get_connection() as conn:
+        conn.executescript(
+            """
+            DROP TABLE video_lines;
+            CREATE TABLE video_lines (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, video INTEGER NOT NULL, position INTEGER NOT NULL,
+                start REAL NOT NULL, end REAL NOT NULL, text TEXT NOT NULL,
+                shadowed INTEGER NOT NULL DEFAULT 0, best INTEGER
+            );
+            INSERT INTO video_lines (video, position, start, end, text, shadowed, best) VALUES (1, 0, 0, 1, 'One.', 2, 80);
+            """
+        )
+    init_db()
+    init_db()
+    with get_connection() as conn:
+        rows = conn.execute("SELECT shadowed, best, written, best_written FROM video_lines")
+        assert [tuple(row) for row in rows] == [(2, 80, 0, None)]

@@ -224,6 +224,9 @@ const th: Record<keyof typeof en, string> = {
   'video.showText': 'แสดงข้อความ',
   'translation.label': 'คำแปล',
   'translation.hint': 'คำแปลของแต่ละประโยคในภาษาของคุณ',
+  'video.dictate': 'เขียนตามคำบอก',
+  'video.dictateHint': 'ฟังประโยคแล้วเขียนตามที่ได้ยิน',
+  'video.dictated': 'เขียนแล้ว {n} ครั้ง · ดีที่สุด {best}%',
   'video.sayAfter': 'พูดตาม',
   'video.sayAfterHint': 'ฟังประโยค แล้วพูดตามด้วยตัวเอง',
   'video.makePattern': 'สร้างรูปประโยค',
@@ -255,6 +258,8 @@ const th: Record<keyof typeof en, string> = {
   'corrections.shadowing': 'พูดตาม',
   'corrections.noExpressions':
     'ยังไม่มีสำนวน ประโยคที่แก้แล้วจากการสนทนาและการฝึกรูปประโยคจะรวมอยู่ที่นี่',
+  'corrections.introDictation': 'รวมประโยคจากวิดีโอที่ยังพูดตามหรือเขียนตามได้ไม่ครบ ประโยคซ่อนอยู่ ฟังแล้วเขียนตามที่ได้ยิน ตรวจการสะกด แต่ไม่ตรวจตัวพิมพ์ใหญ่เล็กและเครื่องหมายวรรคตอน',
+  'corrections.noDictation': 'ยังไม่มีประโยคจากวิดีโอ ประโยคที่เขียนตามคำบอกผิดจะเก็บไว้ที่นี่',
   'corrections.noShadowing':
     'ยังไม่มีประโยคจากวิดีโอ ประโยคในวิดีโอที่พูดตามแล้วฟังได้ไม่ครบจะเก็บไว้ที่นี่',
   'corrections.counts': 'ต้องฝึก {remaining} · พูดถูกแล้ว {practiced}',

@@ -14,7 +14,7 @@ const RESULT = {
   shadowed: 2,
   best: 100,
 }
-const line = (): SavedVideoLine => ({ id: 11, start: 1, end: 2, text: 'Truth be told.', shadowed: 1, best: 100 })
+const line = (): SavedVideoLine => ({ id: 11, start: 1, end: 2, text: 'Truth be told.', shadowed: 1, best: 100, written: 0, best_written: null })
 
 function fakeBackend(replies: Record<string, [number, unknown]>) {
   const sent: Record<string, unknown> = {}

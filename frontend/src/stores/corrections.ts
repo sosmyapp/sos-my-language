@@ -63,14 +63,11 @@ export const useCorrectionsStore = defineStore('corrections', {
     kind: 'expression' as CorrectionKind,
   }),
   getters: {
-    /** Expressions are said or written, as the learner chose; the sentences of videos are said. */
-    modeOf: () => (kind: CorrectionKind): Mode => (kind === 'shadowing' ? 'speaking' : useSettingsStore().mode),
-    mode(): Mode {
-      return this.modeOf(this.kind)
-    },
+    /** Whether they are practised by saying or by writing them, as the learner chose. */
+    mode: (): Mode => useSettingsStore().mode,
     /** How often the better sentence was said right, or in writing: written right. */
     times() {
-      return (c: SavedCorrection): number => (this.modeOf(c.kind) === 'writing' ? c.written : c.practiced)
+      return (c: SavedCorrection): number => (this.mode === 'writing' ? c.written : c.practiced)
     },
     /** The corrections of the tab shown. */
     ofKind: (state) => state.items.filter((c) => c.kind === state.kind),
@@ -103,7 +100,7 @@ export const useCorrectionsStore = defineStore('corrections', {
 
     async check(id: string, heard: string, said: string) {
       const item = this.items.find((c) => c.id === id)
-      const mode = item ? this.modeOf(item.kind) : this.mode
+      const mode = this.mode
       const checked = await api<Checked>(`/corrections/${id}/attempts`, { method: 'POST', json: { text: said, mode } })
       this.results[id] = { heard, matched: checked.matched, missing: checked.missing }
       if (mode === 'writing') this.results[id].marked = checked.marked
