@@ -90,6 +90,8 @@ export interface SavedConversation {
   started_at: string
   /** Whether the learner speaks or writes in it. */
   mode: Mode
+  /** The CEFR level it is held at; null for one held slightly above the learner. */
+  level: Level | null
   messages: SavedMessage[]
   /** Written when the conversation is wrapped up; null until then. */
   review: Review | null

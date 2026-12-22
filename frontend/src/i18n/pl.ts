@@ -283,6 +283,7 @@ const pl: Record<keyof typeof en, string> = {
   'history.corrections': 'Poprawki: {n}',
   'history.delete': 'Usuń rozmowę: {title}',
   'history.back': '‹ Historia',
+  'history.continue': 'Kontynuuj tę rozmowę',
   'history.again': 'Przećwicz ten temat jeszcze raz',
   'history.summarize': 'Podsumuj tę rozmowę',
   'history.cannotOpen': 'Nie udało się otworzyć tej rozmowy.',

@@ -281,6 +281,7 @@ const id: Record<keyof typeof en, string> = {
   'history.corrections': '{n} koreksi',
   'history.delete': 'Hapus percakapan {title}',
   'history.back': '‹ Riwayat',
+  'history.continue': 'Lanjutkan percakapan ini',
   'history.again': 'Latih topik ini lagi',
   'history.summarize': 'Ringkas percakapan ini',
   'history.cannotOpen': 'Percakapan ini tidak bisa dibuka.',

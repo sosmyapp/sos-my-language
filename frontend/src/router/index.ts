@@ -23,6 +23,12 @@ export default createRouter({
     { path: '/words', name: 'words', component: WordsView },
     { path: '/history', name: 'history', component: HistoryView },
     { path: '/history/:id(\\d+)', name: 'conversation', component: ConversationView, props: idProp },
+    {
+      path: '/history/:id(\\d+)/continue',
+      name: 'continue',
+      component: PracticeView,
+      props: (route) => ({ conversation: Number(route.params.id) }),
+    },
     { path: '/patterns', name: 'patterns', component: PatternsView },
     { path: '/patterns/:id', name: 'pattern', component: PatternDrillView, props: true },
     { path: '/videos', name: 'videos', component: VideosView },

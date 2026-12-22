@@ -77,13 +77,18 @@ onBeforeUnmount(() => speech.stop())
           <h1 class="text-2xl font-semibold">{{ tc(conversation.title) }}</h1>
           <p class="text-sm text-base-content/70"><ModeMark :mode="conversation.mode" /> {{ startedOn(conversation.started_at) }} · {{ tc(conversation.situation) }}</p>
         </div>
-        <RouterLink
-          v-if="conversation.topic_id !== null"
-          class="btn btn-primary btn-sm"
-          :to="{ name: 'practice', params: { id: conversation.topic_id } }"
-        >
-          {{ t('history.again') }}
-        </RouterLink>
+        <div class="flex flex-wrap gap-2">
+          <RouterLink class="btn btn-primary btn-sm" :to="{ name: 'continue', params: { id: conversation.id } }">
+            {{ t('history.continue') }}
+          </RouterLink>
+          <RouterLink
+            v-if="conversation.topic_id !== null"
+            class="btn btn-sm"
+            :to="{ name: 'practice', params: { id: conversation.topic_id } }"
+          >
+            {{ t('history.again') }}
+          </RouterLink>
+        </div>
       </header>
 
       <details v-if="conversation.background" class="collapse-arrow collapse mt-3 border border-base-300 bg-base-100">

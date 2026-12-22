@@ -281,6 +281,7 @@ const hi: Record<keyof typeof en, string> = {
   'history.corrections': '{n} सुधार',
   'history.delete': 'बातचीत {title} मिटाएं',
   'history.back': '‹ इतिहास',
+  'history.continue': 'यह बातचीत जारी रखें',
   'history.again': 'इस टॉपिक का फिर अभ्यास करें',
   'history.summarize': 'इस बातचीत का सारांश बनाएं',
   'history.cannotOpen': 'यह बातचीत खोली नहीं जा सकी।',

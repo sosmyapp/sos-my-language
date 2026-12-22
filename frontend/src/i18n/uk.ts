@@ -282,6 +282,7 @@ const uk: Record<keyof typeof en, string> = {
   'history.corrections': 'Виправлень: {n}',
   'history.delete': 'Видалити розмову «{title}»',
   'history.back': '‹ Історія',
+  'history.continue': 'Продовжити цю розмову',
   'history.again': 'Попрактикувати цю тему ще раз',
   'history.summarize': 'Підсумувати цю розмову',
   'history.cannotOpen': 'Не вдалося відкрити цю розмову.',

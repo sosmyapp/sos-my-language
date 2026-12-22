@@ -273,6 +273,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'history.corrections': '{n} 則訂正',
   'history.delete': '刪除對話「{title}」',
   'history.back': '‹ 紀錄',
+  'history.continue': '繼續這段對話',
   'history.again': '再練習一次這個主題',
   'history.summarize': '為這段對話寫摘要',
   'history.cannotOpen': '無法開啟這段對話。',

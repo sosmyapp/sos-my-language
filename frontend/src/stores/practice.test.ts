@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ExamTask, Topic } from '../types'
+import type { ExamTask, SavedConversation, Topic } from '../types'
 import { usePracticeStore } from './practice'
 
 const TOPIC: Topic = { id: 1, title: 'Small talk', situation: 'A relaxed chat.', opener: 'How has your week been?', custom: false, category: 'Everyday', background: null, levels: [], tasks: {} }
@@ -289,5 +289,70 @@ describe('practice', () => {
     store.begin(TOPIC)
     expect(store.underWay).toBe(false)
     expect(store.mode).toBe('speaking')
+  })
+
+  const SAVED: SavedConversation = {
+    id: 7,
+    language: 'en',
+    topic_id: 1,
+    title: 'Small talk',
+    situation: 'A relaxed chat.',
+    started_at: '2026-12-20T10:00:00Z',
+    mode: 'writing',
+    level: null,
+    background: null,
+    review: null,
+    messages: [
+      { role: 'tutor', text: 'How has your week been?', correction: null, delivery: null },
+      { role: 'learner', text: 'I go to the beach.', correction: CORRECTION, delivery: null },
+      { role: 'tutor', text: 'Nice! Who with?', correction: null, delivery: null },
+    ],
+  }
+
+  it('goes on with a saved conversation, in the mode it was held in', async () => {
+    const backend = fakeBackend({ '/conversations/7/reply': [200, { reply: 'Great!', correction: null }] })
+    const store = usePracticeStore()
+    store.resume(SAVED, TOPIC)
+    expect(store.messages.map((m) => m.text)).toEqual(['How has your week been?', 'I go to the beach.', 'Nice! Who with?'])
+    expect(store.messages[1].correction).toEqual(CORRECTION)
+    expect([store.mode, store.underWay, store.canWrapUp]).toEqual(['writing', true, true])
+    expect(await store.write('With my friend.')).toBe('Great!')
+    // The lines go into the same conversation: no other is started.
+    expect(backend.calls).toEqual(['/conversations/7/messages', '/conversations/7/reply'])
+  })
+
+  it('shows the summary of a saved conversation until more is said', async () => {
+    fakeBackend({ '/conversations/7/reply': [200, { reply: 'Great!', correction: null }] })
+    const store = usePracticeStore()
+    store.resume({ ...SAVED, review: REVIEW }, TOPIC)
+    expect(store.review).toEqual(REVIEW)
+    expect(store.canWrapUp).toBe(false)
+    await store.write('With my friend.')
+    expect(store.review).toBeNull()
+    expect(store.canWrapUp).toBe(true)
+  })
+
+  it('asks for the reply that a saved conversation is still missing', async () => {
+    const backend = fakeBackend({ '/conversations/7/reply': [200, { reply: 'Nice!', correction: null }] })
+    const store = usePracticeStore()
+    store.resume({ ...SAVED, messages: SAVED.messages.slice(0, 2) }, TOPIC)
+    expect(store.awaitingReply).toBe(true)
+    expect(await store.requestReply()).toBe('Nice!')
+    expect(backend.calls).toEqual(['/conversations/7/reply'])
+  })
+
+  it('goes on with a conversation whose topic has been removed', async () => {
+    fakeBackend({ '/conversations/7/reply': [200, { reply: 'Great!', correction: null }] })
+    const store = usePracticeStore()
+    store.resume({ ...SAVED, topic_id: null, background: 'A summary.' }, null)
+    expect(store.topic).toMatchObject({ title: 'Small talk', situation: 'A relaxed chat.', background: 'A summary.' })
+    expect(await store.write('With my friend.')).toBe('Great!')
+  })
+
+  it('shows the card of a task of the exam again, at the level the conversation is held at', () => {
+    const store = usePracticeStore()
+    store.resume({ ...SAVED, level: 'B1' }, EXAM_TOPIC)
+    expect(store.level).toBe('B1')
+    expect(store.card).toEqual({ kind: 'points', lines: ['Ideas', 'a gym'] })
   })
 })

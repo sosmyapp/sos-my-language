@@ -281,6 +281,7 @@ const ru: Record<keyof typeof en, string> = {
   'history.corrections': 'Исправлений: {n}',
   'history.delete': 'Удалить разговор {title}',
   'history.back': '‹ История',
+  'history.continue': 'Продолжить этот разговор',
   'history.again': 'Потренировать эту тему ещё раз',
   'history.summarize': 'Подвести итог разговора',
   'history.cannotOpen': 'Не удалось открыть этот разговор.',

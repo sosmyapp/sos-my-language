@@ -281,6 +281,7 @@ const tr: Record<keyof typeof en, string> = {
   'history.corrections': '{n} düzeltme',
   'history.delete': '{title} sohbetini sil',
   'history.back': '‹ Geçmiş',
+  'history.continue': 'Bu sohbete devam et',
   'history.again': 'Bu konuyu tekrar çalış',
   'history.summarize': 'Bu sohbeti özetle',
   'history.cannotOpen': 'Bu sohbet açılamadı.',

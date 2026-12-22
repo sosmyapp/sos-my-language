@@ -15,10 +15,11 @@ import { useSpeech } from '../composables/useSpeech'
 import { percent, useModelsStore } from '../stores/models'
 import { usePracticeStore } from '../stores/practice'
 import { duration } from '../stores/topics'
-import type { Topic } from '../types'
+import type { SavedConversation, Topic } from '../types'
 import { t, tc } from '../i18n'
 
-const props = defineProps<{ id: number }>()
+// A new conversation on a topic, by the topic's id, or a saved one to go on with, by its own.
+const props = defineProps<{ id?: number; conversation?: number }>()
 
 const CARD_HEADINGS = { scene: 'exam.scene', data: 'exam.data', text: 'exam.text', points: 'exam.points' } as const
 
@@ -48,6 +49,10 @@ watch(
     if (now === 'transcribing') void models.check()
   },
 )
+// What the store holds is what this page is for, not what an earlier page left there.
+const ready = computed(() =>
+  props.conversation === undefined ? store.topic?.id === props.id : store.conversationId === props.conversation,
+)
 const latestTutor = computed(() => store.messages.map((m) => m.role).lastIndexOf('tutor'))
 
 // In writing the line is there to read; it is read aloud only on request.
@@ -70,6 +75,18 @@ function begin(topic: Topic) {
   error.value = ''
   text.value = ''
   hear(store.messages[0].text)
+}
+
+/** Goes on with a saved conversation where it was left. */
+async function resume(id: number) {
+  const saved = await api<SavedConversation>(`/conversations/${id}`)
+  // It goes on in the language it was held in.
+  await settings.practise(saved.language)
+  const topic = saved.topic_id === null ? null : (await api<Topic[]>('/topics')).find((t) => t.id === saved.topic_id)
+  recorder.release()
+  speech.stop()
+  store.resume(saved, topic ?? null)
+  if (!store.awaitingReply) hear(store.messages[latestTutor.value].text)
 }
 
 async function startSpeaking() {
@@ -114,14 +131,20 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    const topic = (await api<Topic[]>('/topics')).find((t) => t.id === props.id)
-    if (topic) begin(topic)
-    else error.value = t('practice.notFound')
+    if (props.conversation !== undefined) await resume(props.conversation)
+    else {
+      const topic = (await api<Topic[]>('/topics')).find((t) => t.id === props.id)
+      if (topic) begin(topic)
+      else error.value = t('practice.notFound')
+    }
   } catch (e) {
     error.value = (e as Error).message
   } finally {
     loading.value = false
   }
+  // A saved conversation is shown from its end, where it goes on.
+  await nextTick()
+  if (store.underWay) bottom.value?.scrollIntoView?.({ block: 'end' })
 }
 
 watch(
@@ -143,7 +166,7 @@ watch(
     hear(store.messages[0].text)
   },
 )
-watch(() => props.id, load)
+watch(() => [props.id, props.conversation], load)
 onMounted(load)
 onBeforeUnmount(() => {
   speech.stop()
@@ -154,15 +177,16 @@ onBeforeUnmount(() => {
 <template>
   <main class="mx-auto max-w-3xl p-4 sm:p-6">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <RouterLink class="link text-sm" :to="{ name: 'home' }">{{ t('practice.allTopics') }}</RouterLink>
-      <ModeSwitch :disabled="store.underWay || busy || recorder.recording.value" />
+      <RouterLink v-if="conversation !== undefined" class="link text-sm" :to="{ name: 'history' }">{{ t('history.back') }}</RouterLink>
+      <RouterLink v-else class="link text-sm" :to="{ name: 'home' }">{{ t('practice.allTopics') }}</RouterLink>
+      <ModeSwitch :mode="store.mode" :disabled="store.underWay || busy || recorder.recording.value" />
     </div>
 
     <div v-if="loading" class="flex justify-center py-16">
       <MorseSignal animated />
     </div>
 
-    <template v-else-if="store.topic && store.topic.id === id">
+    <template v-else-if="ready && store.topic">
       <header class="mt-2 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 class="text-2xl font-semibold">
@@ -174,7 +198,12 @@ onBeforeUnmount(() => {
           </p>
           <p class="text-sm text-base-content/70">{{ tc(store.topic.situation) }}</p>
         </div>
-        <button class="btn btn-ghost btn-sm" :disabled="busy || recorder.recording.value" @click="begin(store.topic)">
+        <button
+          v-if="conversation === undefined"
+          class="btn btn-ghost btn-sm"
+          :disabled="busy || recorder.recording.value"
+          @click="begin(store.topic)"
+        >
           {{ t('practice.startOver') }}
         </button>
       </header>

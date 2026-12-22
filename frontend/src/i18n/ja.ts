@@ -279,6 +279,7 @@ const ja: Record<keyof typeof en, string> = {
   'history.corrections': '添削 {n}件',
   'history.delete': '会話「{title}」を削除',
   'history.back': '‹ 履歴',
+  'history.continue': 'この会話を続ける',
   'history.again': 'このトピックをもう一度練習',
   'history.summarize': 'この会話をまとめる',
   'history.cannotOpen': 'この会話を開けませんでした。',

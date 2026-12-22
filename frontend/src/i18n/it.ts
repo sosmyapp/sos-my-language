@@ -281,6 +281,7 @@ const it: Record<keyof typeof en, string> = {
   'history.corrections': '{n} correzione | {n} correzioni',
   'history.delete': 'Elimina la conversazione {title}',
   'history.back': '‹ Cronologia',
+  'history.continue': 'Continua questa conversazione',
   'history.again': 'Esercitati di nuovo su questo argomento',
   'history.summarize': 'Riepiloga questa conversazione',
   'history.cannotOpen': 'Non è stato possibile aprire questa conversazione.',
