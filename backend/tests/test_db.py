@@ -4,7 +4,7 @@ import sqlite3
 
 import pytest
 
-from app.db import get_connection
+from app.db import get_connection, init_db
 
 
 def test_a_connection_is_closed_when_its_block_ends():
@@ -24,3 +24,28 @@ def test_changes_are_saved_when_the_block_ends_and_dropped_when_it_fails():
         raise RuntimeError("Something went wrong.")
     with get_connection() as conn:
         assert [row["key"] for row in conn.execute("SELECT key FROM settings WHERE value = '1'")] == ["kept"]
+
+
+def test_progress_from_before_writing_is_kept_as_speaking():
+    with get_connection() as conn:
+        conn.executescript(
+            """
+            DROP TABLE pattern_progress;
+            CREATE TABLE pattern_progress (
+                target TEXT NOT NULL, pattern_id TEXT NOT NULL, sessions INTEGER NOT NULL DEFAULT 0,
+                last_correct INTEGER, last_total INTEGER, practiced_at TEXT, PRIMARY KEY (target, pattern_id)
+            );
+            INSERT INTO pattern_progress VALUES ('en', 'should-have', 2, 4, 5, '2026-12-01T10:00:00Z');
+            """
+        )
+    # Starting twice changes nothing more.
+    init_db()
+    init_db()
+    with get_connection() as conn:
+        rows = [dict(row) for row in conn.execute("SELECT * FROM pattern_progress")]
+    assert rows == [
+        {
+            "target": "en", "pattern_id": "should-have", "mode": "speaking", "sessions": 2,
+            "last_correct": 4, "last_total": 5, "practiced_at": "2026-12-01T10:00:00Z",
+        }
+    ]

@@ -134,8 +134,13 @@ const th: Record<keyof typeof en, string> = {
   'review.next': 'สิ่งที่ควรฝึกต่อ',
   'review.phrases': 'สำนวนน่าลองใช้ครั้งหน้า',
 
+  'mode.label': 'วิธีฝึก',
+  'mode.speaking': 'พูด',
+  'mode.writing': 'เขียน',
   'patterns.intro':
     'เลือกรูปประโยค คุณจะเห็นประโยคในภาษาของคุณแล้วพูดเป็น{language} รอบละห้าประโยค รูปประโยคที่คุณสร้างจากประโยคในวิดีโออยู่ในหมวด “ของคุณ”',
+  'patterns.introWriting':
+    'เลือกรูปประโยค คุณจะเห็นประโยคในภาษาของคุณแล้วเขียนเป็น{language} รอบละห้าประโยค โดยตรวจการสะกดด้วย รูปประโยคที่คุณสร้างจากประโยคในวิดีโออยู่ในหมวด “ของคุณ”',
   'patterns.practised': 'ฝึกแล้ว {n} ครั้ง',
   'patterns.inVideo': 'ดูในวิดีโอ',
   'patterns.delete': 'ลบรูปประโยค {pattern}',
@@ -157,6 +162,9 @@ const th: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' ให้ฝึกอีกครั้งแล้ว',
   'drill.sayAgain': 'พูดอีกครั้ง',
   'drill.sayIn': 'พูดเป็น{language}',
+  'drill.writeIn': 'เขียนเป็น{language}',
+  'drill.check': 'ตรวจ',
+  'drill.youWrote': 'คุณเขียนว่า:',
   'drill.nextSentence': 'ประโยคถัดไป',
   'drill.finish': 'เสร็จสิ้น',
   'drill.showAnswer': 'ดูคำตอบ',

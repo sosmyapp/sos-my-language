@@ -1,9 +1,10 @@
-"""Sentence patterns, practised by saying a sentence shown in the learner's language in the
-language being practised."""
+"""Sentence patterns, practised by saying or writing a sentence shown in the learner's language in
+the language being practised."""
 
 from dataclasses import asdict
 
 import sqlite3
+import unicodedata
 
 from .conversation import alike
 from .corrections import _words, keep_mistake
@@ -11,7 +12,7 @@ from .db import current_language, get_connection
 from .languages import LEVELS, Pattern
 from .llm import LLMError, complete, parse_json_reply
 from .own_language import in_own_language
-from .settings import feedback_language
+from .settings import Mode, feedback_language
 from .web import APIRouter, BaseModel, Field, HTTPException, model_validator, Response
 
 router = APIRouter(prefix="/api")
@@ -28,6 +29,16 @@ def _built_in() -> dict[str, Pattern]:
     return {pattern.id: pattern for pattern in current_language().patterns}
 
 
+class Progress(BaseModel):
+    """How the learner has done on a pattern in one mode."""
+
+    # Finished rounds, and the score of the last one.
+    sessions: int = 0
+    last_correct: int | None = None
+    last_total: int | None = None
+    practiced_at: str | None = None
+
+
 class PatternStatus(BaseModel):
     """A pattern and how the learner has done on it."""
 
@@ -36,11 +47,13 @@ class PatternStatus(BaseModel):
     pattern: str
     use: str
     example: str
-    # Finished rounds, and the score of the last one.
+    # Finished rounds of speaking, and the score of the last one.
     sessions: int = 0
     last_correct: int | None = None
     last_total: int | None = None
     practiced_at: str | None = None
+    # The same for the rounds of writing.
+    written: Progress
     # Made by the learner from a sentence of a video, and where that sentence is, while the
     # video is still saved.
     custom: bool = False
@@ -72,7 +85,8 @@ class Exercises(BaseModel):
 class Attempt(BaseModel):
     prompt: str = Field(min_length=1)
     answer: str = Field(min_length=1)
-    said: str = Field(min_length=1, description="What the learner said, as transcribed.")
+    said: str = Field(min_length=1, description="What the learner said, as transcribed, or wrote.")
+    mode: Mode = "speaking"
 
 
 class Verdict(BaseModel):
@@ -84,6 +98,7 @@ class Verdict(BaseModel):
 class Result(BaseModel):
     correct: int = Field(ge=0)
     total: int = Field(ge=1, le=50)
+    mode: Mode = "speaking"
 
     @model_validator(mode="after")
     def not_more_than_all(self) -> "Result":
@@ -124,32 +139,55 @@ SAME_LANGUAGE_CUE = (
 )
 
 CHECK_PROMPT = """\
-You are a teacher of {target} checking one sentence of a speaking drill. The learner, whose own
+You are a teacher of {target} checking one sentence of a {mode} drill. The learner, whose own
 language is {language}, practises this sentence pattern:
 
 Pattern: {pattern}
 Used for: {use}
 Level: {level}
 
-You get the sentence the learner was shown, a model answer, and what the learner said. The
-learner spoke; you see a speech-recognition transcript, so ignore punctuation, capitalization,
-and spelling, and do not count an obvious recognition error (a word that makes no sense where
-a similar-sounding word would) as a mistake.
+You get the sentence the learner was shown, a model answer, and what the learner {said}. {evidence}
 
-correct: true when what the learner said means what the shown sentence means, uses the
-pattern, and has no mistake in grammar or word choice that a fluent speaker would notice. It
+correct: true when what the learner {said} means what the shown sentence means, uses the
+pattern, and has no mistake in {mistakes} that a fluent speaker would notice. It
 does not have to match the model answer: other words and a different order are fine.
-improved: the sentence as it should be said, in {target}. Stay as close to the learner's own
-words as a correct sentence allows; when it was correct, repeat what the learner said. When
-the learner said something that means something else than the shown sentence, give the model
+improved: the sentence as it should be {done}, in {target}. Stay as close to the learner's own
+words as a correct sentence allows; when it was correct, repeat what the learner {said}. When
+the learner {said} something that means something else than the shown sentence, give the model
 answer instead.
-explanation: when it was not correct, one or two sentences on what to change and why, talking
-about what to say, not how to write it; when the meaning was different, say so first. When it
+explanation: when it was not correct, one or two sentences on what to change and why{about}; when the meaning was different, say so first. When it
 was correct, null. Write it in {language}, the learner's own language, whatever language the
 sentence is in; {target} words may be quoted inside it. {only_quoted}
 
 Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
+
+# What the check is told about each mode: of speech there is only a transcript, whose spelling is
+# not the learner's; of writing every letter is.
+CHECKED = {
+    "speaking": {
+        "said": "said",
+        "done": "said",
+        "evidence": """The
+learner spoke; you see a speech-recognition transcript, so ignore punctuation, capitalization,
+and spelling, and do not count an obvious recognition error (a word that makes no sense where
+a similar-sounding word would) as a mistake.""",
+        "mistakes": "grammar or word choice",
+        "about": ", talking\nabout what to say, not how to write it",
+    },
+    "writing": {
+        "said": "wrote",
+        "done": "written",
+        "evidence": """The
+learner typed it, so how it is written counts too: spelling, accents and other marks on
+letters, capital letters, spaces between words, and punctuation, as the standard spelling of
+the language asks for them. Accept every standard spelling of a word, and punctuation that is
+a matter of style. A missing mark at the very end of the sentence alone does not make it
+wrong; only add it in "improved".""",
+        "mistakes": "grammar, word choice, or spelling",
+        "about": "",
+    },
+}
 
 
 PATTERN_PROMPT = """\
@@ -203,8 +241,22 @@ def _for_prompt(pattern: Pattern) -> dict:
     return {**asdict(pattern), "level": level}
 
 
+def _progress(conn: sqlite3.Connection) -> dict[str, dict]:
+    """The learner's progress on each pattern practised, by its id, as the fields of its status."""
+    rows = conn.execute(
+        "SELECT pattern_id, mode, sessions, last_correct, last_total, practiced_at FROM pattern_progress"
+        " WHERE target = ?",
+        (current_language().code,),
+    )
+    progress: dict[str, dict] = {}
+    for row in rows:
+        done = {key: row[key] for key in Progress().model_dump()}
+        progress.setdefault(row["pattern_id"], {}).update({"written": done} if row["mode"] == "writing" else done)
+    return progress
+
+
 def _status(pattern: Pattern, progress: dict | None) -> PatternStatus:
-    return PatternStatus(**asdict(pattern), **(progress or {}))
+    return PatternStatus(**asdict(pattern), **{"written": Progress(), **(progress or {})})
 
 
 @router.get("/patterns", response_model=list[PatternStatus])
@@ -213,12 +265,8 @@ def list_patterns() -> list[PatternStatus]:
     progress on it."""
     language = current_language()
     with get_connection() as conn:
-        rows = conn.execute(
-            "SELECT pattern_id, sessions, last_correct, last_total, practiced_at FROM pattern_progress WHERE target = ?",
-            (language.code,),
-        ).fetchall()
+        progress = _progress(conn)
         own = [_own(row) for row in conn.execute(f"{OWN_SQL} WHERE o.target = ? ORDER BY o.id", (language.code,))]
-    progress = {row["pattern_id"]: {key: row[key] for key in row.keys() if key != "pattern_id"} for row in rows}
     return [_status(pattern, progress.get(pattern.id)) for pattern in language.patterns] + [
         _status(pattern, {**(progress.get(pattern.id) or {}), **extra}) for pattern, extra in own
     ]
@@ -284,12 +332,7 @@ def delete_pattern(pattern_id: str) -> Response:
 def _saved(conn: sqlite3.Connection, pattern_id: str) -> PatternStatus:
     """A pattern with the learner's progress on it."""
     pattern, extra = _find(conn, pattern_id)
-    row = conn.execute(
-        "SELECT sessions, last_correct, last_total, practiced_at FROM pattern_progress"
-        " WHERE target = ? AND pattern_id = ?",
-        (current_language().code, pattern_id),
-    ).fetchone()
-    return _status(pattern, {**(dict(row) if row else {}), **extra})
+    return _status(pattern, {**_progress(conn).get(pattern_id, {}), **extra})
 
 
 @router.post("/patterns/{pattern_id}/exercises", response_model=Exercises)
@@ -315,22 +358,34 @@ def write_exercises(pattern_id: str) -> Exercises:
     return written
 
 
+def _written_alike(text: str, answer: str) -> bool:
+    """Whether a sentence is written as the answer is, letter by letter; only its last mark may be missing."""
+    text, answer = (" ".join(unicodedata.normalize("NFC", s).replace("’", "'").split()) for s in (text, answer))
+    return text in (answer, answer.rstrip(".!?。"))
+
+
 @router.post("/patterns/{pattern_id}/check", response_model=Verdict)
 def check(pattern_id: str, body: Attempt) -> Verdict:
-    """Judge what the learner said for one sentence of a round."""
+    """Judge what the learner said or wrote for one sentence of a round."""
     pattern = _pattern(pattern_id)
-    if alike(_words(body.said), _words(body.answer)):
-        # The model answer itself, as heard: nothing to judge.
+    if body.mode == "writing":
+        same = _written_alike(body.said, body.answer)
+    else:
+        same = alike(_words(body.said), _words(body.answer))
+    if same:
+        # The model answer itself, as heard or as written: nothing to judge.
         return Verdict(correct=True, improved=body.answer)
     target, language = current_language(), feedback_language()
     system = CHECK_PROMPT.format(
         **_for_prompt(pattern),
+        **CHECKED[body.mode],
+        mode=body.mode,
         target=target.name,
         language=language,
         only_quoted=target.only_quoted(language),
         schema=Verdict.model_json_schema(),
     )
-    user = f"Shown to the learner: {body.prompt}\nModel answer: {body.answer}\nThe learner said: {body.said}"
+    user = f"Shown to the learner: {body.prompt}\nModel answer: {body.answer}\nThe learner {CHECKED[body.mode]['said']}: {body.said}"
     try:
         reply = complete(
             system, user, max_tokens=2000, response_format={"type": "json_object"}, reasoning_effort="low"
@@ -355,12 +410,12 @@ def save_result(pattern_id: str, body: Result) -> PatternStatus:
     with get_connection() as conn:
         conn.execute(
             """
-            INSERT INTO pattern_progress (target, pattern_id, sessions, last_correct, last_total, practiced_at)
-            VALUES (?, ?, 1, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
-            ON CONFLICT (target, pattern_id) DO UPDATE SET
+            INSERT INTO pattern_progress (target, pattern_id, mode, sessions, last_correct, last_total, practiced_at)
+            VALUES (?, ?, ?, 1, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+            ON CONFLICT (target, pattern_id, mode) DO UPDATE SET
                 sessions = sessions + 1, last_correct = excluded.last_correct,
                 last_total = excluded.last_total, practiced_at = excluded.practiced_at
             """,
-            (current_language().code, pattern_id, body.correct, body.total),
+            (current_language().code, pattern_id, body.mode, body.correct, body.total),
         )
         return _saved(conn, pattern_id)

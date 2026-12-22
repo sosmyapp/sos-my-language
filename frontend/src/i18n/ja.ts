@@ -133,8 +133,13 @@ const ja: Record<keyof typeof en, string> = {
   'review.next': '次に取り組むこと',
   'review.phrases': '次に使ってみたい表現',
 
+  'mode.label': '練習方法',
+  'mode.speaking': '話す',
+  'mode.writing': '書く',
   'patterns.intro':
     '文のパターンを選びましょう。自分の言語の文を見て、{language}で言います。1ラウンドは5文です。動画の文から作ったパターンは「自作」にあります。',
+  'patterns.introWriting':
+    '文のパターンを選びましょう。自分の言語の文を見て、{language}で書きます。1ラウンドは5文で、つづりも確認します。動画の文から作ったパターンは「自作」にあります。',
   'patterns.practised': '{n}回練習',
   'patterns.inVideo': '動画で見る',
   'patterns.delete': 'パターン「{pattern}」を削除',
@@ -156,6 +161,9 @@ const ja: Record<keyof typeof en, string> = {
   'drill.keptAfter': 'に入れておきました。',
   'drill.sayAgain': 'もう一度言う',
   'drill.sayIn': '{language}で言う',
+  'drill.writeIn': '{language}で書く',
+  'drill.check': '確認',
+  'drill.youWrote': '書いた文:',
   'drill.nextSentence': '次の文',
   'drill.finish': '終了',
   'drill.showAnswer': '答えを見る',

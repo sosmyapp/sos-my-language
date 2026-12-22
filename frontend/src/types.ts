@@ -135,19 +135,27 @@ export interface SavedCorrection {
   practiced_at: string | null
 }
 
-/** A sentence pattern and how the learner has done on it. */
-export interface PatternStatus {
+/** How sentences are practised: said aloud, or written. */
+export type Mode = 'speaking' | 'writing'
+
+/** How the learner has done on a pattern in one mode: the finished rounds, and the score of the last one. */
+export interface Progress {
+  sessions: number
+  last_correct: number | null
+  last_total: number | null
+  practiced_at: string | null
+}
+
+/** A sentence pattern and how the learner has done on it, by speaking and by writing. */
+export interface PatternStatus extends Progress {
   id: string
   /** CEFR level, A1 to C2. */
   level: string
   pattern: string
   use: string
   example: string
-  /** Finished rounds, and the score of the last one. */
-  sessions: number
-  last_correct: number | null
-  last_total: number | null
-  practiced_at: string | null
+  /** The progress of its own is that of speaking; this is that of writing. */
+  written: Progress
   /** Made by the learner from a sentence of a video; its level is "Yours". */
   custom: boolean
   /** Where that sentence is, while the video is still saved. */

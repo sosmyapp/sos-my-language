@@ -133,8 +133,13 @@ const vi: Record<keyof typeof en, string> = {
   'review.next': 'Cần luyện thêm',
   'review.phrases': 'Nên thử dùng lần sau',
 
+  'mode.label': 'Cách luyện',
+  'mode.speaking': 'Nói',
+  'mode.writing': 'Viết',
   'patterns.intro':
     'Chọn một mẫu câu. Bạn xem một câu bằng ngôn ngữ của mình rồi nói câu đó bằng {language}, mỗi vòng năm câu. Các mẫu câu bạn tạo từ câu trong video nằm ở mục “Của bạn”.',
+  'patterns.introWriting':
+    'Chọn một mẫu câu. Bạn xem một câu bằng ngôn ngữ của mình rồi viết câu đó bằng {language}, mỗi vòng năm câu. Chính tả cũng được tính. Các mẫu câu bạn tạo từ câu trong video nằm ở mục “Của bạn”.',
   'patterns.practised': 'Đã luyện {n} lần',
   'patterns.inVideo': 'Xem trong video',
   'patterns.delete': 'Xóa mẫu câu {pattern}',
@@ -156,6 +161,9 @@ const vi: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' để bạn luyện lại.',
   'drill.sayAgain': 'Nói lại',
   'drill.sayIn': 'Nói bằng {language}',
+  'drill.writeIn': 'Viết bằng {language}',
+  'drill.check': 'Kiểm tra',
+  'drill.youWrote': 'Bạn đã viết:',
   'drill.nextSentence': 'Câu tiếp theo',
   'drill.finish': 'Kết thúc',
   'drill.showAnswer': 'Xem đáp án',

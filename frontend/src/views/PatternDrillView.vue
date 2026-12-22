@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useSpeech } from '../composables/useSpeech'
@@ -10,7 +11,7 @@ import { t, tc } from '../i18n'
 
 const settings = useSettingsStore()
 
-// One round of a sentence pattern: each sentence is shown in the learner's language and said in the language practised.
+// One round of a sentence pattern: each sentence is shown in the learner's language and said or written in the language practised.
 const props = defineProps<{ id: string }>()
 
 const patterns = usePatternsStore()
@@ -21,13 +22,16 @@ const recorder = useRecorder()
 const error = ref('') // Problems of this page: the microphone.
 const pattern = computed(() => patterns.byId(props.id))
 const busy = computed(() => drill.phase === 'transcribing' || drill.phase === 'checking')
+const text = ref('') // What the learner is writing.
+const field = ref<HTMLTextAreaElement | null>(null)
+const nextButton = ref<HTMLButtonElement | null>(null)
 
 async function begin() {
   speech.stop()
   recorder.release()
   error.value = ''
   await patterns.ensureLoaded()
-  if (pattern.value) await drill.start(pattern.value)
+  if (pattern.value) await drill.start(pattern.value, settings.mode)
 }
 
 async function startSpeaking() {
@@ -50,12 +54,43 @@ async function stopSpeaking() {
   await drill.attempt(audio)
 }
 
+async function checkWriting() {
+  if (busy.value) return
+  speech.stop()
+  await drill.write(text.value)
+  await nextTick()
+  // Right: Enter goes on. Otherwise the sentence is there to be put right.
+  if (drill.last?.correct) nextButton.value?.focus()
+}
+
+// Enter has the sentence checked, unless it only finishes a syllable or a word being composed
+// (Korean, Japanese, Chinese); Safari tells that by the key code alone.
+function enter(event: KeyboardEvent) {
+  if (event.isComposing || event.keyCode === 229) return
+  event.preventDefault()
+  if (!event.repeat) void checkWriting()
+}
+
 function next() {
   speech.stop()
   void drill.next()
 }
 
 watch(() => props.id, begin)
+// The switch works until the first sentence is tried, and again once the round is over.
+watch(
+  () => settings.mode,
+  (mode) => (drill.mode = mode),
+)
+// Each sentence starts with an empty field, ready to be written in.
+watch(
+  () => [drill.current, drill.mode],
+  async () => {
+    text.value = ''
+    await nextTick()
+    field.value?.focus()
+  },
+)
 onMounted(begin)
 onBeforeUnmount(() => {
   speech.stop()
@@ -65,7 +100,10 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="mx-auto max-w-3xl p-4 sm:p-6">
-    <RouterLink class="link text-sm" :to="{ name: 'patterns' }">{{ t('drill.allPatterns') }}</RouterLink>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <RouterLink class="link text-sm" :to="{ name: 'patterns' }">{{ t('drill.allPatterns') }}</RouterLink>
+      <ModeSwitch :disabled="drill.underWay || recorder.recording.value" />
+    </div>
 
     <div v-if="patterns.loading" class="flex justify-center py-16">
       <MorseSignal animated />
@@ -103,6 +141,24 @@ onBeforeUnmount(() => {
           <p class="text-sm text-base-content/60">{{ t('drill.progress', { n: drill.index + 1, total: drill.items.length }) }}</p>
           <p class="text-xl font-medium">{{ drill.current.prompt }}</p>
 
+          <textarea
+            v-if="drill.mode === 'writing'"
+            ref="field"
+            v-model="text"
+            class="textarea w-full text-base"
+            rows="2"
+            maxlength="500"
+            :lang="settings.learning?.locale"
+            :aria-label="t('drill.writeIn', { language: settings.learningName })"
+            :placeholder="t('drill.writeIn', { language: settings.learningName })"
+            :readonly="busy"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            @keydown.enter="enter"
+          ></textarea>
+
           <div v-if="busy" class="flex items-center gap-2 text-sm text-base-content/60">
             <MorseSignal animated />
             {{ drill.phase === 'transcribing' ? t('common.listening') : t('drill.checking') }}
@@ -111,7 +167,7 @@ onBeforeUnmount(() => {
           <div v-else-if="drill.last" class="rounded-box bg-base-200 p-3 text-sm" aria-live="polite">
             <p v-if="drill.last.correct" class="font-medium text-success">{{ t('drill.right') }}</p>
             <p v-else-if="drill.last.heard" class="font-medium text-primary">{{ t('drill.notQuite') }}</p>
-            <p v-if="drill.last.heard"><span class="text-base-content/60">{{ t('common.youSaid') }}</span> {{ drill.last.heard }}</p>
+            <p v-if="drill.last.heard"><span class="text-base-content/60">{{ t(drill.mode === 'writing' ? 'drill.youWrote' : 'common.youSaid') }}</span> {{ drill.last.heard }}</p>
             <p class="mt-1 flex flex-wrap items-center gap-2">
               <span class="text-base font-medium text-success">{{ drill.last.improved }}</span>
               <button class="btn btn-xs" @click="speech.speak(drill.last.improved)">{{ t('common.hearIt') }}</button>
@@ -129,10 +185,19 @@ onBeforeUnmount(() => {
               {{ t('common.stop') }}
             </button>
             <template v-else>
-              <button class="btn" :class="drill.last ? '' : 'btn-primary'" :disabled="busy" @click="startSpeaking">
+              <button
+                v-if="drill.mode === 'writing'"
+                class="btn"
+                :class="drill.last ? '' : 'btn-primary'"
+                :disabled="busy || !text.trim()"
+                @click="checkWriting"
+              >
+                {{ t('drill.check') }}
+              </button>
+              <button v-else class="btn" :class="drill.last ? '' : 'btn-primary'" :disabled="busy" @click="startSpeaking">
                 {{ drill.last ? t('drill.sayAgain') : t('drill.sayIn', { language: settings.learningName }) }}
               </button>
-              <button v-if="drill.last" class="btn btn-primary" :disabled="busy" @click="next">
+              <button v-if="drill.last" ref="nextButton" class="btn btn-primary" :disabled="busy" @click="next">
                 {{ drill.index + 1 < drill.items.length ? t('drill.nextSentence') : t('drill.finish') }}
               </button>
               <button v-else class="btn btn-ghost" :disabled="busy" @click="drill.reveal()">{{ t('drill.showAnswer') }}</button>

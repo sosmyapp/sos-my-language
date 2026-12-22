@@ -135,8 +135,13 @@ const fr: Record<keyof typeof en, string> = {
   'review.next': 'À travailler',
   'review.phrases': 'À essayer la prochaine fois',
 
+  'mode.label': 'S’entraîner à',
+  'mode.speaking': 'Parler',
+  'mode.writing': 'Écrire',
   'patterns.intro':
     'Choisissez une structure de phrase. Une phrase s’affiche dans votre langue et vous la dites en {language}, cinq phrases par série. Les structures créées à partir d’une phrase de vidéo se trouvent dans « Les vôtres ».',
+  'patterns.introWriting':
+    'Choisissez une structure de phrase. Une phrase s’affiche dans votre langue et vous l’écrivez en {language}, cinq phrases par série. L’orthographe compte aussi. Les structures créées à partir d’une phrase de vidéo se trouvent dans « Les vôtres ».',
   'patterns.practised': 'Travaillée {n} fois',
   'patterns.inVideo': 'Dans la vidéo',
   'patterns.delete': 'Supprimer la structure {pattern}',
@@ -158,6 +163,9 @@ const fr: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' pour la retravailler.',
   'drill.sayAgain': 'Redire',
   'drill.sayIn': 'Dites-le en {language}',
+  'drill.writeIn': 'Écrivez-le en {language}',
+  'drill.check': 'Vérifier',
+  'drill.youWrote': 'Vous avez écrit :',
   'drill.nextSentence': 'Phrase suivante',
   'drill.finish': 'Terminer',
   'drill.showAnswer': 'Afficher la réponse',

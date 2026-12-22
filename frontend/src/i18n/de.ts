@@ -137,8 +137,13 @@ const de: Record<keyof typeof en, string> = {
   'review.next': 'Daran kannst du arbeiten',
   'review.phrases': 'Zum Ausprobieren beim nächsten Mal',
 
+  'mode.label': 'Üben durch',
+  'mode.speaking': 'Sprechen',
+  'mode.writing': 'Schreiben',
   'patterns.intro':
     'Wähle ein Satzmuster. Du siehst einen Satz in deiner Sprache und sagst ihn auf {language} – fünf Sätze pro Runde. Muster, die du aus einem Satz eines Videos erstellst, findest du unter „Eigene“.',
+  'patterns.introWriting':
+    'Wähle ein Satzmuster. Du siehst einen Satz in deiner Sprache und schreibst ihn auf {language} – fünf Sätze pro Runde. Auch die Rechtschreibung zählt. Muster, die du aus einem Satz eines Videos erstellst, findest du unter „Eigene“.',
   'patterns.practised': '{n}-mal geübt',
   'patterns.inVideo': 'Im Video',
   'patterns.delete': 'Muster {pattern} löschen',
@@ -160,6 +165,9 @@ const de: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' abgelegt.',
   'drill.sayAgain': 'Noch einmal sagen',
   'drill.sayIn': 'Sag es auf {language}',
+  'drill.writeIn': 'Schreib es auf {language}',
+  'drill.check': 'Prüfen',
+  'drill.youWrote': 'Du hast geschrieben:',
   'drill.nextSentence': 'Nächster Satz',
   'drill.finish': 'Beenden',
   'drill.showAnswer': 'Lösung anzeigen',

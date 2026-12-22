@@ -135,8 +135,13 @@ const id: Record<keyof typeof en, string> = {
   'review.next': 'Yang perlu dilatih',
   'review.phrases': 'Layak dicoba lain kali',
 
+  'mode.label': 'Cara berlatih',
+  'mode.speaking': 'Berbicara',
+  'mode.writing': 'Menulis',
   'patterns.intro':
     'Pilih pola kalimat. Kamu melihat kalimat dalam bahasamu, lalu mengucapkannya dalam {language}; satu ronde berisi lima kalimat. Pola yang kamu buat dari kalimat di video ada di “Milikmu”.',
+  'patterns.introWriting':
+    'Pilih pola kalimat. Kamu melihat kalimat dalam bahasamu, lalu menuliskannya dalam {language}; satu ronde berisi lima kalimat. Ejaan juga dinilai. Pola yang kamu buat dari kalimat di video ada di “Milikmu”.',
   'patterns.practised': 'Dilatih {n} kali',
   'patterns.inVideo': 'Di video',
   'patterns.delete': 'Hapus pola {pattern}',
@@ -158,6 +163,9 @@ const id: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' untuk dilatih lagi.',
   'drill.sayAgain': 'Ucapkan lagi',
   'drill.sayIn': 'Ucapkan dalam {language}',
+  'drill.writeIn': 'Tulis dalam {language}',
+  'drill.check': 'Periksa',
+  'drill.youWrote': 'Tulisanmu:',
   'drill.nextSentence': 'Kalimat berikutnya',
   'drill.finish': 'Selesai',
   'drill.showAnswer': 'Tampilkan jawaban',

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import { usePatternsStore } from '../stores/patterns'
 import { useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
+import type { PatternStatus } from '../types'
 
 const settings = useSettingsStore()
 
@@ -11,6 +13,14 @@ const settings = useSettingsStore()
 const store = usePatternsStore()
 // The own pattern whose "Delete" was pressed once; deleting takes a second press.
 const confirming = ref<string | null>(null)
+
+/** The last rounds of a pattern to show: that of speaking and that of writing, as far as there are any. */
+function rounds(p: PatternStatus) {
+  return [
+    { icon: '🎤', name: t('mode.speaking'), done: p },
+    { icon: '✏️', name: t('mode.writing'), done: p.written },
+  ].filter((round) => round.done.sessions)
+}
 
 async function remove(id: string) {
   await store.remove(id)
@@ -22,9 +32,12 @@ onMounted(() => store.load())
 
 <template>
   <main class="mx-auto max-w-3xl p-4 sm:p-6">
-    <h1 class="text-2xl font-semibold">{{ t('nav.patterns') }}</h1>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-2xl font-semibold">{{ t('nav.patterns') }}</h1>
+      <ModeSwitch />
+    </div>
     <p class="text-sm text-base-content/70">
-      {{ t('patterns.intro', { language: settings.learningName }) }}
+      {{ t(settings.mode === 'writing' ? 'patterns.introWriting' : 'patterns.intro', { language: settings.learningName }) }}
     </p>
 
     <div v-if="store.loading" class="flex justify-center py-16">
@@ -57,12 +70,14 @@ onMounted(() => store.load())
                 <p v-if="p.custom" class="mt-1 text-sm italic text-base-content/60">“{{ p.example }}”</p>
               </div>
               <span
-                v-if="p.sessions"
+                v-for="round in rounds(p)"
+                :key="round.icon"
                 class="badge badge-soft whitespace-nowrap"
-                :class="p.last_correct === p.last_total ? 'badge-success' : 'badge-neutral'"
-                :title="t('patterns.practised', { n: p.sessions })"
+                :class="round.done.last_correct === round.done.last_total ? 'badge-success' : 'badge-neutral'"
+                :title="`${round.name} · ${t('patterns.practised', { n: round.done.sessions })}`"
               >
-                {{ p.last_correct }}/{{ p.last_total }}
+                <span aria-hidden="true">{{ round.icon }}</span><span class="sr-only">{{ round.name }}</span>
+                {{ round.done.last_correct }}/{{ round.done.last_total }}
               </span>
               <span aria-hidden="true" class="text-2xl text-primary">›</span>
             </RouterLink>

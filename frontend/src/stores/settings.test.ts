@@ -281,3 +281,28 @@ describe('level', () => {
     expect(store.error).toBe('Could not save your level: disk full')
   })
 })
+
+describe('mode', () => {
+  it('starts from the mode chosen last and saves another', async () => {
+    const sent: unknown[] = []
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'PUT') sent.push(JSON.parse(init.body as string))
+      return new Response(JSON.stringify({ feedback_language: 'Korean', theme: '', mode: 'writing' }), { status: 200 })
+    })
+    const store = useSettingsStore()
+    expect(store.mode).toBe('speaking')
+    await store.load()
+    expect(store.mode).toBe('writing')
+    await store.setMode('speaking')
+    expect(store.mode).toBe('speaking')
+    expect(sent).toEqual([{ mode: 'speaking' }])
+  })
+
+  it('is changed for now even when it cannot be saved, and says so', async () => {
+    fakeBackend('Korean', 'ko-KR', true)
+    const store = useSettingsStore()
+    await store.setMode('writing')
+    expect(store.mode).toBe('writing')
+    expect(store.error).toContain('disk full')
+  })
+})

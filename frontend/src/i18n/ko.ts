@@ -131,8 +131,13 @@ const ko: Record<keyof typeof en, string> = {
   'review.next': '다음에 연습할 점',
   'review.phrases': '다음에 써 볼 표현',
 
+  'mode.label': '연습 방법',
+  'mode.speaking': '말하기',
+  'mode.writing': '쓰기',
   'patterns.intro':
     '문장 패턴을 고르세요. 내 언어로 된 문장을 보고 {language}로 말합니다. 한 판에 다섯 문장입니다. 영상의 문장으로 만든 패턴은 “내 것”에 있습니다.',
+  'patterns.introWriting':
+    '문장 패턴을 고르세요. 내 언어로 된 문장을 보고 {language}로 씁니다. 한 판에 다섯 문장이고, 철자도 봅니다. 영상의 문장으로 만든 패턴은 “내 것”에 있습니다.',
   'patterns.practised': '{n}번 연습함',
   'patterns.inVideo': '영상에서 보기',
   'patterns.delete': '패턴 {pattern} 삭제',
@@ -154,6 +159,9 @@ const ko: Record<keyof typeof en, string> = {
   'drill.keptAfter': '에 넣어 두었습니다.',
   'drill.sayAgain': '다시 말하기',
   'drill.sayIn': '{language}로 말하기',
+  'drill.writeIn': '{language}로 쓰기',
+  'drill.check': '확인',
+  'drill.youWrote': '내가 쓴 문장:',
   'drill.nextSentence': '다음 문장',
   'drill.finish': '끝내기',
   'drill.showAnswer': '정답 보기',

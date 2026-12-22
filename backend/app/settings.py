@@ -11,6 +11,9 @@ from .web import APIRouter, BaseModel, Field, HTTPException
 
 router = APIRouter(prefix="/api")
 
+# How sentences are practised: said aloud, or written.
+Mode = Literal["speaking", "writing"]
+
 
 class Settings(BaseModel):
     # Language corrections are explained in, as an English name (e.g. "Korean").
@@ -21,6 +24,8 @@ class Settings(BaseModel):
     # The learner's CEFR level in the language being learned, kept for each language; empty
     # while they have not given one.
     level: Literal["", "A1", "A2", "B1", "B2", "C1", "C2"] = ""
+    # The mode chosen last, on any page that offers both.
+    mode: Mode = "speaking"
 
 
 def _get(key: str) -> str | None:
@@ -46,7 +51,12 @@ def feedback_language() -> str:
 
 @router.get("/settings", response_model=Settings)
 def get_settings() -> Settings:
-    return Settings(feedback_language=_get("feedback_language"), theme=_get("theme") or "", level=learner_level())
+    return Settings(
+        feedback_language=_get("feedback_language"),
+        theme=_get("theme") or "",
+        level=learner_level(),
+        mode=_get("mode") or "speaking",
+    )
 
 
 @router.put("/settings", response_model=Settings)

@@ -135,8 +135,13 @@ const tr: Record<keyof typeof en, string> = {
   'review.next': 'Üzerinde çalışılacaklar',
   'review.phrases': 'Bir dahaki sefere denemeye değer',
 
+  'mode.label': 'Alıştırma türü',
+  'mode.speaking': 'Konuşma',
+  'mode.writing': 'Yazma',
   'patterns.intro':
     'Bir cümle kalıbı seç. Kendi dilinde bir cümle görür, onu {language} söylersin; her turda beş cümle var. Bir videonun cümlesinden oluşturduğun kalıplar “Seninkiler” altında.',
+  'patterns.introWriting':
+    'Bir cümle kalıbı seç. Kendi dilinde bir cümle görür, onu {language} yazarsın; her turda beş cümle var. Yazım da değerlendirilir. Bir videonun cümlesinden oluşturduğun kalıplar “Seninkiler” altında.',
   'patterns.practised': '{n} kez çalışıldı',
   'patterns.inVideo': 'Videoda gör',
   'patterns.delete': '{pattern} kalıbını sil',
@@ -158,6 +163,9 @@ const tr: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' sayfasına eklendi.',
   'drill.sayAgain': 'Tekrar söyle',
   'drill.sayIn': 'Şimdi {language} söyle',
+  'drill.writeIn': 'Şimdi {language} yaz',
+  'drill.check': 'Kontrol et',
+  'drill.youWrote': 'Yazdığın:',
   'drill.nextSentence': 'Sonraki cümle',
   'drill.finish': 'Bitir',
   'drill.showAnswer': 'Cevabı göster',

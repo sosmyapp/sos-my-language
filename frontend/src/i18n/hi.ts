@@ -135,8 +135,13 @@ const hi: Record<keyof typeof en, string> = {
   'review.next': 'आगे किस पर काम करें',
   'review.phrases': 'अगली बार आज़माने लायक',
 
+  'mode.label': 'अभ्यास का तरीका',
+  'mode.speaking': 'बोलना',
+  'mode.writing': 'लिखना',
   'patterns.intro':
     'कोई वाक्य पैटर्न चुनें। आपको अपनी भाषा में एक वाक्य दिखेगा, जिसे आपको {language} में बोलना है; हर राउंड में पांच वाक्य होते हैं। वीडियो के किसी वाक्य से बनाए गए पैटर्न “आपके बनाए” में मिलेंगे।',
+  'patterns.introWriting':
+    'कोई वाक्य पैटर्न चुनें। आपको अपनी भाषा में एक वाक्य दिखेगा, जिसे आपको {language} में लिखना है; हर राउंड में पांच वाक्य होते हैं। वर्तनी भी देखी जाती है। वीडियो के किसी वाक्य से बनाए गए पैटर्न “आपके बनाए” में मिलेंगे।',
   'patterns.practised': '{n} बार अभ्यास किया',
   'patterns.inVideo': 'वीडियो में देखें',
   'patterns.delete': 'पैटर्न {pattern} मिटाएं',
@@ -158,6 +163,9 @@ const hi: Record<keyof typeof en, string> = {
   'drill.keptAfter': ' में रख दिया गया है।',
   'drill.sayAgain': 'फिर से बोलें',
   'drill.sayIn': '{language} में बोलें',
+  'drill.writeIn': '{language} में लिखें',
+  'drill.check': 'जांचें',
+  'drill.youWrote': 'आपने लिखा:',
   'drill.nextSentence': 'अगला वाक्य',
   'drill.finish': 'खत्म करें',
   'drill.showAnswer': 'जवाब दिखाएं',
