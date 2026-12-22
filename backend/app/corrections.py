@@ -1,5 +1,6 @@
 """Corrections from saved conversations, practised by saying the better sentence aloud or writing it."""
 
+import re
 from difflib import SequenceMatcher
 from typing import Literal
 
@@ -13,13 +14,13 @@ router = APIRouter(prefix="/api")
 
 class SavedCorrection(BaseModel):
     """A sentence to practise again: a correction made in a saved conversation, a sentence got
-    wrong in pattern practice, or one of a video not said right after it. It also says how often
+    wrong in pattern practice, or one of a video not said or written right after it. It also says how often
     it was practised since."""
 
     # "m" and the id of the learner's line it was made on, or "p" or "s" and the id of the mistake.
     id: str
     # "expression" for a better way of saying something (a conversation's correction or a pattern
-    # mistake), to be learned; "shadowing" for a sentence of a video not said right after it.
+    # mistake), to be learned; "shadowing" for a sentence of a video not said right after it, or not written right as heard.
     kind: Literal["expression", "shadowing"]
     # Where it comes from: one of the three is set, or none for a sentence of a video since
     # deleted. `title` is the conversation's title, the pattern's formula, or the video's title.
@@ -31,6 +32,7 @@ class SavedCorrection(BaseModel):
     title: str
     # For a pattern mistake: the sentence that was to be said in the language practised.
     prompt: str | None = None
+    # What was said; empty for a sentence of a video that was only written.
     original: str
     improved: str
     explanation: str
@@ -129,6 +131,58 @@ def _marked(text: str, answer: str) -> list[Piece]:
     return pieces
 
 
+# What parts words: spaces, and the dashes between words, which are not heard.
+BETWEEN_WORDS = re.compile(r"[\s\-‐‑–—…]+")
+
+
+def _dictated_words(text: str) -> list[tuple[str, str]]:
+    """The words of a sentence as written, each with what of it can be heard, spelling included:
+    not its capitals, the marks around it, or whether a number is written as a figure."""
+    words = []
+    for word in BETWEEN_WORDS.split(as_written(text)):
+        heard = re.sub(r"^\W+|\W+$", "", word.casefold()).replace("ё", "е")
+        if heard:
+            words.append((word, current_language().numbers.get(heard, heard)))
+    return words
+
+
+def dictated(text: str, sentence: str) -> tuple[int, list[Piece]]:
+    """How much of a sentence the learner wrote down right as they heard it (0-100), and the words
+    they wrote, each right or not, with the places where words are missing. Where spaces cannot be
+    heard, its letters are compared, wherever the spaces are."""
+    wrote, wanted = _dictated_words(text), _dictated_words(sentence)
+    # What is compared, words or letters, each with the number of the word it is of.
+    by_letter = not current_language().spaces_heard
+    mine, theirs = (
+        [(part, i) for i, (_, heard) in enumerate(words) for part in (heard if by_letter else [heard])]
+        for words in (wrote, wanted)
+    )
+    matcher = SequenceMatcher(None, [part for part, _ in mine], [part for part, _ in theirs], autojunk=False)
+    wrong: set[int] = set()
+    missing: dict[int, str] = {}  # By the word it is missing before.
+    right = 0
+    for kind, start, end, wanted_start, wanted_end in matcher.get_opcodes():
+        if kind == "equal":
+            right += end - start
+        elif kind != "insert":
+            wrong.update(i for _, i in mine[start:end])
+        elif 0 < start < len(mine) and mine[start - 1][1] == mine[start][1]:
+            wrong.add(mine[start][1])  # Letters are missing within a word.
+        else:
+            before = mine[start][1] if start < len(mine) else len(wrote)
+            left_out = sorted({i for _, i in theirs[wanted_start:wanted_end]})
+            missing[before] = " ".join(wanted[i][0] for i in left_out)
+    pieces: list[Piece] = []
+    for i in range(len(wrote) + 1):
+        if i in missing:
+            pieces.append(Piece(text="", right=False, missing=missing[i]))
+        if i < len(wrote):
+            pieces.append(Piece(text=wrote[i][0], right=i not in wrong))
+    whole = max(len(mine), len(theirs), 1)
+    # Only a sentence that is all right is 100% right.
+    return (100 if right == whole else min(99, int(100 * right / whole + 0.5))), pieces
+
+
 # Where each kind of correction is stored, by the letter its id starts with: the table, and the
 # column that holds the better sentence.
 KINDS = {
@@ -150,8 +204,8 @@ def _locate(correction_id: str) -> tuple[str, str, int]:
 @router.get("/corrections", response_model=list[SavedCorrection])
 def list_corrections() -> list[SavedCorrection]:
     """Every correction of the saved conversations, every sentence got wrong in pattern practice,
-    and every sentence of a video not said right after it, in the language being practised,
-    newest first."""
+    and every sentence of a video not said or written right after it, in the language being
+    practised, newest first."""
     with get_connection() as conn:
         rows = conn.execute(
             """
@@ -190,14 +244,19 @@ def attempt(correction_id: str, body: AttemptRequest) -> Attempt:
         if row is None:
             raise HTTPException(status_code=404, detail="Correction not found")
         if body.mode == "writing":
-            # The last mark may be missing on either side: a correction is often only a phrase.
-            matched = written_alike(body.text, row["improved"]) or written_alike(row["improved"], body.text)
+            if table == "shadowing_mistakes":
+                accuracy, marked = dictated(body.text, row["improved"])
+                matched = accuracy == 100
+            else:
+                # The last mark may be missing on either side: a correction is often only a phrase.
+                matched = written_alike(body.text, row["improved"]) or written_alike(row["improved"], body.text)
+                marked = _marked(body.text, row["improved"])
             if matched:
                 conn.execute(f"UPDATE {table} SET written = written + 1 WHERE id = ?", (row_id,))
             return Attempt(
                 matched=matched,
                 missing=[],
-                marked=[] if matched else _marked(body.text, row["improved"]),
+                marked=[] if matched else marked,
                 practiced=row["written"] + matched,
             )
         said, wanted = _words(body.text), _words(row["improved"])

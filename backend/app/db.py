@@ -473,7 +473,8 @@ CREATE TABLE IF NOT EXISTS videos (
     UNIQUE (target, video_id)
 );
 
--- `shadowed` is how often a sentence was said after the video, `best` the best score (0-100).
+-- `shadowed` is how often a sentence was said after the video, `best` the best score (0-100);
+-- `written` and `best_written` are the same for writing it down as heard.
 CREATE TABLE IF NOT EXISTS video_lines (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     video INTEGER NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
@@ -482,7 +483,9 @@ CREATE TABLE IF NOT EXISTS video_lines (
     end REAL NOT NULL,
     text TEXT NOT NULL,
     shadowed INTEGER NOT NULL DEFAULT 0,
-    best INTEGER
+    best INTEGER,
+    written INTEGER NOT NULL DEFAULT 0,
+    best_written INTEGER
 );
 CREATE INDEX IF NOT EXISTS video_lines_by_video ON video_lines (video, position);
 
@@ -564,9 +567,10 @@ CREATE TABLE IF NOT EXISTS pattern_mistakes (
     UNIQUE (target, pattern_id, prompt)
 );
 
--- A sentence of a video not said right after it, kept to be practised again next to the
--- corrections. One row for each sentence; a new wrong try replaces what was said. It keeps the
--- sentence and the video's title, so it outlives the video, without a link to it.
+-- A sentence of a video not said right after it, or not written right as heard, kept to be
+-- practised again next to the corrections. One row for each sentence; a new wrong try replaces what
+-- was said, which is empty for one only written. It keeps the sentence and the video's title, so it
+-- outlives the video, without a link to it.
 CREATE TABLE IF NOT EXISTS shadowing_mistakes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     target TEXT NOT NULL,
@@ -683,6 +687,15 @@ def _add_written_to_corrections(conn: sqlite3.Connection) -> None:
             conn.execute(f"ALTER TABLE {table} ADD COLUMN written INTEGER NOT NULL DEFAULT 0")
 
 
+def _add_dictation_to_video_lines(conn: sqlite3.Connection) -> None:
+    """For a database from before the sentences of videos were written down as heard."""
+    if "written" not in [column["name"] for column in conn.execute("PRAGMA table_info(video_lines)")]:
+        # Both or neither: they are looked for by the first.
+        conn.execute("BEGIN")
+        conn.execute("ALTER TABLE video_lines ADD COLUMN best_written INTEGER")
+        conn.execute("ALTER TABLE video_lines ADD COLUMN written INTEGER NOT NULL DEFAULT 0")
+
+
 def _add_mode_to_pattern_progress(conn: sqlite3.Connection) -> None:
     """For a database from before patterns were practised in writing: what is there was spoken.
     The mode is part of the table's key, which SQLite cannot change, so the table is made anew."""
@@ -727,6 +740,7 @@ def init_db() -> None:
         _add_mode_to_conversations(conn)
         _add_mode_to_pattern_progress(conn)
         _add_written_to_corrections(conn)
+        _add_dictation_to_video_lines(conn)
         _refresh_exam_tasks(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the
