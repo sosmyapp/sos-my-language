@@ -158,7 +158,7 @@ describe('corrections', () => {
 })
 
 describe('corrections in writing', () => {
-  const MARKED = [{ text: 'Im', right: false }, { text: 'excited.', right: true }]
+  const MARKED = [{ text: 'Im', right: false, missing: '' }, { text: 'excited.', right: true, missing: '' }]
 
   it('counts what was written apart from what was said', async () => {
     const shadowed = saved('s3', 'A sentence of a video.', 1, 'shadowing')

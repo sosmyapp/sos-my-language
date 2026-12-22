@@ -258,6 +258,8 @@ const zhHans: Record<keyof typeof en, string> = {
   'corrections.allDone': '这里的句子都至少说对过一次了。',
   'corrections.allWritten': '这里的句子都至少写对过一次了。',
   'corrections.sayIt': '说一遍',
+  'corrections.showHint': '看提示',
+  'corrections.gap': '这里少了词',
   'corrections.writeIt': '写一遍',
   'corrections.saidRight': '已说对 ×{n}',
   'corrections.writtenRight': '已写对 ×{n}',

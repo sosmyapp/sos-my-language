@@ -268,6 +268,8 @@ const pl: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Wszystko tutaj zostało już przynajmniej raz powiedziane dobrze.',
   'corrections.allWritten': 'Wszystko tutaj zostało już przynajmniej raz napisane dobrze.',
   'corrections.sayIt': 'Powiedz to',
+  'corrections.showHint': 'Pokaż wskazówkę',
+  'corrections.gap': 'tu czegoś brakuje',
   'corrections.writeIt': 'Napisz to',
   'corrections.saidRight': 'Powiedziane dobrze ×{n}',
   'corrections.writtenRight': 'Napisane dobrze ×{n}',

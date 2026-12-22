@@ -267,6 +267,8 @@ const uk: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Усе тут ви вже сказали правильно принаймні раз.',
   'corrections.allWritten': 'Усе тут ви вже написали правильно принаймні раз.',
   'corrections.sayIt': 'Сказати',
+  'corrections.showHint': 'Показати підказку',
+  'corrections.gap': 'пропущено слово',
   'corrections.writeIt': 'Написати',
   'corrections.saidRight': 'Правильно ×{n}',
   'corrections.writtenRight': 'Написано правильно ×{n}',

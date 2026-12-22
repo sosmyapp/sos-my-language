@@ -258,6 +258,8 @@ const ko: Record<keyof typeof en, string> = {
   'corrections.allDone': '여기 있는 문장은 모두 한 번 이상 맞게 말했습니다.',
   'corrections.allWritten': '여기 있는 문장은 모두 한 번 이상 맞게 썼습니다.',
   'corrections.sayIt': '말하기',
+  'corrections.showHint': '힌트 보기',
+  'corrections.gap': '단어 빠짐',
   'corrections.writeIt': '고쳐 쓰기',
   'corrections.saidRight': '맞게 말함 ×{n}',
   'corrections.writtenRight': '맞게 씀 ×{n}',

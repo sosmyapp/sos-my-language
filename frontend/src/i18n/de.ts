@@ -270,6 +270,8 @@ const de: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Alles hier hast du mindestens einmal richtig gesagt.',
   'corrections.allWritten': 'Alles hier hast du mindestens einmal richtig geschrieben.',
   'corrections.sayIt': 'Sagen',
+  'corrections.showHint': 'Tipp zeigen',
+  'corrections.gap': 'hier fehlt etwas',
   'corrections.writeIt': 'Schreiben',
   'corrections.saidRight': 'Richtig gesagt ×{n}',
   'corrections.writtenRight': 'Richtig geschrieben ×{n}',

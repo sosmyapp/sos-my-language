@@ -266,6 +266,8 @@ const es: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Todo lo que hay aquí ya lo dijiste bien al menos una vez.',
   'corrections.allWritten': 'Todo lo que hay aquí ya lo escribiste bien al menos una vez.',
   'corrections.sayIt': 'Decirla',
+  'corrections.showHint': 'Ver una pista',
+  'corrections.gap': 'falta algo',
   'corrections.writeIt': 'Escribirla',
   'corrections.saidRight': 'Bien dicha ×{n}',
   'corrections.writtenRight': 'Bien escrita ×{n}',

@@ -264,6 +264,8 @@ const ja: Record<keyof typeof en, string> = {
   'corrections.allDone': 'ここにある文は、すべて一度は正しく言えています。',
   'corrections.allWritten': 'ここにある文は、すべて一度は正しく書けています。',
   'corrections.sayIt': '言ってみる',
+  'corrections.showHint': 'ヒントを見る',
+  'corrections.gap': '語が抜けています',
   'corrections.writeIt': '書いてみる',
   'corrections.saidRight': '正しく言えた ×{n}',
   'corrections.writtenRight': '正しく書けた ×{n}',

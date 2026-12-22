@@ -266,6 +266,8 @@ const tr: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Buradaki her şey en az bir kez doğru söylendi.',
   'corrections.allWritten': 'Buradaki her şey en az bir kez doğru yazıldı.',
   'corrections.sayIt': 'Söyle',
+  'corrections.showHint': 'İpucu göster',
+  'corrections.gap': 'burada eksik var',
   'corrections.writeIt': 'Yaz',
   'corrections.saidRight': 'Doğru söylendi ×{n}',
   'corrections.writtenRight': 'Doğru yazıldı ×{n}',

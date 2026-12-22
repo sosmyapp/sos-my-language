@@ -266,6 +266,8 @@ const fr: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Tout ce qui est ici a été bien dit au moins une fois.',
   'corrections.allWritten': 'Tout ce qui est ici a été bien écrit au moins une fois.',
   'corrections.sayIt': 'Dire la phrase',
+  'corrections.showHint': 'Voir un indice',
+  'corrections.gap': 'il manque un mot',
   'corrections.writeIt': 'Écrire la phrase',
   'corrections.saidRight': 'Bien dite ×{n}',
   'corrections.writtenRight': 'Bien écrite ×{n}',

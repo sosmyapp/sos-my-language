@@ -266,6 +266,8 @@ const bn: Record<keyof typeof en, string> = {
   'corrections.allDone': 'এখানকার সবগুলোই অন্তত একবার ঠিকভাবে বলেছেন।',
   'corrections.allWritten': 'এখানকার সবগুলোই অন্তত একবার ঠিকভাবে লিখেছেন।',
   'corrections.sayIt': 'বলুন',
+  'corrections.showHint': 'ইঙ্গিত দেখুন',
+  'corrections.gap': 'এখানে শব্দ বাদ পড়েছে',
   'corrections.writeIt': 'লিখুন',
   'corrections.saidRight': 'ঠিক বলেছেন ×{n}',
   'corrections.writtenRight': 'ঠিক লিখেছেন ×{n}',

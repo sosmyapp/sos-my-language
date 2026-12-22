@@ -264,6 +264,8 @@ const vi: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Mọi câu ở đây bạn đều đã nói đúng ít nhất một lần.',
   'corrections.allWritten': 'Mọi câu ở đây bạn đều đã viết đúng ít nhất một lần.',
   'corrections.sayIt': 'Nói câu này',
+  'corrections.showHint': 'Xem gợi ý',
+  'corrections.gap': 'thiếu từ ở đây',
   'corrections.writeIt': 'Viết câu này',
   'corrections.saidRight': 'Đã nói đúng ×{n}',
   'corrections.writtenRight': 'Đã viết đúng ×{n}',

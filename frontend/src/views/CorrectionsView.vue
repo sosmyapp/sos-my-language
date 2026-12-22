@@ -31,6 +31,8 @@ const isWriting = computed(() => store.mode === 'writing')
 const writing = ref<string | null>(null) // The correction being written.
 const text = ref('')
 const revealed = reactive(new Set<string>())
+// Those whose explanation was asked for: it often names the answer, so it is a hint, not shown at once.
+const hinted = reactive(new Set<string>())
 const field = ref<InstanceType<typeof WritingField>[] | null>(null)
 const hidden = (c: SavedCorrection) =>
   isWriting.value && !revealed.has(c.id) && (writing.value === c.id || !store.results[c.id]?.matched)
@@ -38,7 +40,8 @@ const hidden = (c: SavedCorrection) =>
 async function startWriting(id: string) {
   writing.value = id
   text.value = ''
-  revealed.delete(id)
+  // Once the answer was seen, it is written from memory: without the hint too.
+  if (revealed.delete(id) || store.results[id]?.matched) hinted.delete(id)
   delete store.results[id]
   await nextTick()
   field.value?.[0]?.focus()
@@ -62,6 +65,7 @@ watch(
   () => {
     writing.value = null
     revealed.clear()
+    hinted.clear()
     store.results = {}
   },
 )
@@ -183,7 +187,7 @@ onBeforeUnmount(() => {
               <p v-if="c.prompt" class="text-sm text-base-content/70">{{ c.prompt }}</p>
               <p class="text-base-content/60 line-through">{{ c.original }}</p>
               <p v-if="!hidden(c)" class="text-lg font-medium text-success"><LookupText :text="c.improved" /></p>
-              <p class="text-sm text-base-content/70">{{ hidden(c) ? withoutAnswer(c.explanation, c.improved) : c.explanation }}</p>
+              <p v-if="!hidden(c) || hinted.has(c.id)" class="text-sm text-base-content/70">{{ hidden(c) ? withoutAnswer(c.explanation, c.improved) : c.explanation }}</p>
             </template>
 
             <WritingField
@@ -202,6 +206,9 @@ onBeforeUnmount(() => {
                   {{ t('drill.check') }}
                 </button>
                 <button v-else class="btn btn-primary btn-sm" :disabled="busy" @click="startWriting(c.id)">{{ t('corrections.writeIt') }}</button>
+                <button v-if="hidden(c) && c.explanation && !hinted.has(c.id)" class="btn btn-ghost btn-sm" @click="hinted.add(c.id)">
+                  {{ t('corrections.showHint') }}
+                </button>
                 <button v-if="hidden(c)" class="btn btn-ghost btn-sm" :disabled="busy" @click="reveal(c.id)">{{ t('drill.showAnswer') }}</button>
               </template>
               <button v-else-if="speaking === c.id" class="btn btn-error btn-sm" @click="stop">
@@ -235,7 +242,10 @@ onBeforeUnmount(() => {
                   <span class="text-base-content/60">{{ t('drill.youWrote') }}</span>
                   <template v-for="(piece, i) in store.results[c.id].marked" :key="i">
                     {{ ' ' }}<span v-if="piece.right">{{ piece.text }}</span
-                    ><mark v-else class="bg-transparent font-semibold text-error underline decoration-wavy">{{ piece.text || '＿' }}</mark>
+                    ><mark v-else-if="piece.text" class="bg-transparent font-semibold text-error underline decoration-wavy">{{ piece.text }}</mark
+                    ><span v-else class="badge badge-error badge-soft badge-sm">{{
+                      revealed.has(c.id) ? `+ ${piece.missing}` : t('corrections.gap')
+                    }}</span>
                   </template>
                 </p>
                 <!-- There can be another right way to put it, which only the learner can tell from the answer. -->

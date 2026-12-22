@@ -262,6 +262,8 @@ export default {
   'corrections.allDone': 'Everything here has been said right at least once.',
   'corrections.allWritten': 'Everything here has been written right at least once.',
   'corrections.sayIt': 'Say it',
+  'corrections.showHint': 'Show a hint',
+  'corrections.gap': 'missing here',
   'corrections.writeIt': 'Write it',
   'corrections.saidRight': 'Said right ×{n}',
   'corrections.writtenRight': 'Written right ×{n}',

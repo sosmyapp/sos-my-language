@@ -258,6 +258,8 @@ const zhHant: Record<keyof typeof en, string> = {
   'corrections.allDone': '這裡的句子都至少說對過一次了。',
   'corrections.allWritten': '這裡的句子都至少寫對過一次了。',
   'corrections.sayIt': '說說看',
+  'corrections.showHint': '看提示',
+  'corrections.gap': '這裡少了字',
   'corrections.writeIt': '寫寫看',
   'corrections.saidRight': '說對 ×{n}',
   'corrections.writtenRight': '寫對 ×{n}',

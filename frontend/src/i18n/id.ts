@@ -266,6 +266,8 @@ const id: Record<keyof typeof en, string> = {
   'corrections.allDone': 'Semua yang ada di sini sudah pernah kamu ucapkan dengan benar.',
   'corrections.allWritten': 'Semua yang ada di sini sudah pernah kamu tulis dengan benar.',
   'corrections.sayIt': 'Ucapkan',
+  'corrections.showHint': 'Lihat petunjuk',
+  'corrections.gap': 'ada kata yang kurang',
   'corrections.writeIt': 'Tulis',
   'corrections.saidRight': 'Benar ×{n}',
   'corrections.writtenRight': 'Ditulis benar ×{n}',

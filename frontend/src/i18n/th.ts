@@ -264,6 +264,8 @@ const th: Record<keyof typeof en, string> = {
   'corrections.allDone': 'ทุกข้อในหน้านี้พูดถูกแล้วอย่างน้อยหนึ่งครั้ง',
   'corrections.allWritten': 'ทุกข้อในหน้านี้เขียนถูกแล้วอย่างน้อยหนึ่งครั้ง',
   'corrections.sayIt': 'พูด',
+  'corrections.showHint': 'ดูคำใบ้',
+  'corrections.gap': 'ขาดคำตรงนี้',
   'corrections.writeIt': 'เขียน',
   'corrections.saidRight': 'พูดถูก ×{n}',
   'corrections.writtenRight': 'เขียนถูก ×{n}',

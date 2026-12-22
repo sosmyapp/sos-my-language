@@ -10,6 +10,8 @@ import { useSettingsStore } from './settings'
 export interface Piece {
   text: string
   right: boolean
+  /** The words missing there. */
+  missing: string
 }
 
 /** How the last try at saying or writing a correction's better sentence went. */

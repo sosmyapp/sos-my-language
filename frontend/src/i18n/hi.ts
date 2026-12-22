@@ -266,6 +266,8 @@ const hi: Record<keyof typeof en, string> = {
   'corrections.allDone': 'यहां का हर वाक्य कम से कम एक बार सही बोला जा चुका है।',
   'corrections.allWritten': 'यहां का हर वाक्य कम से कम एक बार सही लिखा जा चुका है।',
   'corrections.sayIt': 'बोलें',
+  'corrections.showHint': 'संकेत देखें',
+  'corrections.gap': 'यहां शब्द छूटा है',
   'corrections.writeIt': 'लिखें',
   'corrections.saidRight': 'सही बोला ×{n}',
   'corrections.writtenRight': 'सही लिखा ×{n}',
