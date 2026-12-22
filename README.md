@@ -24,7 +24,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **How clearly you spoke**: each line shows a clarity score, the words that were hard to recognize, and your pace.
 - **A summary at the end**: wrap a conversation up to see how it went: what you did well, what to work on next, and a few expressions worth trying next time.
 - **53 topics in 10 categories**: everyday chat, work, school, shopping, food, travel, services, home, giving your opinion, and exam practice: the tasks of the speaking part of the language's exam (Goethe, Cambridge, DELE, ТРКИ, TOPIK), level by level.
-- **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it in the language you practise, five sentences a round, and each one is checked.
+- **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it, or write it, in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type, pick from suggestions (from the exam's topics or from any area of life), or leave to chance. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
@@ -291,8 +291,12 @@ writes five new sentences that need the pattern, in your own language, each with
 answer in the language you practise. You say each sentence in that language; the recording is transcribed locally and
 the LLM judges it by its meaning, its grammar, and whether the pattern was used, not by whether
 it matches the model answer. You can try again, hear the right sentence, or ask for the answer.
+**Speaking | Writing** at the top of the Patterns page, and of a round until its first sentence is
+tried, chooses how you answer; the choice is remembered. In writing you type the sentence and press
+Enter, and how it is written counts too: spelling, accents, capital letters, spaces, and punctuation
+(a missing mark at the very end is not counted).
 A round's score counts the sentences that were right at the first try and is kept with the
-pattern; the sentences themselves are not stored. When your own language is the language you practise, a
+pattern, for speaking (🎤) and writing (✏️) apart; the sentences themselves are not stored. When your own language is the language you practise, a
 short instruction ("Say that you regret …") is shown in place of a sentence to translate.
 
 ### Videos
