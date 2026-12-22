@@ -419,6 +419,14 @@ const zhHant: Record<keyof typeof en, string> = {
   'writings.words': '{n} 詞',
   'writings.characters': '{n} 字',
   'writings.minutes': '{n} 分鐘',
+  'writings.scope': '寫什麼',
+  'writings.scopeExam': '考試任務',
+  'writings.scopeFree': '自由寫作',
+  'writings.introFree': '與考試無關，用{language}寫自己想寫的內容，並獲得回饋和修改。寫過的文章都保存在這裡。',
+  'writings.getIdea': '取得靈感',
+  'writings.makingIdea': '正在尋找靈感……可能需要一分鐘左右。',
+  'writings.start': '開始寫',
+  'writings.anythingHint': '想寫什麼都可以，例如一封真正要寄的電子郵件。',
   'writing.all': '‹ 所有任務',
   'writing.own': '以我的語言顯示',
   'writing.material': '請先閱讀',
@@ -440,6 +448,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'writing.correctionsHint': '可以在批改頁面練習這些內容。',
   'writing.noCorrections': '沒有需要改正的地方。',
   'writing.example': '參考範文',
+  'writing.rewritten': '更自然的寫法：你的文章',
   'writing.byAI': '由 AI 撰寫：供練習參考，不是考試分數。',
 }
 

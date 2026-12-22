@@ -425,6 +425,14 @@ const vi: Record<keyof typeof en, string> = {
   'writings.words': '{n} từ',
   'writings.characters': '{n} ký tự',
   'writings.minutes': '{n} phút',
+  'writings.scope': 'Viết gì',
+  'writings.scopeExam': 'Bài thi',
+  'writings.scopeFree': 'Viết tự do',
+  'writings.introFree': 'Viết điều bạn muốn bằng {language}, không liên quan đến kỳ thi. Bạn sẽ nhận được nhận xét và sửa lỗi. Mỗi bài được giữ lại ở đây.',
+  'writings.getIdea': 'Nhận ý tưởng',
+  'writings.makingIdea': 'Đang tìm ý tưởng… có thể mất khoảng một phút.',
+  'writings.start': 'Bắt đầu viết',
+  'writings.anythingHint': 'Viết bất cứ điều gì, ví dụ một email bạn thật sự muốn gửi.',
   'writing.all': '‹ Tất cả các bài',
   'writing.own': 'Bằng ngôn ngữ của tôi',
   'writing.material': 'Đọc phần này trước',
@@ -446,6 +454,7 @@ const vi: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'Bạn có thể luyện các lỗi này ở trang Sửa lỗi.',
   'writing.noCorrections': 'Không có gì cần sửa.',
   'writing.example': 'Một bài mẫu',
+  'writing.rewritten': 'Bài của bạn, viết tự nhiên hơn',
   'writing.byAI': 'Do AI viết: chỉ để tham khảo khi luyện tập, không phải điểm thi.',
 }
 

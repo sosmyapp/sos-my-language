@@ -426,6 +426,14 @@ const ja: Record<keyof typeof en, string> = {
   'writings.words': '{n}語',
   'writings.characters': '{n}文字',
   'writings.minutes': '{n}分',
+  'writings.scope': '何を書くか',
+  'writings.scopeExam': '試験の課題',
+  'writings.scopeFree': '自由に書く',
+  'writings.introFree': '試験とは関係なく、書きたいことを{language}で書きましょう。フィードバックと添削がもらえます。書いた文章はここに残ります。',
+  'writings.getIdea': '題材をもらう',
+  'writings.makingIdea': '題材を探しています… 1分ほどかかることがあります。',
+  'writings.start': '書き始める',
+  'writings.anythingHint': '何でも自由に書いてください。実際に送りたいメールでもかまいません。',
   'writing.all': '‹ すべての課題',
   'writing.own': '自分の言語で表示',
   'writing.material': 'まず読む文章',
@@ -447,6 +455,7 @@ const ja: Record<keyof typeof en, string> = {
   'writing.correctionsHint': '添削のページで練習できます。',
   'writing.noCorrections': '直すところはありません。',
   'writing.example': '解答例',
+  'writing.rewritten': 'より自然に書き直したあなたの文章',
   'writing.byAI': 'AIが書いたものです。練習の目安であり、試験の点数ではありません。',
 }
 

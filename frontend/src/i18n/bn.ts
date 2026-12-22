@@ -427,6 +427,14 @@ const bn: Record<keyof typeof en, string> = {
   'writings.words': '{n} শব্দ',
   'writings.characters': '{n} অক্ষর',
   'writings.minutes': '{n} মিনিট',
+  'writings.scope': 'কী লিখবেন',
+  'writings.scopeExam': 'পরীক্ষার কাজ',
+  'writings.scopeFree': 'মুক্ত লেখা',
+  'writings.introFree': 'পরীক্ষার সঙ্গে সম্পর্ক ছাড়াই {language} ভাষায় যা ইচ্ছা লিখুন। মতামত ও সংশোধন পাবেন। প্রতিটি লেখা এখানে রাখা থাকে।',
+  'writings.getIdea': 'ভাবনা নিন',
+  'writings.makingIdea': 'ভাবনা খোঁজা হচ্ছে… এক মিনিট পর্যন্ত লাগতে পারে।',
+  'writings.start': 'লেখা শুরু করুন',
+  'writings.anythingHint': 'যা ইচ্ছা লিখুন, যেমন সত্যিই পাঠাতে চান এমন একটি ইমেইল।',
   'writing.all': '‹ সব কাজ',
   'writing.own': 'আমার ভাষায়',
   'writing.material': 'আগে এটি পড়ুন',
@@ -448,6 +456,7 @@ const bn: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'সংশোধনের পাতায় এগুলো অনুশীলন করতে পারেন।',
   'writing.noCorrections': 'সংশোধনের কিছু নেই।',
   'writing.example': 'একটি নমুনা উত্তর',
+  'writing.rewritten': 'আপনার লেখা, আরও স্বাভাবিকভাবে',
   'writing.byAI': 'AI-এর লেখা: অনুশীলনের জন্য নির্দেশনা, পরীক্ষার নম্বর নয়।',
 }
 

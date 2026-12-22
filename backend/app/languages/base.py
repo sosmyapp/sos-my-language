@@ -227,6 +227,9 @@ WRITING_KINDS = (
     "Rewriting a text",
     "Points for a talk",
     "Advice",
+    "An explanation",
+    "A review",
+    "Anything",
 )
 
 

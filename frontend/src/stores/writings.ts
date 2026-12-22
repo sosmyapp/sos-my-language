@@ -5,7 +5,7 @@ import type { Level, Writing, WritingLevel, WritingSummary, WritingUnit } from '
 // Drafts are saved one after another, so that an older one never replaces a newer one.
 let saves: Promise<unknown> = Promise.resolve()
 
-/** Tasks like those of the writing part of an exam, the texts written for them, and the feedback. */
+/** Tasks like those of the writing part of an exam, ideas for free writing, the texts written for them, and the feedback. */
 export const useWritingsStore = defineStore('writings', {
   state: () => ({
     // The tasks there are at each level, in the language being learned.
@@ -14,6 +14,14 @@ export const useWritingsStore = defineStore('writings', {
     writings: [] as WritingSummary[],
     loading: true,
     error: '',
+    // Whether the form offers the tasks of the exam or free writing.
+    scope: 'exam' as 'exam' | 'free',
+    // Topics suggested for free writing.
+    suggestions: [] as string[],
+    // Every topic suggested while the app is open, so the next ones are others (the newest 40).
+    shown: [] as string[],
+    suggesting: false,
+    suggestError: '',
     making: false,
     makeError: '',
     // The task open, and why it could not be opened.
@@ -44,13 +52,17 @@ export const useWritingsStore = defineStore('writings', {
       }
     },
 
-    /** Has a task made; `task` is its place among those of the level. Resolves with it, or null
+    /** Has a task made; `task` is its place among those of the level, or among the
+     * kinds of free writing. Resolves with it, or null
      * with `makeError` set. */
     async make(level: Level, task: number, topic: string): Promise<Writing | null> {
       this.making = true
       this.makeError = ''
       try {
-        const writing = await api<Writing>('/writings', { method: 'POST', json: { level, task, topic: topic.trim() } })
+        const writing = await api<Writing>('/writings', {
+          method: 'POST',
+          json: { level, task, free: this.scope === 'free', topic: topic.trim() },
+        })
         this.current = writing
         this.openError = this.saveError = this.checkError = ''
         return writing
@@ -60,6 +72,30 @@ export const useWritingsStore = defineStore('writings', {
       } finally {
         this.making = false
       }
+    },
+
+    /** Has topics suggested for a kind of free writing, by its place among them. */
+    async suggest(level: Level, task: number) {
+      this.suggesting = true
+      this.suggestError = ''
+      try {
+        const { topics } = await api<{ topics: string[] }>('/writings/suggestions', {
+          method: 'POST',
+          json: { level, task, shown: this.shown },
+        })
+        this.suggestions = topics
+        this.shown = [...this.shown, ...topics].slice(-40)
+      } catch (e) {
+        this.suggestError = (e as Error).message
+      } finally {
+        this.suggesting = false
+      }
+    },
+
+    /** Topics for one kind of text do not suit another. */
+    forgetSuggestions() {
+      this.suggestions = []
+      this.suggestError = ''
     },
 
     async open(id: number) {

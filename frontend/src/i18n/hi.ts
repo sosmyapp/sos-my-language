@@ -427,6 +427,14 @@ const hi: Record<keyof typeof en, string> = {
   'writings.words': '{n} शब्द',
   'writings.characters': '{n} अक्षर',
   'writings.minutes': '{n} मिनट',
+  'writings.scope': 'क्या लिखना है',
+  'writings.scopeExam': 'परीक्षा के कार्य',
+  'writings.scopeFree': 'मुक्त लेखन',
+  'writings.introFree': 'परीक्षा से अलग, {language} में जो चाहें लिखें। आपको प्रतिक्रिया और सुधार मिलेंगे। हर पाठ यहाँ रखा जाता है।',
+  'writings.getIdea': 'विचार लें',
+  'writings.makingIdea': 'विचार खोजा जा रहा है… इसमें एक मिनट तक लग सकता है।',
+  'writings.start': 'लिखना शुरू करें',
+  'writings.anythingHint': 'जो चाहें लिखें, जैसे कोई ईमेल जो आपको सच में भेजना है।',
   'writing.all': '‹ सभी कार्य',
   'writing.own': 'मेरी भाषा में',
   'writing.material': 'पहले यह पढ़ें',
@@ -448,6 +456,7 @@ const hi: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'इनका अभ्यास सुधार पेज पर किया जा सकता है।',
   'writing.noCorrections': 'सुधारने के लिए कुछ नहीं है।',
   'writing.example': 'एक नमूना उत्तर',
+  'writing.rewritten': 'आपका पाठ, और स्वाभाविक ढंग से',
   'writing.byAI': 'AI द्वारा लिखा गया: अभ्यास के लिए मार्गदर्शन, परीक्षा का अंक नहीं।',
 }
 

@@ -427,6 +427,14 @@ const ru: Record<keyof typeof en, string> = {
   'writings.words': 'Слов: {n}',
   'writings.characters': 'Знаков: {n}',
   'writings.minutes': '{n} мин',
+  'writings.scope': 'Что писать',
+  'writings.scopeExam': 'Задания экзамена',
+  'writings.scopeFree': 'Свободное письмо',
+  'writings.introFree': 'Пишите о чём хотите, без связи с экзаменом (язык: {language}). Вы получите отзыв и исправления. Каждый текст сохраняется здесь.',
+  'writings.getIdea': 'Получить идею',
+  'writings.makingIdea': 'Ищем идею… это может занять до минуты.',
+  'writings.start': 'Начать писать',
+  'writings.anythingHint': 'Пишите что угодно, например письмо, которое вы действительно хотите отправить.',
   'writing.all': '‹ Все задания',
   'writing.own': 'На моём языке',
   'writing.material': 'Сначала прочитайте',
@@ -448,6 +456,7 @@ const ru: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'Их можно отработать на странице исправлений.',
   'writing.noCorrections': 'Исправлять нечего.',
   'writing.example': 'Пример ответа',
+  'writing.rewritten': 'Ваш текст, но естественнее',
   'writing.byAI': 'Написано ИИ: это ориентир для практики, а не экзаменационная оценка.',
 }
 

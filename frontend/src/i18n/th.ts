@@ -425,6 +425,14 @@ const th: Record<keyof typeof en, string> = {
   'writings.words': '{n} คำ',
   'writings.characters': '{n} ตัวอักษร',
   'writings.minutes': '{n} นาที',
+  'writings.scope': 'จะเขียนอะไร',
+  'writings.scopeExam': 'โจทย์แบบข้อสอบ',
+  'writings.scopeFree': 'เขียนอิสระ',
+  'writings.introFree': 'เขียนสิ่งที่อยากเขียนเป็น{language}โดยไม่เกี่ยวกับการสอบ แล้วรับคำแนะนำและการแก้ไข ทุกข้อความจะเก็บไว้ที่นี่',
+  'writings.getIdea': 'รับไอเดีย',
+  'writings.makingIdea': 'กำลังหาไอเดีย… อาจใช้เวลาราวหนึ่งนาที',
+  'writings.start': 'เริ่มเขียน',
+  'writings.anythingHint': 'เขียนอะไรก็ได้ เช่น อีเมลที่อยากส่งจริง ๆ',
   'writing.all': '‹ โจทย์ทั้งหมด',
   'writing.own': 'แสดงเป็นภาษาของฉัน',
   'writing.material': 'อ่านส่วนนี้ก่อน',
@@ -446,6 +454,7 @@ const th: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'ฝึกประโยคเหล่านี้ได้ในหน้าการแก้ไข',
   'writing.noCorrections': 'ไม่มีอะไรต้องแก้',
   'writing.example': 'ตัวอย่างคำตอบ',
+  'writing.rewritten': 'ข้อความของคุณในแบบที่เป็นธรรมชาติขึ้น',
   'writing.byAI': 'เขียนโดย AI: เป็นแนวทางสำหรับฝึกฝน ไม่ใช่คะแนนสอบ',
 }
 

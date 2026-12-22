@@ -307,3 +307,21 @@ def test_a_text_for_a_task_is_corrected_in_the_own_language(client, german):
     assert len(feedback["points"]) == len(writing["task"]["points"]) and feedback["example"]
     assert re.search("[가-힣]", feedback["summary"]) and re.search("[가-힣]", feedback["grammar"]["note"])
     assert any("kaputt ist" in fix["improved"] for fix in feedback["corrections"])
+
+
+def test_free_writing_gives_an_idea_and_the_text_back_in_better_words(client, german):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    suggested = client.post("/api/writings/suggestions", json={"level": "A2", "task": 0})
+    assert suggested.status_code == 200, suggested.text
+    topics = suggested.json()["topics"]
+    assert len(topics) >= 3 and all(re.search("[가-힣]", topic) for topic in topics)
+    response = client.post("/api/writings", json={"level": "A2", "task": 0, "free": True, "topic": topics[0]})
+    assert response.status_code == 201, response.text
+    writing = response.json()
+    assert GERMAN_WORD.search(" ".join(writing["task"]["instructions"])) and re.search("[가-힣]", writing["task"]["own"])
+    text = "Heute ich habe lange geschlafen. Dann habe ich mit meine Schwester gekocht."
+    response = client.post(f"/api/writings/{writing['id']}/feedback", json={"text": text})
+    assert response.status_code == 200, response.text
+    feedback = response.json()["feedback"]
+    assert feedback["points"] == [] and feedback["corrections"]
+    assert "meiner Schwester" in " ".join(sentence for paragraph in feedback["example"] for sentence in paragraph)

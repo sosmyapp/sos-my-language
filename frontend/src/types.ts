@@ -415,18 +415,29 @@ export interface Reading extends ReadingSummary {
 /** What the length of a text the learner writes is counted in. */
 export type WritingUnit = 'words' | 'characters'
 
-/** The tasks of the writing part of the exam of a level. */
+/** A task there is, with its length and time (0 where there is none). */
+export interface WritingTask {
+  part: string
+  kind: string
+  least: number
+  most: number | null
+  minutes: number
+}
+
+/** The tasks of the writing part of the exam of a level, and the kinds of free writing. */
 export interface WritingLevel {
   level: Level
   exam: string
   /** False where the exam has no writing part like this: the tasks are then the app's own. */
   in_exam: boolean
-  tasks: { part: string; kind: string; least: number; most: number | null; minutes: number }[]
+  tasks: WritingTask[]
+  free: WritingTask[]
 }
 
 /** A task to write a text for, and the text, as listed. */
 export interface WritingSummary {
   id: number
+  /** Empty for a text without a task, until something is written. */
   title: string
   level: Level
   /** What is to be written ("An email"), a built-in text of the backend. */
@@ -434,6 +445,8 @@ export interface WritingSummary {
   /** The exam and the part of it the task is like; the part is empty for a task of the app's own. */
   exam: string
   part: string
+  /** Whether it is free writing, not a task like one of the exam. */
+  free: boolean
   created_at: string
   /** Whether the text was handed in. */
   done: boolean

@@ -4,7 +4,7 @@ import type { Writing } from '../types'
 import { useWritingsStore } from './writings'
 
 const DRAFT: Writing = {
-  id: 1, title: 'A Party You Missed', level: 'B1', kind: 'An email', exam: 'Goethe-Zertifikat B1', part: 'Aufgabe 1',
+  id: 1, title: 'A Party You Missed', level: 'B1', kind: 'An email', exam: 'Goethe-Zertifikat B1', part: 'Aufgabe 1', free: false,
   created_at: '2026-12-22T10:00:00Z', done: false, unit: 'words', least: 80, most: 80, minutes: 20,
   task: { title: 'A Party You Missed', instructions: ['Write.'], points: [], material: [], table: [], pictures: [], own: '' },
   text: '', feedback: null,
@@ -43,8 +43,35 @@ describe('writings', () => {
     const sent = fakeBackend({ 'POST /writings': [201, DRAFT] })
     const store = useWritingsStore()
     expect(await store.make('B1', 0, ' a party ')).toEqual(DRAFT)
-    expect(sent).toEqual([['POST /writings', { level: 'B1', task: 0, topic: 'a party' }]])
+    expect(sent).toEqual([['POST /writings', { level: 'B1', task: 0, free: false, topic: 'a party' }]])
     expect(store.current).toEqual(DRAFT)
+  })
+
+  it('has an idea for free writing made', async () => {
+    const sent = fakeBackend({ 'POST /writings': [201, { ...DRAFT, free: true }] })
+    const store = useWritingsStore()
+    store.scope = 'free'
+    await store.make('B1', 2, '')
+    expect(sent).toEqual([['POST /writings', { level: 'B1', task: 2, free: true, topic: '' }]])
+  })
+
+  it('suggests other topics each time', async () => {
+    const sent = fakeBackend({ 'POST /writings/suggestions': [200, { topics: ['Rain', 'Tea'] }] })
+    const store = useWritingsStore()
+    await store.suggest('A2', 0)
+    expect([store.suggestions, store.suggesting]).toEqual([['Rain', 'Tea'], false])
+    await store.suggest('A2', 0)
+    expect(sent.map(([, body]) => body)).toEqual([
+      { level: 'A2', task: 0, shown: [] },
+      { level: 'A2', task: 0, shown: ['Rain', 'Tea'] },
+    ])
+  })
+
+  it('says why topics could not be suggested', async () => {
+    fakeBackend({ 'POST /writings/suggestions': [502, { detail: 'busy' }] })
+    const store = useWritingsStore()
+    await store.suggest('A2', 0)
+    expect([store.suggestions, store.suggestError, store.suggesting]).toEqual([[], 'busy', false])
   })
 
   it('says why a task could not be made', async () => {
