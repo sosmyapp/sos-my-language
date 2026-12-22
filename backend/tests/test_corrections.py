@@ -126,8 +126,8 @@ def test_a_sentence_written_differently_does_not_count_and_marks_the_words(clien
     result = write(client, correction_id, "i went to teh beach")
     assert (result["matched"], result["practiced"]) == (False, 0)
     assert written_pieces(result) == [("i", False), ("went", True), ("to", True), ("teh", False), ("beach", True)]
-    # A place where words are missing is an empty piece, which does not give them away.
-    assert written_pieces(write(client, correction_id, "I went beach.")) == [
-        ("I", True), ("went", True), ("", False), ("beach.", True),
-    ]
+    # A place where words are missing is an empty piece, which names them for when the answer is shown.
+    result = write(client, correction_id, "I went beach.")
+    assert written_pieces(result) == [("I", True), ("went", True), ("", False), ("beach.", True)]
+    assert [piece["missing"] for piece in result["marked"]] == ["", "", "to the", ""]
     assert client.get("/api/corrections").json()[0]["written"] == 0

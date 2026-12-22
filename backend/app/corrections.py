@@ -47,10 +47,12 @@ class AttemptRequest(BaseModel):
 
 
 class Piece(BaseModel):
-    """A word the learner wrote, and whether it is right; an empty one stands where words are missing."""
+    """A word the learner wrote, and whether it is right; an empty one stands where words are
+    missing, and names them, to be shown with the answer."""
 
     text: str
     right: bool
+    missing: str = ""
 
 
 class Attempt(BaseModel):
@@ -114,15 +116,15 @@ def _missing(said: list[str], wanted: list[str]) -> list[str]:
 
 
 def _marked(text: str, answer: str) -> list[Piece]:
-    """The words the learner wrote, each right or not beside the answer. Where words are missing it
-    says so, but not which: they are the learner's to find."""
+    """The words the learner wrote, each right or not beside the answer, and the places where
+    words of it are missing."""
     wrote, wanted = as_written(text).split(), as_written(answer).split()
     # The last mark is no part of the last word: it may be missing.
     bare, bare_wanted = ([*words[:-1], words[-1].rstrip(END_MARKS)] for words in (wrote, wanted))
     pieces: list[Piece] = []
-    for kind, start, end, _, _ in SequenceMatcher(None, bare, bare_wanted, autojunk=False).get_opcodes():
+    for kind, start, end, wanted_start, wanted_end in SequenceMatcher(None, bare, bare_wanted, autojunk=False).get_opcodes():
         if kind == "insert":
-            pieces.append(Piece(text="", right=False))
+            pieces.append(Piece(text="", right=False, missing=" ".join(wanted[wanted_start:wanted_end])))
         pieces.extend(Piece(text=word, right=kind == "equal") for word in wrote[start:end])
     return pieces
 
