@@ -91,10 +91,12 @@ onMounted(() => store.load())
               maxlength="300"
               :placeholder="t('writings.topic')"
               :aria-label="t('writings.topic')"
+              aria-describedby="topic-hint"
               :disabled="store.making"
             />
             <button class="btn btn-primary" type="submit" :disabled="store.making">{{ t('writings.get') }}</button>
           </div>
+          <p id="topic-hint" class="text-xs text-base-content/60">{{ t('writings.topicHint') }}</p>
           <p v-if="store.making" class="flex items-center gap-2 text-sm text-base-content/60">
             <MorseSignal animated /> {{ t('writings.making') }}
           </p>
