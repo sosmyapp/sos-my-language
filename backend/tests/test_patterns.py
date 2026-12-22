@@ -137,3 +137,54 @@ def test_an_unknown_pattern_is_not_found(client):
     assert client.post("/api/patterns/nope/exercises").status_code == 404
     assert client.post("/api/patterns/nope/check", json=ATTEMPT).status_code == 404
     assert client.post("/api/patterns/nope/results", json={"correct": 1, "total": 5}).status_code == 404
+
+
+WRITTEN = {**ATTEMPT, "mode": "writing"}
+
+
+def test_a_written_sentence_is_judged_as_writing(client, model):
+    model.reply = VERDICT
+    response = client.post("/api/patterns/should-have/check", json=WRITTEN)
+    assert response.status_code == 200, response.text
+    assert response.json() == VERDICT
+    system, user = model.calls[0]
+    # Nothing was recognized from speech, so how it is written counts.
+    assert "writing drill" in system and "spelling" in system.lower() and "speech-recognition" not in system
+    assert f"The learner wrote: {WRITTEN['said']}" in user
+
+
+def test_a_spoken_sentence_is_still_judged_as_speech(client, model):
+    model.reply = VERDICT
+    client.post("/api/patterns/should-have/check", json=ATTEMPT)
+    system, user = model.calls[0]
+    assert "speaking drill" in system and "speech-recognition transcript" in system
+    assert f"The learner said: {ATTEMPT['said']}" in user
+
+
+@pytest.mark.parametrize("said", ["I should have left earlier.", " I should  have left earlier. ", "I should have left earlier"])
+def test_the_model_answer_written_as_it_is_needs_no_model(client, said):
+    # The LLM is not mocked here. A missing mark at the very end is no mistake.
+    checked = client.post("/api/patterns/should-have/check", json={**WRITTEN, "said": said})
+    assert checked.json() == {"correct": True, "improved": "I should have left earlier.", "explanation": None}
+
+
+@pytest.mark.parametrize("said", ["i should have left earlier.", "I should, have left earlier."])
+def test_the_model_answer_written_differently_is_judged(client, model, said):
+    model.reply = VERDICT
+    assert client.post("/api/patterns/should-have/check", json={**WRITTEN, "said": said}).json()["correct"] is False
+
+
+def test_rounds_of_speaking_and_writing_are_recorded_apart(client):
+    client.post("/api/patterns/should-have/results", json={"correct": 3, "total": 5})
+    saved = client.post("/api/patterns/should-have/results", json={"correct": 5, "total": 5, "mode": "writing"}).json()
+    assert (saved["sessions"], saved["last_correct"], saved["last_total"]) == (1, 3, 5)
+    written = saved["written"]
+    assert (written["sessions"], written["last_correct"], written["last_total"]) == (1, 5, 5)
+    assert written["practiced_at"].endswith("Z")
+    listed = {p["id"]: p for p in client.get("/api/patterns").json()}
+    assert listed["should-have"] == saved
+    assert listed["id-like"]["written"]["sessions"] == 0
+
+
+def test_a_mode_must_be_speaking_or_writing(client):
+    assert client.post("/api/patterns/should-have/check", json={**ATTEMPT, "mode": "singing"}).status_code == 422

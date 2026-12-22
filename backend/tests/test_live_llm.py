@@ -263,3 +263,20 @@ def test_a_word_of_a_verb_in_two_parts_names_the_whole_verb(client, german):
     response = client.post("/api/lookup", json={"word": "fängt", "sentence": "Der Film fängt um acht Uhr an."})
     assert response.status_code == 200, response.text
     assert "anfangen" in response.json()["phrase"]
+
+
+def test_a_misspelled_sentence_is_wrong_only_when_it_was_written(client):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    tried = {
+        "prompt": "그에게 진작 말했어야 했어.",
+        "answer": "I should have told him sooner.",
+        "said": "I shoud have told him earlier.",
+    }
+    checked = {
+        mode: client.post("/api/patterns/should-have/check", json={**tried, "mode": mode}) for mode in ("speaking", "writing")
+    }
+    assert all(response.status_code == 200 for response in checked.values()), checked
+    assert checked["speaking"].json()["correct"] is True
+    written = checked["writing"].json()
+    assert written["correct"] is False
+    assert "should" in written["improved"] and re.search("[가-힣]", written["explanation"])

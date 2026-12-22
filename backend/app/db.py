@@ -373,9 +373,25 @@ def choose_language(code: str | None) -> None:
     _chosen = code
 
 
+# On its own, as an older database has it made anew (`_add_mode_to_pattern_progress`).
+PATTERN_PROGRESS = """
+CREATE TABLE IF NOT EXISTS pattern_progress (
+    target TEXT NOT NULL,
+    pattern_id TEXT NOT NULL,
+    -- 'speaking' or 'writing': the rounds of each are counted apart.
+    mode TEXT NOT NULL DEFAULT 'speaking',
+    sessions INTEGER NOT NULL DEFAULT 0,
+    last_correct INTEGER,
+    last_total INTEGER,
+    practiced_at TEXT,
+    PRIMARY KEY (target, pattern_id, mode)
+);
+"""
+
 # `target` is the code of the language a row belongs to ("en", "de"). The tables without it
 # belong to a row that has it: a message to its conversation, a sentence to its video.
-SCHEMA = """
+SCHEMA = (
+    """
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 -- `custom` is 1 for a topic the learner added; the built-in ones cannot be removed. `category`
@@ -434,16 +450,9 @@ CREATE TABLE IF NOT EXISTS messages (
 CREATE INDEX IF NOT EXISTS messages_by_conversation ON messages (conversation_id, id);
 
 -- The learner's progress on a sentence pattern; the built-in patterns themselves are in the code.
-CREATE TABLE IF NOT EXISTS pattern_progress (
-    target TEXT NOT NULL,
-    pattern_id TEXT NOT NULL,
-    sessions INTEGER NOT NULL DEFAULT 0,
-    last_correct INTEGER,
-    last_total INTEGER,
-    practiced_at TEXT,
-    PRIMARY KEY (target, pattern_id)
-);
-
+"""
+    + PATTERN_PROGRESS
+    + """
 -- A YouTube video saved to study with. Only its subtitles are kept, as sentences with the
 -- seconds between which each is said; the video is played by YouTube's own player. `language`
 -- is the code of the subtitle track ("en-GB"). `level` is its CEFR level (A1-C2): estimated
@@ -622,6 +631,7 @@ CREATE TABLE IF NOT EXISTS reading_word_meanings (
     PRIMARY KEY (reading, language, word)
 );
 """
+)
 
 
 def _add_lines_to_saved_words(conn: sqlite3.Connection) -> None:
@@ -654,6 +664,22 @@ def _add_level_to_conversations(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE conversations ADD COLUMN level TEXT")
 
 
+def _add_mode_to_pattern_progress(conn: sqlite3.Connection) -> None:
+    """For a database from before patterns were practised in writing: what is there was spoken.
+    The mode is part of the table's key, which SQLite cannot change, so the table is made anew."""
+    if "mode" in [column["name"] for column in conn.execute("PRAGMA table_info(pattern_progress)")]:
+        return
+    # All or nothing: a table half moved would lose the progress.
+    conn.execute("BEGIN")
+    conn.execute("ALTER TABLE pattern_progress RENAME TO spoken_progress")
+    conn.execute(PATTERN_PROGRESS)
+    conn.execute(
+        """INSERT INTO pattern_progress (target, pattern_id, sessions, last_correct, last_total, practiced_at)
+           SELECT target, pattern_id, sessions, last_correct, last_total, practiced_at FROM spoken_progress"""
+    )
+    conn.execute("DROP TABLE spoken_progress")
+
+
 # Built-in tasks of the exam by the title they had before.
 RENAMED_EXAM_TASKS = {"Describing a picture": "Describing a scene"}
 
@@ -679,6 +705,7 @@ def init_db() -> None:
         _add_lines_to_saved_words(conn)
         _add_reading_lines_to_saved_words(conn)
         _add_level_to_conversations(conn)
+        _add_mode_to_pattern_progress(conn)
         _refresh_exam_tasks(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the

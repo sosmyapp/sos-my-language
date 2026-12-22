@@ -31,10 +31,11 @@ def test_a_chosen_theme_is_saved_and_leaves_the_language_alone(client):
         "feedback_language": "Korean",
         "theme": "sos-night",
         "level": "",
+        "mode": "speaking",
     }
     # Choosing the language again keeps the theme.
     client.put("/api/settings", json={"feedback_language": "Japanese"})
-    assert client.get("/api/settings").json() == {"feedback_language": "Japanese", "theme": "sos-night", "level": ""}
+    assert client.get("/api/settings").json() == {"feedback_language": "Japanese", "theme": "sos-night", "level": "", "mode": "speaking"}
 
 
 def test_an_unknown_theme_is_refused(client):
@@ -167,8 +168,17 @@ def test_a_level_is_cleared_and_leaves_the_other_settings_alone(client):
         "feedback_language": "Korean",
         "theme": "",
         "level": "",
+        "mode": "speaking",
     }
 
 
 def test_a_level_that_is_not_one_is_refused(client):
     assert client.put("/api/settings", json={"level": "B3"}).status_code == 422
+
+
+def test_the_mode_chosen_last_is_remembered(client):
+    assert client.get("/api/settings").json()["mode"] == "speaking"
+    assert client.put("/api/settings", json={"mode": "writing"}).json()["mode"] == "writing"
+    client.put("/api/settings", json={"theme": "sos"})
+    assert client.get("/api/settings").json()["mode"] == "writing"
+    assert client.put("/api/settings", json={"mode": "singing"}).status_code == 422
