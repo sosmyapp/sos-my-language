@@ -133,3 +133,14 @@ def test_an_unknown_conversation_is_not_found(client):
     assert client.delete("/api/conversations/999").status_code == 404
     assert client.post("/api/conversations/999/messages", json={"text": "Hello."}).status_code == 404
     assert client.post("/api/conversations/999/reply").status_code == 404
+
+
+def test_a_conversation_is_held_by_speaking_or_by_writing(client, tutor):
+    spoken = start(client)
+    written = client.post("/api/conversations", json={"topic_id": 1, "mode": "writing"}).json()
+    assert (spoken["mode"], written["mode"]) == ("speaking", "writing")
+    for started in (spoken, written):
+        turn(client, started["id"])
+    assert [c["mode"] for c in client.get("/api/conversations").json()] == ["writing", "speaking"]
+    assert client.get(f"/api/conversations/{written['id']}").json()["mode"] == "writing"
+    assert client.post("/api/conversations", json={"topic_id": 1, "mode": "singing"}).status_code == 422

@@ -9,7 +9,7 @@ from .db import current_language, get_connection
 from .llm import LLMError
 from .review import Review, write_review
 from .languages.base import Card
-from .settings import learner_level
+from .settings import Mode, learner_level
 from .web import APIRouter, BaseModel, Field, HTTPException, Response
 
 router = APIRouter(prefix="/api")
@@ -47,6 +47,8 @@ class Conversation(BaseModel):
     background: str | None = None
     # The CEFR level it is held at; None for one held slightly above the learner.
     level: str | None = None
+    # Whether the learner speaks or writes in it.
+    mode: Mode = "speaking"
 
     def setting(self) -> str:
         """The situation as the tutor is told it, with the background when there is one."""
@@ -61,7 +63,8 @@ class ConversationSummary(BaseModel):
     topic_id: int | None
     title: str
     started_at: str
-    # How many times the learner spoke, and how many of those lines were corrected.
+    mode: Mode
+    # How many times the learner said or wrote something, and how many of those lines were corrected.
     turns: int
     corrections: int
 
@@ -70,6 +73,7 @@ class StartRequest(BaseModel):
     topic_id: int
     # The CEFR level to hold it at; the learner's level when left out.
     level: Literal["A1", "A2", "B1", "B2", "C1", "C2"] | None = None
+    mode: Mode = "speaking"
 
 
 class SayRequest(BaseModel):
@@ -113,7 +117,7 @@ def list_conversations() -> list[ConversationSummary]:
     with get_connection() as conn:
         rows = conn.execute(
             """
-            SELECT c.id, c.target AS language, c.topic_id, c.title, c.started_at,
+            SELECT c.id, c.target AS language, c.topic_id, c.title, c.started_at, c.mode,
                    COUNT(m.id) AS turns, COUNT(m.correction_improved) AS corrections
             FROM conversations c JOIN messages m ON m.conversation_id = c.id AND m.role = 'learner'
             WHERE c.target = ?
@@ -154,8 +158,8 @@ def start_conversation(body: StartRequest) -> Conversation:
         opener = task.opener if task else topic["opener"]
         background = "\n\n".join(filter(None, [topic["background"], _card(task.card) if task and task.card else None]))
         created = conn.execute(
-            "INSERT INTO conversations (target, topic_id, title, situation, background, level)"
-            " VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO conversations (target, topic_id, title, situation, background, level, mode)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
                 topic["target"],
                 body.topic_id,
@@ -163,6 +167,7 @@ def start_conversation(body: StartRequest) -> Conversation:
                 topic["situation"],
                 background or None,
                 level,
+                body.mode,
             ),
         )
         conn.execute(
@@ -189,7 +194,7 @@ def delete_conversation(conversation_id: int) -> Response:
 
 @router.post("/conversations/{conversation_id}/messages", response_model=SavedMessage, status_code=201)
 def say(conversation_id: int, body: SayRequest) -> SavedMessage:
-    """Save what the learner just said. The tutor's answer is asked for separately, so a failed
+    """Save what the learner just said or wrote. The tutor's answer is asked for separately, so a failed
     answer does not lose the line."""
     with get_connection() as conn:
         saved = _load(conn, conversation_id)
@@ -224,7 +229,7 @@ def reply(conversation_id: int) -> TutorReply:
         raise HTTPException(status_code=409, detail="There is nothing new to reply to.")
     try:
         result = tutor_reply(
-            saved.setting(), [Message(role=m.role, text=m.text) for m in saved.messages], saved.level
+            saved.setting(), [Message(role=m.role, text=m.text) for m in saved.messages], saved.level, saved.mode
         )
     except LLMError as e:
         raise HTTPException(status_code=502, detail=str(e)) from e
@@ -250,7 +255,7 @@ def review(conversation_id: int) -> Review:
     if all(m.role != "learner" for m in saved.messages):
         raise HTTPException(status_code=409, detail="Nothing was said in this conversation yet.")
     try:
-        written = write_review(saved.setting(), [(m.role, m.text, m.correction) for m in saved.messages])
+        written = write_review(saved.setting(), [(m.role, m.text, m.correction) for m in saved.messages], saved.mode)
     except LLMError as e:
         raise HTTPException(status_code=502, detail=str(e)) from e
     with get_connection() as conn:

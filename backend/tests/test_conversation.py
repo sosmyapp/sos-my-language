@@ -86,3 +86,38 @@ def test_the_model_is_told_the_learner_spoke(client, model):
     model.reply = json.dumps({"reply": "Nice!", "correction": None})
     client.post(f"/api/conversations/{say(client)}/reply")
     assert "Never correct punctuation" in model.system
+
+
+def write(client, text: str) -> int:
+    """Start a written conversation, add what the learner wrote, and return its id."""
+    started = client.post("/api/conversations", json={"topic_id": 1, "mode": "writing"}).json()
+    assert client.post(f"/api/conversations/{started['id']}/messages", json={"text": text}).status_code == 201
+    return started["id"]
+
+
+def test_a_written_conversation_is_held_and_corrected_as_writing(client, model):
+    fix = {"original": "i went too the beach", "improved": "I went to the beach.", "explanation": "Spelling."}
+    model.reply = json.dumps({"reply": "Nice!", "correction": fix})
+    assert client.post(f"/api/conversations/{write(client, 'i went too the beach')}/reply").json()["correction"] == fix
+    assert "written messages" in model.system and "spelling" in model.system.lower()
+    assert "speech-recognition" not in model.system and "aloud" not in model.system
+
+
+def test_a_spoken_conversation_is_still_corrected_as_speech(client, model):
+    model.reply = json.dumps({"reply": "Nice!", "correction": None})
+    client.post(f"/api/conversations/{say(client)}/reply")
+    assert "spoken conversation" in model.system and "speech-recognition transcripts" in model.system
+    assert "read aloud" in model.system and "written messages" not in model.system
+
+
+def test_a_fix_of_spelling_or_capitals_is_kept_in_writing(client, model):
+    fix = {"original": "i'm good", "improved": "I'm good", "explanation": "Capital I."}
+    model.reply = json.dumps({"reply": "Good!", "correction": fix})
+    assert client.post(f"/api/conversations/{write(client, 'i am good')}/reply").json()["correction"] == fix
+
+
+@pytest.mark.parametrize("improved", ["I'm good", "I’m  good", "I'm good."])
+def test_a_fix_that_changes_nothing_or_only_adds_the_last_mark_is_dropped_in_writing(client, model, improved):
+    fix = {"original": "I'm good", "improved": improved, "explanation": "Add a period."}
+    model.reply = json.dumps({"reply": "Good!", "correction": fix})
+    assert client.post(f"/api/conversations/{write(client, fix['original'])}/reply").json()["correction"] is None
