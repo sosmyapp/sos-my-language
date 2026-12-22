@@ -25,6 +25,7 @@ from .transcribe import transcribe
 from .translations import router as translations_router
 from .videos import router as videos_router
 from .word_lookup import router as word_lookup_router
+from .writings import router as writings_router
 
 
 llm.send = via_litellm.send
@@ -51,6 +52,7 @@ app.include_router(videos_router)
 app.include_router(similar_videos_router)
 app.include_router(translations_router)
 app.include_router(word_lookup_router)
+app.include_router(writings_router)
 
 
 class TranscriptResponse(BaseModel):

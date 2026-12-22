@@ -8,6 +8,7 @@ from .patterns import PATTERNS
 from .reading import READING_LEVELS
 from .speaking import OPENERS as EXAM_OPENERS
 from .speaking import SPEAKING_LEVELS
+from .writing import WRITING_LEVELS
 
 # Small numbers as words, with their figures. "Un" and "una" are left out: they are articles far
 # more often than numbers, and the gender of an article is worth hearing.
@@ -85,4 +86,5 @@ SPANISH = Language(
     text_address='Say "tú" to the learner, in words that need neither a masculine nor a feminine form for them.',
     reading_levels=READING_LEVELS,
     speaking_levels=SPEAKING_LEVELS,
+    writing_levels=WRITING_LEVELS,
 )

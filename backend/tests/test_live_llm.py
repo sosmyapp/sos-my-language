@@ -291,3 +291,19 @@ def test_a_misspelled_message_is_corrected_in_a_written_conversation(client):
     correction = response.json()["correction"]
     assert correction is not None
     assert "really" in correction["improved"] and "friends" in correction["improved"]
+
+
+def test_a_text_for_a_task_is_corrected_in_the_own_language(client, german):
+    client.put("/api/settings", json={"feedback_language": "Korean"})
+    response = client.post("/api/writings", json={"level": "A2", "task": 0, "topic": "zu spät kommen"})
+    assert response.status_code == 201, response.text
+    writing = response.json()
+    assert writing["task"]["points"] and GERMAN_WORD.search(" ".join(writing["task"]["instructions"]))
+    assert re.search("[가-힣]", writing["task"]["own"])
+    text = "Hallo Anna, ich komme spät, weil mein Bus ist kaputt. Wir treffen uns um 8 Uhr im Kino. Bis gleich!"
+    response = client.post(f"/api/writings/{writing['id']}/feedback", json={"text": text})
+    assert response.status_code == 200, response.text
+    feedback = response.json()["feedback"]
+    assert len(feedback["points"]) == len(writing["task"]["points"]) and feedback["example"]
+    assert re.search("[가-힣]", feedback["summary"]) and re.search("[가-힣]", feedback["grammar"]["note"])
+    assert any("kaputt ist" in fix["improved"] for fix in feedback["corrections"])

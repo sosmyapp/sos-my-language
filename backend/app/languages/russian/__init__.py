@@ -6,6 +6,7 @@ from .patterns import PATTERNS
 from .reading import READING_LEVELS
 from .speaking import OPENERS as EXAM_OPENERS
 from .speaking import SPEAKING_LEVELS
+from .writing import WRITING_LEVELS
 
 # Small numbers as words, with their figures. "Одна", "одно", and "две" are the forms of
 # "один" and "два" before a feminine or neuter noun.
@@ -67,4 +68,5 @@ RUSSIAN = Language(
     text_address='Say "ты" to the learner, in words that need neither a masculine nor a feminine form for them.',
     reading_levels=READING_LEVELS,
     speaking_levels=SPEAKING_LEVELS,
+    writing_levels=WRITING_LEVELS,
 )

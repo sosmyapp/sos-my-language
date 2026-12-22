@@ -12,6 +12,8 @@ import SettingsView from '../views/SettingsView.vue'
 import VideosView from '../views/VideosView.vue'
 import VideoView from '../views/VideoView.vue'
 import WordsView from '../views/WordsView.vue'
+import WritingsView from '../views/WritingsView.vue'
+import WritingView from '../views/WritingView.vue'
 
 const idProp = (route: { params: Record<string, string | string[]> }) => ({ id: Number(route.params.id) })
 
@@ -35,6 +37,8 @@ export default createRouter({
     { path: '/videos/:id(\\d+)', name: 'video', component: VideoView, props: idProp },
     { path: '/readings', name: 'readings', component: ReadingsView },
     { path: '/readings/:id(\\d+)', name: 'reading', component: ReadingView, props: idProp },
+    { path: '/writings', name: 'writings', component: WritingsView },
+    { path: '/writings/:id(\\d+)', name: 'writing', component: WritingView, props: idProp },
     { path: '/corrections', name: 'corrections', component: CorrectionsView },
     { path: '/settings', name: 'settings', component: SettingsView },
     { path: '/:pathMatch(.*)*', redirect: '/' },

@@ -318,5 +318,27 @@
   "Talking about a text": "谈论一篇短文",
   "As in a speaking exam: the learner reads a short text shown on a card, sums up its main points and gives their view on it, and the two discuss it.": "就像口语考试中那样：你阅读卡片上的一篇短文，归纳它的要点并说出你的看法，然后你们一起讨论。",
   "Negotiating a decision": "协商做决定",
-  "As in a speaking exam: the tutor and the learner have to choose among a few proposals, weigh them, argue for their choice, and reach an agreement.": "就像口语考试中那样：你和对方要在几个方案中做出选择，权衡利弊，为自己的选择提出理由，并达成一致。"
+  "As in a speaking exam: the tutor and the learner have to choose among a few proposals, weigh them, argue for their choice, and reach an agreement.": "就像口语考试中那样：你和对方要在几个方案中做出选择，权衡利弊，为自己的选择提出理由，并达成一致。",
+
+  "An email": "电子邮件",
+  "A letter": "信件",
+  "A message": "消息",
+  "A form about yourself": "个人信息表",
+  "About yourself": "自我介绍",
+  "A diary entry": "日记",
+  "A forum post": "论坛帖子",
+  "An opinion": "观点",
+  "An essay": "议论文",
+  "An article": "文章",
+  "A story": "故事",
+  "Answers about a text": "回答关于文章的问题",
+  "Retelling a text": "复述文章",
+  "Rewriting a text": "改写文章",
+  "Points for a talk": "发言要点",
+  "Advice": "建议",
+  "An email to a friend": "给朋友的邮件",
+  "A formal email": "正式邮件",
+  "A letter recommending something": "推荐某事物的信",
+  "An official letter": "公函",
+  "A letter about a person": "介绍某个人的信"
 }
