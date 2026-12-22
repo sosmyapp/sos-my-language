@@ -26,7 +26,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **A summary at the end**: wrap a conversation up to see how it went: what you did well, what to work on next, and a few expressions worth trying next time.
 - **53 topics in 10 categories**: everyday chat, work, school, shopping, food, travel, services, home, giving your opinion, and exam practice: the tasks of the speaking part of the language's exam (Goethe, Cambridge, DELE, ТРКИ, TOPIK), level by level.
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it, or write it, in the language you practise, five sentences a round, and each one is checked.
-- **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
+- **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, or write it down as dictation, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type, pick from suggestions (from the exam's topics or from any area of life), or leave to chance. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud, or put the wrong one right in writing, until it comes out right.
@@ -341,6 +341,15 @@ the words that were not heard and what was heard in their place ("gaps" heard as
 try, right or not, is also logged with the sentence and what was heard, so the words you are
 often not heard saying can be looked into later.
 
+**Dictation.** With **Writing** chosen at the top of a video's page, its sentences are hidden and
+"Dictation" takes the place of "Say it after": the sentence is played, as often and as slowly as
+you like, and you write down what you hear. Spelling counts; capitals, punctuation, hyphens, and
+whether a number is written as a figure do not, since they cannot be heard, and Korean is compared
+by its letters, wherever the spaces fall. The words that are not right are underlined, and a label
+stands where some are missing. The sentence is shown once it is right or with "Show the answer", and
+Enter goes on to the next one. Each sentence keeps its best score, apart from that of shadowing, and
+one not written right goes to the Corrections page. No LLM is used for this.
+
 **Translation.** "Translation" on a video's page shows each sentence in your feedback
 language under the original. The first time it is turned on for a video, all of the video's
 sentences are sent to the LLM, a few dozen at a time, and translated; the translations are kept
@@ -474,8 +483,9 @@ right yourself; "Show a hint" shows the explanation, which often names the answe
 capitals, and punctuation count (only the mark at the very end does not); the words that are not
 right are underlined, and a label stands where some are missing (with the answer shown, it names them). "Show the answer" shows the better
 sentence, after which a sentence that is right in another way can be counted by hand; writing it again
-hides it again. Right answers in writing are counted apart from those in speaking. The sentences
-of videos are only practised by speaking.
+hides it again. Right answers in writing are counted apart from those in speaking. The tab of the
+sentences of videos is for **Dictation** in writing: the sentence is read aloud and written down, and
+checked as on the video's page.
 
 A correction can be removed from the list; one from a conversation
 stays in that conversation. Deleting a conversation removes its corrections. In pattern
