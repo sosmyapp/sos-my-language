@@ -4,9 +4,8 @@ the language being practised."""
 from dataclasses import asdict
 
 import sqlite3
-import unicodedata
 
-from .conversation import alike
+from .conversation import alike, written_alike
 from .corrections import _words, keep_mistake
 from .db import current_language, get_connection
 from .languages import LEVELS, Pattern
@@ -358,18 +357,12 @@ def write_exercises(pattern_id: str) -> Exercises:
     return written
 
 
-def _written_alike(text: str, answer: str) -> bool:
-    """Whether a sentence is written as the answer is, letter by letter; only its last mark may be missing."""
-    text, answer = (" ".join(unicodedata.normalize("NFC", s).replace("’", "'").split()) for s in (text, answer))
-    return text in (answer, answer.rstrip(".!?。"))
-
-
 @router.post("/patterns/{pattern_id}/check", response_model=Verdict)
 def check(pattern_id: str, body: Attempt) -> Verdict:
     """Judge what the learner said or wrote for one sentence of a round."""
     pattern = _pattern(pattern_id)
     if body.mode == "writing":
-        same = _written_alike(body.said, body.answer)
+        same = written_alike(body.said, body.answer)
     else:
         same = alike(_words(body.said), _words(body.answer))
     if same:

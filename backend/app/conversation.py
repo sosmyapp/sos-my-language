@@ -1,6 +1,7 @@
 """The tutor's side of a spoken conversation: the next line, and a fix for what was just said."""
 
 import string
+import unicodedata
 from typing import Literal
 
 from .db import current_language
@@ -75,6 +76,12 @@ def alike(words: list[str], other: list[str]) -> bool:
     if current_language().spaces_heard:
         return words == other
     return "".join(words) == "".join(other)
+
+
+def written_alike(text: str, answer: str) -> bool:
+    """Whether a sentence is written as the answer is, letter by letter; only its last mark may be missing."""
+    text, answer = (" ".join(unicodedata.normalize("NFC", s).replace("’", "'").split()) for s in (text, answer))
+    return text in (answer, answer.rstrip(".!?。"))
 
 
 # How the tutor speaks in a conversation held at no level.
