@@ -643,13 +643,20 @@ CREATE TABLE IF NOT EXISTS reading_word_meanings (
 )
 
 
+def _begin(conn: sqlite3.Connection) -> None:
+    """Has the changes that follow made all or none. An earlier change of the same update may have
+    begun already; then these join it."""
+    if not conn.in_transaction:
+        conn.execute("BEGIN")
+
+
 def _add_lines_to_saved_words(conn: sqlite3.Connection) -> None:
     """For a database from before saved words knew the sentence of a video they were saved from:
     it is found by its text, where that is said once in all the videos."""
     if "line" in [column["name"] for column in conn.execute("PRAGMA table_info(saved_words)")]:
         return
     # Both or neither: the words are looked for only while the column is missing.
-    conn.execute("BEGIN")
+    _begin(conn)
     conn.execute("ALTER TABLE saved_words ADD COLUMN line INTEGER REFERENCES video_lines(id) ON DELETE SET NULL")
     conn.execute(
         """UPDATE saved_words SET line = (
@@ -691,7 +698,7 @@ def _add_dictation_to_video_lines(conn: sqlite3.Connection) -> None:
     """For a database from before the sentences of videos were written down as heard."""
     if "written" not in [column["name"] for column in conn.execute("PRAGMA table_info(video_lines)")]:
         # Both or neither: they are looked for by the first.
-        conn.execute("BEGIN")
+        _begin(conn)
         conn.execute("ALTER TABLE video_lines ADD COLUMN best_written INTEGER")
         conn.execute("ALTER TABLE video_lines ADD COLUMN written INTEGER NOT NULL DEFAULT 0")
 
@@ -702,7 +709,7 @@ def _add_mode_to_pattern_progress(conn: sqlite3.Connection) -> None:
     if "mode" in [column["name"] for column in conn.execute("PRAGMA table_info(pattern_progress)")]:
         return
     # All or nothing: a table half moved would lose the progress.
-    conn.execute("BEGIN")
+    _begin(conn)
     conn.execute("ALTER TABLE pattern_progress RENAME TO spoken_progress")
     conn.execute(PATTERN_PROGRESS)
     conn.execute(
