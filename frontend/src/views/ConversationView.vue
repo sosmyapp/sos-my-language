@@ -4,6 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import CorrectionCard from '../components/CorrectionCard.vue'
 import DeliveryNote from '../components/DeliveryNote.vue'
+import ModeMark from '../components/ModeMark.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import ReviewCard from '../components/ReviewCard.vue'
 import { useSpeech } from '../composables/useSpeech'
@@ -74,7 +75,7 @@ onBeforeUnmount(() => speech.stop())
       <header class="mt-2 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 class="text-2xl font-semibold">{{ tc(conversation.title) }}</h1>
-          <p class="text-sm text-base-content/70">{{ startedOn(conversation.started_at) }} · {{ tc(conversation.situation) }}</p>
+          <p class="text-sm text-base-content/70"><ModeMark :mode="conversation.mode" /> {{ startedOn(conversation.started_at) }} · {{ tc(conversation.situation) }}</p>
         </div>
         <RouterLink
           v-if="conversation.topic_id !== null"

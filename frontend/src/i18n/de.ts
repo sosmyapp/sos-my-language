@@ -76,6 +76,8 @@ const de: Record<keyof typeof en, string> = {
   'home.headline2': 'Hilfe ist unterwegs.',
   'home.intro':
     'Wähle ein Thema und sprich einfach drauflos. Dein Gesprächspartner antwortet dir mündlich und verbessert nebenbei, was du auf {language} sagst.',
+  'home.introWriting':
+    'Wähle ein Thema und schreib einfach los, wie in einem Messenger. Dein Gesprächspartner schreibt zurück und verbessert nebenbei, was du auf {language} schreibst – auch die Rechtschreibung.',
   'home.categories': 'Themenkategorien',
   'home.deleteTopic': 'Thema {title} löschen',
   'home.ownTitle': 'Ein eigenes Thema',
@@ -116,6 +118,8 @@ const de: Record<keyof typeof en, string> = {
   'practice.savedAfter':
     ' gespeichert. Sprich ruhig weiter und schließ das Gespräch später noch einmal ab, um eine neue Zusammenfassung zu bekommen.',
   'practice.startSpeaking': 'Jetzt sprechen',
+  'practice.writeMessage': 'Nachricht auf {language} schreiben',
+  'practice.send': 'Senden',
   'practice.askAgain': 'Antwort erneut anfordern',
   'practice.wrapUp': 'Abschließen',
   'practice.notFound': 'Dieses Thema gibt es nicht.',
@@ -129,7 +133,7 @@ const de: Record<keyof typeof en, string> = {
 
   'review.title': 'So lief es',
   'review.summary': 'Zusammenfassung',
-  'review.turns': 'Redebeiträge',
+  'review.turns': 'Beiträge',
   'review.corrections': 'Korrekturen',
   'review.clarity': 'Deutlichkeit',
   'review.pace': 'Wörter/Min.',
@@ -277,7 +281,7 @@ const de: Record<keyof typeof en, string> = {
   'history.intro':
     'Deine Gespräche. Sie werden laufend auf diesem Gerät gespeichert.',
   'history.none': 'Noch keine Gespräche. Sie erscheinen hier, sobald du in einem etwas gesagt hast.',
-  'history.turns': '{n} Redebeitrag | {n} Redebeiträge',
+  'history.turns': '{n} Beitrag | {n} Beiträge',
   'history.corrections': '{n} Korrektur | {n} Korrekturen',
   'history.delete': 'Gespräch {title} löschen',
   'history.back': '‹ Verlauf',

@@ -75,6 +75,8 @@ const es: Record<keyof typeof en, string> = {
   'home.headline2': 'La ayuda está en camino.',
   'home.intro':
     'Elige un tema y conversa en voz alta. Tu interlocutor responde por voz y va corrigiendo lo que dices en {language}.',
+  'home.introWriting':
+    'Elige un tema y conversa por escrito, como en un chat. Tu interlocutor te responde por escrito y va corrigiendo lo que escribes en {language}, también la ortografía.',
   'home.categories': 'Categorías de temas',
   'home.deleteTopic': 'Eliminar el tema {title}',
   'home.ownTitle': 'Un tema propio',
@@ -114,6 +116,8 @@ const es: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Guardado con esta conversación en ',
   'practice.savedAfter': '. Sigue hablando si quieres y concluye de nuevo para obtener un resumen nuevo.',
   'practice.startSpeaking': 'Empezar a hablar',
+  'practice.writeMessage': 'Escribe un mensaje en {language}',
+  'practice.send': 'Enviar',
   'practice.askAgain': 'Pedir la respuesta otra vez',
   'practice.wrapUp': 'Concluir',
   'practice.notFound': 'Este tema no existe.',

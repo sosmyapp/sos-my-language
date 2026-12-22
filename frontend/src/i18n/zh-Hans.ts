@@ -71,6 +71,8 @@ const zhHans: Record<keyof typeof en, string> = {
   'home.headline1': '话到嘴边说不出？',
   'home.headline2': '救援马上就到。',
   'home.intro': '选一个话题，开口聊起来。对方会用语音回答，并随时纠正你的{language}。',
+  'home.introWriting':
+    '选一个话题，像发消息一样用文字聊起来。对方会用文字回复，并随时纠正你的{language}，包括拼写。',
   'home.categories': '话题分类',
   'home.deleteTopic': '删除话题“{title}”',
   'home.ownTitle': '自定义话题',
@@ -110,6 +112,8 @@ const zhHans: Record<keyof typeof en, string> = {
   'practice.savedBefore': '总结已随这次对话保存到',
   'practice.savedAfter': '。想聊可以接着聊，之后再点“总结一下”就能得到新的总结。',
   'practice.startSpeaking': '开始说话',
+  'practice.writeMessage': '用{language}写消息',
+  'practice.send': '发送',
   'practice.askAgain': '重新获取回复',
   'practice.wrapUp': '总结一下',
   'practice.notFound': '这个话题不存在。',

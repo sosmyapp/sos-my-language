@@ -3,11 +3,13 @@ import LookupText from '../components/LookupText.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { api } from '../api'
-import { LEVELS } from '../stores/settings'
+import { LEVELS, useSettingsStore } from '../stores/settings'
 import CorrectionCard from '../components/CorrectionCard.vue'
 import DeliveryNote from '../components/DeliveryNote.vue'
+import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import ReviewCard from '../components/ReviewCard.vue'
+import WritingField from '../components/WritingField.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useSpeech } from '../composables/useSpeech'
 import { percent, useModelsStore } from '../stores/models'
@@ -21,6 +23,7 @@ const props = defineProps<{ id: number }>()
 const CARD_HEADINGS = { scene: 'exam.scene', data: 'exam.data', text: 'exam.text', points: 'exam.points' } as const
 
 const store = usePracticeStore()
+const settings = useSettingsStore()
 const speech = useSpeech()
 const recorder = useRecorder()
 
@@ -29,6 +32,8 @@ const error = ref('') // Problems of this page: loading the topic, the microphon
 // The tutor's newest line is heard first; its text is shown only on request.
 const showLatest = ref(false)
 const bottom = ref<HTMLElement | null>(null)
+const text = ref('') // What the learner is writing.
+const field = ref<InstanceType<typeof WritingField> | null>(null)
 
 const busy = computed(() => store.phase !== 'idle')
 // Set while the speech recognition model is still downloading, which the first recording waits for.
@@ -45,8 +50,9 @@ watch(
 )
 const latestTutor = computed(() => store.messages.map((m) => m.role).lastIndexOf('tutor'))
 
+// In writing the line is there to read; it is read aloud only on request.
 function hear(text: string | null) {
-  if (!text) return
+  if (!text || store.mode === 'writing') return
   showLatest.value = false
   speech.speak(text)
 }
@@ -59,8 +65,10 @@ const task = computed(() => (store.level ? store.topic?.tasks?.[store.level] : u
 
 function begin(topic: Topic) {
   recorder.release()
-  store.begin(topic, level.value)
+  speech.stop()
+  store.begin(topic, level.value, settings.mode)
   error.value = ''
+  text.value = ''
   hear(store.messages[0].text)
 }
 
@@ -82,6 +90,15 @@ async function stopSpeaking() {
     return
   }
   hear(await store.say(audio))
+}
+
+async function send() {
+  if (busy.value || store.awaitingReply || !text.value.trim()) return
+  error.value = ''
+  speech.stop()
+  const sent = store.write(text.value)
+  text.value = ''
+  await sent
 }
 
 function wrapUp() {
@@ -114,6 +131,18 @@ watch(
     bottom.value?.scrollIntoView?.({ behavior: 'smooth', block: 'end' })
   },
 )
+// Ready to be written in as soon as the page or the mode shows the field.
+watch(field, (shown) => shown?.focus())
+// The switch works until the learner has said something.
+watch(
+  () => settings.mode,
+  (mode) => {
+    if (store.underWay || !store.messages.length) return
+    speech.stop()
+    store.mode = mode
+    hear(store.messages[0].text)
+  },
+)
 watch(() => props.id, load)
 onMounted(load)
 onBeforeUnmount(() => {
@@ -124,7 +153,10 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="mx-auto max-w-3xl p-4 sm:p-6">
-    <RouterLink class="link text-sm" :to="{ name: 'home' }">{{ t('practice.allTopics') }}</RouterLink>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <RouterLink class="link text-sm" :to="{ name: 'home' }">{{ t('practice.allTopics') }}</RouterLink>
+      <ModeSwitch :disabled="store.underWay || busy || recorder.recording.value" />
+    </div>
 
     <div v-if="loading" class="flex justify-center py-16">
       <MorseSignal animated />
@@ -187,14 +219,14 @@ onBeforeUnmount(() => {
           <div class="chat" :class="message.role === 'tutor' ? 'chat-start' : 'chat-end'">
             <div class="chat-header text-xs text-base-content/60">{{ message.role === 'tutor' ? t('common.partner') : t('common.you') }}</div>
             <div class="chat-bubble" :class="message.role === 'learner' ? 'chat-bubble-primary' : ''">
-              <template v-if="i === latestTutor && !showLatest">
+              <template v-if="i === latestTutor && !showLatest && store.mode === 'speaking'">
                 <span class="italic opacity-70">{{ speech.speaking.value ? t('practice.speaking') : t('practice.listenFirst') }}</span>
               </template>
               <LookupText v-else-if="message.role === 'tutor'" :text="message.text" /><template v-else>{{ message.text }}</template>
             </div>
             <div v-if="i === latestTutor" class="chat-footer mt-1 flex gap-1">
-              <button class="btn btn-xs" @click="speech.speak(message.text)">{{ t('practice.replay') }}</button>
-              <button v-if="!showLatest" class="btn btn-xs" @click="showLatest = true">{{ t('practice.showText') }}</button>
+              <button class="btn btn-xs" @click="speech.speak(message.text)">{{ t(store.mode === 'writing' ? 'common.hearIt' : 'practice.replay') }}</button>
+              <button v-if="!showLatest && store.mode === 'speaking'" class="btn btn-xs" @click="showLatest = true">{{ t('practice.showText') }}</button>
             </div>
             <DeliveryNote v-else-if="message.delivery" :delivery="message.delivery" />
           </div>
@@ -232,7 +264,20 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="sticky bottom-0 mt-4 flex flex-wrap items-center justify-center gap-2 bg-base-200 py-4">
-        <button v-if="recorder.recording.value" class="btn btn-error btn-lg" @click="stopSpeaking">
+        <form v-if="store.mode === 'writing'" class="flex w-full flex-wrap items-end justify-end gap-2" @submit.prevent="send">
+          <WritingField
+            ref="field"
+            v-model="text"
+            class="basis-full"
+            :label="t('practice.writeMessage', { language: settings.learningName })"
+            :maxlength="2000"
+            @enter="send"
+          />
+          <button v-if="store.awaitingReply && !busy" type="button" class="btn" @click="retryReply">{{ t('practice.askAgain') }}</button>
+          <button v-if="store.canWrapUp" type="button" class="btn" :disabled="busy" @click="wrapUp">{{ t('practice.wrapUp') }}</button>
+          <button class="btn btn-primary" :disabled="busy || store.awaitingReply || !text.trim()">{{ t('practice.send') }}</button>
+        </form>
+        <button v-else-if="recorder.recording.value" class="btn btn-error btn-lg" @click="stopSpeaking">
           <span class="inline-block size-3 animate-pulse rounded-full bg-current"></span>
           {{ t('common.stop') }}
         </button>

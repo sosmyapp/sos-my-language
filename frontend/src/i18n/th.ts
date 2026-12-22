@@ -74,6 +74,8 @@ const th: Record<keyof typeof en, string> = {
   'home.headline2': 'ตัวช่วยมาแล้ว',
   'home.intro':
     'เลือกหัวข้อแล้วพูดออกเสียงได้เลย คู่สนทนาจะตอบด้วยเสียงและช่วยแก้{language}ของคุณไปพร้อมกัน',
+  'home.introWriting':
+    'เลือกหัวข้อแล้วคุยกันด้วยการพิมพ์เหมือนในแอปแชต คู่สนทนาจะพิมพ์ตอบและช่วยแก้{language}ของคุณไปพร้อมกัน รวมถึงการสะกดด้วย',
   'home.categories': 'หมวดหัวข้อ',
   'home.deleteTopic': 'ลบหัวข้อ {title}',
   'home.ownTitle': 'หัวข้อของคุณเอง',
@@ -113,6 +115,8 @@ const th: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'บันทึกสรุปไว้กับบทสนทนานี้ในหน้า ',
   'practice.savedAfter': ' แล้ว จะคุยต่อก็ได้ แล้วกดสรุปผลอีกครั้งเพื่อรับสรุปใหม่',
   'practice.startSpeaking': 'เริ่มพูด',
+  'practice.writeMessage': 'เขียนข้อความเป็น{language}',
+  'practice.send': 'ส่ง',
   'practice.askAgain': 'ขอคำตอบอีกครั้ง',
   'practice.wrapUp': 'สรุปผล',
   'practice.notFound': 'ไม่มีหัวข้อนี้',
@@ -126,7 +130,7 @@ const th: Record<keyof typeof en, string> = {
 
   'review.title': 'ผลการสนทนา',
   'review.summary': 'สรุป',
-  'review.turns': 'จำนวนครั้งที่พูด',
+  'review.turns': 'ข้อความของคุณ',
   'review.corrections': 'ข้อแก้ไข',
   'review.clarity': 'ความชัดเจน',
   'review.pace': 'คำ/นาที',
@@ -271,7 +275,7 @@ const th: Record<keyof typeof en, string> = {
   'history.intro':
     'บทสนทนาของคุณจะบันทึกไว้ในอุปกรณ์เครื่องนี้ระหว่างที่คุย',
   'history.none': 'ยังไม่มีบทสนทนา เมื่อคุณพูดอะไรสักอย่างในบทสนทนาแล้ว บทสนทนานั้นจะมาอยู่ที่นี่',
-  'history.turns': 'พูด {n} ครั้ง',
+  'history.turns': 'ข้อความของคุณ {n} ข้อความ',
   'history.corrections': 'ข้อแก้ไข {n} ข้อ',
   'history.delete': 'ลบบทสนทนา {title}',
   'history.back': '‹ ประวัติ',

@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { api } from '../api'
 import { t } from '../i18n'
 import { transcribe, type Spoken, type Transcript } from '../transcribe'
-import type { Card, Correction, Level, Message, Phase, Review, Topic } from '../types'
+import type { Card, Correction, Delivery, Level, Message, Mode, Phase, Review, Topic } from '../types'
 
 /** The conversation in progress with the tutor. */
 export const usePracticeStore = defineStore('practice', {
@@ -10,6 +10,8 @@ export const usePracticeStore = defineStore('practice', {
     topic: null as Topic | null,
     // The level the conversation is held at, for a task of the exam; null for the learner's own.
     level: null as Level | null,
+    // Whether the learner speaks or writes in it; one conversation is all the one or all the other.
+    mode: 'speaking' as Mode,
     // What the exam shows the learner for the task, next to the conversation; null for most topics.
     card: null as Card | null,
     messages: [] as Message[],
@@ -25,6 +27,8 @@ export const usePracticeStore = defineStore('practice', {
     review: null as Review | null,
   }),
   getters: {
+    /** The learner has said something: the mode can no longer change. */
+    underWay: (state) => state.messages.length > 1,
     /** The learner spoke last: the tutor's reply is missing (it failed) or on its way. */
     awaitingReply: (state) => state.messages[state.messages.length - 1]?.role === 'learner',
     /** Something was said and answered, and it has not been reviewed yet. */
@@ -33,10 +37,11 @@ export const usePracticeStore = defineStore('practice', {
     },
   },
   actions: {
-    begin(topic: Topic, level: Level | null = null) {
+    begin(topic: Topic, level: Level | null = null, mode: Mode = 'speaking') {
       this.session++
       this.topic = topic
       this.level = level
+      this.mode = mode
       // A task of the exam opens with its line at the level, as the backend saves it.
       const task = level ? topic.tasks?.[level] : undefined
       this.messages = [{ role: 'tutor', text: task?.opener || topic.opener }]
@@ -82,15 +87,25 @@ export const usePracticeStore = defineStore('practice', {
         this.phase = 'idle'
         return null
       }
-      this.messages.push({
-        role: 'learner',
-        text: heard.text,
-        correction: null,
-        delivery:
-          heard.clarity === null
-            ? null
-            : { clarity: heard.clarity, unclearWords: heard.unclear_words, wordsPerMinute: heard.words_per_minute },
-      })
+      return this.add(
+        heard.text,
+        heard.clarity === null
+          ? null
+          : { clarity: heard.clarity, unclearWords: heard.unclear_words, wordsPerMinute: heard.words_per_minute },
+      )
+    },
+
+    /** Sends what the learner wrote; resolves with the tutor's reply. */
+    async write(text: string): Promise<string | null> {
+      // One line of the conversation, as each is told to the tutor.
+      const line = text.trim().replace(/\s+/g, ' ')
+      if (!line || this.awaitingReply) return null
+      return this.add(line, null)
+    },
+
+    /** Adds the learner's line to the conversation and gets the tutor's reply to it. */
+    async add(text: string, delivery: Delivery | null): Promise<string | null> {
+      this.messages.push({ role: 'learner', text, correction: null, delivery })
       this.unsaved = true
       // A review covers the conversation as it was; the backend drops it too.
       this.review = null
@@ -105,7 +120,7 @@ export const usePracticeStore = defineStore('practice', {
       this.phase = 'thinking'
       try {
         if (this.conversationId === null) {
-          const json = { topic_id: this.topic.id, ...(this.level ? { level: this.level } : {}) }
+          const json = { topic_id: this.topic.id, mode: this.mode, ...(this.level ? { level: this.level } : {}) }
           const started = await api<{ id: number }>('/conversations', { method: 'POST', json })
           if (session !== this.session) return null
           this.conversationId = started.id

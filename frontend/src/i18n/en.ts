@@ -71,6 +71,8 @@ export default {
   'home.headline2': 'Help is on the way.',
   'home.intro':
     'Pick a topic and talk it through out loud. Your partner answers by voice and fixes your {language} as you go.',
+  'home.introWriting':
+    'Pick a topic and write about it as in a messenger. Your partner writes back and fixes your {language} as you go, spelling included.',
   'home.categories': 'Topic categories',
   'home.deleteTopic': 'Delete the topic {title}',
   'home.ownTitle': 'A topic of your own',
@@ -110,6 +112,8 @@ export default {
   'practice.savedBefore': 'Saved with this conversation in ',
   'practice.savedAfter': '. Keep talking if you like, and wrap up again for a new summary.',
   'practice.startSpeaking': 'Start speaking',
+  'practice.writeMessage': 'Write a message in {language}',
+  'practice.send': 'Send',
   'practice.askAgain': 'Ask for the reply again',
   'practice.wrapUp': 'Wrap up',
   'practice.notFound': 'This topic does not exist.',

@@ -73,6 +73,8 @@ const ja: Record<keyof typeof en, string> = {
   'home.headline2': '今、助けに行きます。',
   'home.intro':
     'トピックを選んで、声に出して話してみましょう。相手が声で答え、話しながら{language}を直してくれます。',
+  'home.introWriting':
+    'トピックを選んで、メッセージのやり取りのように書いて会話しましょう。相手が文字で答え、{language}をつづりまでその場で直してくれます。',
   'home.categories': 'トピックのカテゴリー',
   'home.deleteTopic': 'トピック「{title}」を削除',
   'home.ownTitle': '自分のトピック',
@@ -112,6 +114,8 @@ const ja: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'この会話と一緒に',
   'practice.savedAfter': 'に保存しました。このまま会話を続けて、もう一度終了すれば新しいまとめを作れます。',
   'practice.startSpeaking': '話し始める',
+  'practice.writeMessage': '{language}でメッセージを書く',
+  'practice.send': '送信',
   'practice.askAgain': '返事をもう一度もらう',
   'practice.wrapUp': '会話を終える',
   'practice.notFound': 'このトピックは存在しません。',
@@ -125,7 +129,7 @@ const ja: Record<keyof typeof en, string> = {
 
   'review.title': '会話のふり返り',
   'review.summary': 'まとめ',
-  'review.turns': '発話数',
+  'review.turns': 'やり取り',
   'review.corrections': '添削',
   'review.clarity': '明瞭さ',
   'review.pace': '語/分',
@@ -271,7 +275,7 @@ const ja: Record<keyof typeof en, string> = {
   'history.intro':
     '会話は、話すたびにこのデバイスに保存されます。',
   'history.none': '会話はまだありません。会話でひと言でも話すと、ここに表示されます。',
-  'history.turns': '発話 {n}回',
+  'history.turns': 'やり取り {n}回',
   'history.corrections': '添削 {n}件',
   'history.delete': '会話「{title}」を削除',
   'history.back': '‹ 履歴',
