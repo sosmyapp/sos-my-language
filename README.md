@@ -28,13 +28,14 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **Sentence patterns by level**: 100 patterns from A1 to C2. You see a sentence in your own language and say it, or write it, in the language you practise, five sentences a round, and each one is checked.
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, or write it down as dictation, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type, pick from suggestions (from the exam's topics or from any area of life), or leave to chance. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
+- **Write at your level**: get a task like those of the writing part of your level's exam (an email, an opinion, an essay, explaining figures…), write the text with the length and, if you like, the time of the exam, and get feedback: what of the task you covered, how the text is built, its tone, words, and grammar, the corrections, and an example answer. The corrections join the others to be practised.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
 - **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud, or put the wrong one right in writing, until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video or a text leads back to its place in it.
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
 - **Topics from what you read**: paste a link to an article or a speech, or its text, and get a topic to discuss it, with a short summary to talk from.
-- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, a text or page you make a topic from, and the topic and level of a text you have written go to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles, and turning on a text's translation all its sentences. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
+- **Private by default**: on the desktop, speech-to-text and your partner's voice run locally (for Android see [below](#android)), and your data stays on your computer. Only the text of the conversation, a text or page you make a topic from, the topic and level of a text you have written for you, and the texts you write for a task go to the LLM provider you choose, with your own API key. Videos are streamed from YouTube; a part of a video's subtitles is sent to estimate its level and to find videos like it, all of them when they have no punctuation, and a sentence you make a pattern from. Turning on a video's translation sends all its subtitles, and turning on a text's translation all its sentences. Opening Settings loads the list of the other SOS apps from sosmy.app, which says nothing about you but, like any request, shows it your IP address.
 
 The app runs locally for a single user; there is no account, server, or deployment.
 
@@ -466,11 +467,46 @@ the desktop (the browser's while it is being downloaded) and the phone's own voi
 - How well a text keeps to its level depends on the model. A text may come out somewhat shorter
   or longer than asked for.
 
+### Writing
+The Writing page has the LLM make a task like one of the writing part of the exam of a CEFR level,
+to write a text for. Choose the level (your own from Settings to begin with) and one of its tasks,
+and a topic if you like; without one, the area is taken at random from those of the exam's texts, and
+the last twenty tasks are sent along so that the next is another one.
+
+What the tasks are like (`writing.py` of each language) is taken from the exams' own model papers and
+specifications: the kind of text, the situation, the points to cover, what is given (a text, a table of
+figures, pictures), the length, and the time. Only the form is taken; no task of an exam is copied.
+
+| Language | Exam | What differs from it |
+| :--- | :--- | :--- |
+| German | Goethe-Zertifikat (C1: the modular exam since 2024) | Without the form of A1 and the phrases to reword of C2 |
+| English | Cambridge English, A2 Key to C2 Proficiency | A1 Movers has hardly any writing, so the tasks of A1 are the app's own |
+| Spanish | DELE | What is heard first in the exam is read here, and long texts given are shorter |
+| Russian | ТЭУ, ТБУ, ТРКИ-1 to 4 | Up to B1 the exam asks for a number of sentences; the length in words is the app's own |
+| Korean | TOPIK II, questions 53 and 54 | TOPIK I has no writing, so the tasks of A1 and A2 are the app's own; without questions 51 and 52 |
+
+Where an exam gives one time for all its tasks, the minutes shown are a share of it. The app cannot
+draw, so pictures are described in your own language. Korean texts are counted in characters with
+their spaces, as TOPIK does, the others in words.
+
+The task is in the language you practise (tap a word to look it up); "In my language" shows it in
+yours. What you write is saved as you go, and the timer is there if you want it. "Get feedback" sends
+the task and your text to the LLM, once for each task. It answers in your language:
+
+- each point of the task, the structure, the tone and form, the vocabulary, and the grammar and
+  spelling, each as done, partly, or not yet, with a note;
+- up to ten corrections, which are also added to the Corrections page (deleting the text keeps them
+  there);
+- an example answer at the level.
+
+There is no score: an LLM judges the same text differently from one time to the next, and none of this
+is an exam result.
+
 ### Practising corrections
-The Corrections page lists the fixes from all saved conversations, the sentences you got
+The Corrections page lists the fixes from all saved conversations and from the texts you wrote for a task, the sentences you got
 wrong in pattern practice (with the sentence that was asked for), and the sentences of a video
 you did not say in full after it (with the words that were not heard, linked to the sentence).
-They are under two tabs: **Expressions**, the better sentences from conversations and patterns,
+They are under two tabs: **Expressions**, the better sentences from conversations, texts, and patterns,
 and **Shadowing**, the sentences of videos. "Say it" records you, the
 recording is transcribed locally like any other line, and the words are compared with the better
 sentence: punctuation and capitals are ignored, short forms equal their words ("I'm" and "I am",
@@ -628,12 +664,13 @@ Everything that differs from one language to the next is in one place,
    (`spell_out`, `numbers`), its voices (Kokoro, Piper, or Supertonic), the opening line of each built-in topic
    (`openers.py`), its sentence patterns by level (`patterns.py`), what a text to read is like at each
    level, from the reading texts of the language's exams (`reading.py`), how the speaking part of
-   its exam goes at each level and the opening line of each of its tasks (`speaking.py`), and the
+   its exam goes at each level and the opening line of each of its tasks (`speaking.py`), the tasks of its
+   writing part (`writing.py`), and the
    examples its prompts use.
 2. List it in `backend/app/languages/__init__.py`.
 3. Run `cd backend && uv run pytest`: `tests/test_languages.py` checks every listed language for
-   what is missing (an opening line for each topic, patterns at every level, a text to read at
-   every level, voices, ...).
+   what is missing (an opening line for each topic, patterns at every level, a text to read and
+   tasks to write at every level, voices, ...).
 
 Nothing else changes: the first start, the selector, and Settings offer whatever is listed, and
 each row in the database says which language it belongs to (the `target` column), so a new
