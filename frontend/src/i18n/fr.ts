@@ -75,6 +75,8 @@ const fr: Record<keyof typeof en, string> = {
   'home.headline2': 'Les secours arrivent.',
   'home.intro':
     'Choisissez un sujet et parlez-en à voix haute. Votre partenaire vous répond de vive voix et corrige au fur et à mesure ce que vous dites en {language}.',
+  'home.introWriting':
+    'Choisissez un sujet et discutez-en par écrit, comme dans une messagerie. Votre partenaire vous répond par écrit et corrige au fur et à mesure ce que vous écrivez en {language}, orthographe comprise.',
   'home.categories': 'Catégories de sujets',
   'home.deleteTopic': 'Supprimer le sujet {title}',
   'home.ownTitle': 'Votre propre sujet',
@@ -114,6 +116,8 @@ const fr: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Résumé enregistré avec cette conversation dans l’',
   'practice.savedAfter': '. Continuez à parler si vous le souhaitez, puis refaites le bilan pour obtenir un nouveau résumé.',
   'practice.startSpeaking': 'Commencer à parler',
+  'practice.writeMessage': 'Écrivez un message en {language}',
+  'practice.send': 'Envoyer',
   'practice.askAgain': 'Redemander la réponse',
   'practice.wrapUp': 'Faire le bilan',
   'practice.notFound': 'Ce sujet n’existe pas.',
@@ -127,7 +131,7 @@ const fr: Record<keyof typeof en, string> = {
 
   'review.title': 'Bilan',
   'review.summary': 'Résumé',
-  'review.turns': 'Prises de parole',
+  'review.turns': 'Interventions',
   'review.corrections': 'Corrections',
   'review.clarity': 'Clarté',
   'review.pace': 'Mots/min',
@@ -273,7 +277,7 @@ const fr: Record<keyof typeof en, string> = {
   'history.intro':
     'Vos conversations, enregistrées sur cet appareil au fur et à mesure.',
   'history.none': 'Pas encore de conversation. Chacune apparaît ici dès que vous y avez dit quelque chose.',
-  'history.turns': '{n} prise de parole | {n} prises de parole',
+  'history.turns': '{n} intervention | {n} interventions',
   'history.corrections': '{n} correction | {n} corrections',
   'history.delete': 'Supprimer la conversation {title}',
   'history.back': '‹ Historique',

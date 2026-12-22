@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
+import WritingField from '../components/WritingField.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useSpeech } from '../composables/useSpeech'
 import { useDrillStore } from '../stores/drill'
@@ -23,7 +24,7 @@ const error = ref('') // Problems of this page: the microphone.
 const pattern = computed(() => patterns.byId(props.id))
 const busy = computed(() => drill.phase === 'transcribing' || drill.phase === 'checking')
 const text = ref('') // What the learner is writing.
-const field = ref<HTMLTextAreaElement | null>(null)
+const field = ref<InstanceType<typeof WritingField> | null>(null)
 const nextButton = ref<HTMLButtonElement | null>(null)
 
 async function begin() {
@@ -61,14 +62,6 @@ async function checkWriting() {
   await nextTick()
   // Right: Enter goes on. Otherwise the sentence is there to be put right.
   if (drill.last?.correct) nextButton.value?.focus()
-}
-
-// Enter has the sentence checked, unless it only finishes a syllable or a word being composed
-// (Korean, Japanese, Chinese); Safari tells that by the key code alone.
-function enter(event: KeyboardEvent) {
-  if (event.isComposing || event.keyCode === 229) return
-  event.preventDefault()
-  if (!event.repeat) void checkWriting()
 }
 
 function next() {
@@ -141,23 +134,14 @@ onBeforeUnmount(() => {
           <p class="text-sm text-base-content/60">{{ t('drill.progress', { n: drill.index + 1, total: drill.items.length }) }}</p>
           <p class="text-xl font-medium">{{ drill.current.prompt }}</p>
 
-          <textarea
+          <WritingField
             v-if="drill.mode === 'writing'"
             ref="field"
             v-model="text"
-            class="textarea w-full text-base"
-            rows="2"
-            maxlength="500"
-            :lang="settings.learning?.locale"
-            :aria-label="t('drill.writeIn', { language: settings.learningName })"
-            :placeholder="t('drill.writeIn', { language: settings.learningName })"
+            :label="t('drill.writeIn', { language: settings.learningName })"
             :readonly="busy"
-            spellcheck="false"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            @keydown.enter="enter"
-          ></textarea>
+            @enter="checkWriting"
+          />
 
           <div v-if="busy" class="flex items-center gap-2 text-sm text-base-content/60">
             <MorseSignal animated />

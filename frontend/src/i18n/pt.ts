@@ -75,6 +75,8 @@ const pt: Record<keyof typeof en, string> = {
   'home.headline2': 'A ajuda está a caminho.',
   'home.intro':
     'Escolha um tema e converse em voz alta. Seu parceiro responde por voz e vai corrigindo o que você diz em {language}.',
+  'home.introWriting':
+    'Escolha um tema e converse por escrito, como em um chat. Seu parceiro responde por escrito e vai corrigindo o que você escreve em {language}, inclusive a ortografia.',
   'home.categories': 'Categorias de temas',
   'home.deleteTopic': 'Apagar o tema {title}',
   'home.ownTitle': 'Um tema seu',
@@ -114,6 +116,8 @@ const pt: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Salvo com esta conversa em ',
   'practice.savedAfter': '. Continue a conversa, se quiser, e encerre de novo para receber um novo resumo.',
   'practice.startSpeaking': 'Começar a falar',
+  'practice.writeMessage': 'Escreva uma mensagem em {language}',
+  'practice.send': 'Enviar',
   'practice.askAgain': 'Pedir a resposta de novo',
   'practice.wrapUp': 'Encerrar',
   'practice.notFound': 'Este tema não existe.',
@@ -127,7 +131,7 @@ const pt: Record<keyof typeof en, string> = {
 
   'review.title': 'Como foi',
   'review.summary': 'Resumo',
-  'review.turns': 'Falas',
+  'review.turns': 'Mensagens',
   'review.corrections': 'Correções',
   'review.clarity': 'Clareza',
   'review.pace': 'Palavras/min',
@@ -272,7 +276,7 @@ const pt: Record<keyof typeof en, string> = {
   'history.intro':
     'Suas conversas, salvas neste dispositivo à medida que acontecem.',
   'history.none': 'Nenhuma conversa ainda. Elas aparecem aqui assim que você diz algo em uma delas.',
-  'history.turns': '{n} fala | {n} falas',
+  'history.turns': '{n} mensagem | {n} mensagens',
   'history.corrections': '{n} correção | {n} correções',
   'history.delete': 'Apagar a conversa {title}',
   'history.back': '‹ Histórico',

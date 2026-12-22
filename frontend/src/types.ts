@@ -88,6 +88,8 @@ export interface SavedConversation {
   title: string
   situation: string
   started_at: string
+  /** Whether the learner speaks or writes in it. */
+  mode: Mode
   messages: SavedMessage[]
   /** Written when the conversation is wrapped up; null until then. */
   review: Review | null
@@ -102,7 +104,8 @@ export interface ConversationSummary {
   topic_id: number | null
   title: string
   started_at: string
-  /** How many times the learner spoke, and how many of those lines were corrected. */
+  mode: Mode
+  /** How many times the learner said or wrote something, and how many of those lines were corrected. */
   turns: number
   corrections: number
 }

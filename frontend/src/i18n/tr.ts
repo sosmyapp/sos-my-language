@@ -75,6 +75,8 @@ const tr: Record<keyof typeof en, string> = {
   'home.headline2': 'Yardım yolda.',
   'home.intro':
     'Bir konu seç ve sesli olarak konuş. Partnerin sesle yanıt verir, {language} konuşurken yaptığın hataları da anında düzeltir.',
+  'home.introWriting':
+    'Bir konu seç ve mesajlaşır gibi yazarak konuş. Partnerin yazarak yanıt verir, {language} yazarken yaptığın hataları da yazım dahil anında düzeltir.',
   'home.categories': 'Konu kategorileri',
   'home.deleteTopic': '{title} konusunu sil',
   'home.ownTitle': 'Kendi konun',
@@ -114,6 +116,8 @@ const tr: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Bu sohbetle birlikte ',
   'practice.savedAfter': ' sayfasına kaydedildi. İstersen konuşmaya devam et; yeni bir özet için sohbeti tekrar toparla.',
   'practice.startSpeaking': 'Konuşmaya başla',
+  'practice.writeMessage': 'Bir mesaj yaz ({language})',
+  'practice.send': 'Gönder',
   'practice.askAgain': 'Yanıtı tekrar iste',
   'practice.wrapUp': 'Toparla',
   'practice.notFound': 'Böyle bir konu yok.',
@@ -127,7 +131,7 @@ const tr: Record<keyof typeof en, string> = {
 
   'review.title': 'Nasıl geçti?',
   'review.summary': 'Özet',
-  'review.turns': 'Konuşma sayısı',
+  'review.turns': 'Mesajların',
   'review.corrections': 'Düzeltmeler',
   'review.clarity': 'Anlaşılırlık',
   'review.pace': 'Kelime/dk',
@@ -273,7 +277,7 @@ const tr: Record<keyof typeof en, string> = {
   'history.intro':
     'Sohbetlerin, sen konuştukça bu cihaza kaydedilir.',
   'history.none': 'Henüz sohbet yok. Bir sohbette bir şey söylediğinde burada görünür.',
-  'history.turns': '{n} kez konuştun',
+  'history.turns': '{n} mesajın',
   'history.corrections': '{n} düzeltme',
   'history.delete': '{title} sohbetini sil',
   'history.back': '‹ Geçmiş',

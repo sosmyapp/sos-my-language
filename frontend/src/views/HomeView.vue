@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import { duration, EXAM, isLink, useTopicsStore } from '../stores/topics'
 import { useSettingsStore } from '../stores/settings'
@@ -65,8 +66,9 @@ onMounted(() => store.load())
         <span class="text-primary">{{ t('home.headline2') }}</span>
       </h1>
       <p class="mt-3 text-base-content/70">
-        {{ t('home.intro', { language: settings.learningName }) }}
+        {{ t(settings.mode === 'writing' ? 'home.introWriting' : 'home.intro', { language: settings.learningName }) }}
       </p>
+      <ModeSwitch class="mt-4" />
     </header>
 
     <div v-if="store.loading" class="flex justify-center py-16">

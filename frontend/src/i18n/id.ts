@@ -75,6 +75,8 @@ const id: Record<keyof typeof en, string> = {
   'home.headline2': 'Bantuan segera datang.',
   'home.intro':
     'Pilih topik, lalu bicarakan dengan bersuara. Lawan bicaramu menjawab dengan suara sambil membetulkan kalimatmu dalam {language}.',
+  'home.introWriting':
+    'Pilih topik, lalu mengobrol lewat tulisan seperti di aplikasi pesan. Lawan bicaramu membalas dengan tulisan sambil membetulkan kalimatmu dalam {language}, termasuk ejaannya.',
   'home.categories': 'Kategori topik',
   'home.deleteTopic': 'Hapus topik {title}',
   'home.ownTitle': 'Topik buatanmu sendiri',
@@ -114,6 +116,8 @@ const id: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Tersimpan bersama percakapan ini di ',
   'practice.savedAfter': '. Lanjutkan mengobrol kalau mau, lalu akhiri lagi untuk mendapat ringkasan baru.',
   'practice.startSpeaking': 'Mulai bicara',
+  'practice.writeMessage': 'Tulis pesan dalam {language}',
+  'practice.send': 'Kirim',
   'practice.askAgain': 'Minta balasan lagi',
   'practice.wrapUp': 'Akhiri',
   'practice.notFound': 'Topik ini tidak ada.',
@@ -127,7 +131,7 @@ const id: Record<keyof typeof en, string> = {
 
   'review.title': 'Hasil percakapanmu',
   'review.summary': 'Ringkasan',
-  'review.turns': 'Giliran bicara',
+  'review.turns': 'Giliran',
   'review.corrections': 'Koreksi',
   'review.clarity': 'Kejelasan',
   'review.pace': 'Kata/menit',
@@ -273,7 +277,7 @@ const id: Record<keyof typeof en, string> = {
   'history.intro':
     'Percakapanmu, tersimpan di perangkat ini selagi kamu mengobrol.',
   'history.none': 'Belum ada percakapan. Percakapan muncul di sini setelah kamu mengucapkan sesuatu di dalamnya.',
-  'history.turns': '{n} giliran bicara',
+  'history.turns': '{n} giliran',
   'history.corrections': '{n} koreksi',
   'history.delete': 'Hapus percakapan {title}',
   'history.back': '‹ Riwayat',

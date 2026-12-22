@@ -3,7 +3,7 @@
 from .conversation import SPEAKERS, Correction
 from .db import current_language
 from .llm import complete, parse_json_reply
-from .settings import feedback_language
+from .settings import Mode, feedback_language
 from .web import BaseModel, Field
 
 # A review is read at a glance after speaking; each of its lists is cut to this many items.
@@ -26,14 +26,13 @@ class Review(BaseModel):
 
 SYSTEM_PROMPT = """\
 You are a friendly {target} conversation partner. A non-native speaker, who reads {language},
-has just finished practising a spoken conversation with you in this situation:
+has just finished practising a {held} conversation with you in this situation:
 {situation}
 
-You will get the whole conversation. The learner spoke their lines aloud; you see
-speech-recognition transcripts, so never comment on punctuation, capitalization, or spelling.
+You will get the whole conversation. {evidence}
 Under some of the learner's lines is the correction they were shown at the time.
 
-Write a short review that the learner reads right after speaking. Talk to the learner as "you".
+Write a short review that the learner reads right after it. Talk to the learner as "you".
 Be specific to what was actually said, and honest: praise only what was really done well.
 
 summary: two or three sentences on how the conversation went as a whole.
@@ -44,7 +43,7 @@ Look for patterns across the conversation (a mistake made more than once, very s
 the same word used again and again) rather than repeating every correction one by one. Use an
 empty list if there is nothing worth working on.
 phrases: up to {max_items} natural {target} expressions you did not use but could have used in
-this conversation. "expression" is the expression as it would be said; "note" says what it means
+this conversation. "expression" is the expression as it would be {said}; "note" says what it means
 or when to use it.
 
 Write "summary", "strengths", "focus", and every "note" in {language}, the learner's own
@@ -54,6 +53,23 @@ language, whatever language the conversation was in: the learner reads them in {
 
 Reply with a single JSON object matching this schema, and nothing else:
 {schema}"""
+
+
+# What the reviewer is told about each mode.
+MODES = {
+    "speaking": {
+        "held": "spoken",
+        "said": "said",
+        "evidence": """The learner spoke their lines aloud; you see
+speech-recognition transcripts, so never comment on punctuation, capitalization, or spelling.""",
+    },
+    "writing": {
+        "held": "written",
+        "said": "written",
+        "evidence": """The learner typed their lines, so spelling,
+capitals, and punctuation are theirs too; mention them where they matter.""",
+    },
+}
 
 
 def _transcript(lines: list[tuple[str, str, Correction | None]]) -> str:
@@ -66,10 +82,13 @@ def _transcript(lines: list[tuple[str, str, Correction | None]]) -> str:
     return "\n".join(text)
 
 
-def write_review(situation: str, lines: list[tuple[str, str, Correction | None]]) -> Review:
+def write_review(
+    situation: str, lines: list[tuple[str, str, Correction | None]], mode: Mode = "speaking"
+) -> Review:
     """Review a conversation given as (role, text, correction) lines in the order they were said."""
     target, language = current_language(), feedback_language()
     system = SYSTEM_PROMPT.format(
+        **MODES[mode],
         situation=situation,
         target=target.name,
         language=language,

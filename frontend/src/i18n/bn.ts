@@ -75,6 +75,8 @@ const bn: Record<keyof typeof en, string> = {
   'home.headline2': 'সাহায্য আসছে।',
   'home.intro':
     'একটি বিষয় বেছে নিয়ে মুখে মুখে কথা বলুন। সঙ্গী কণ্ঠে উত্তর দেবেন আর কথার ফাঁকে ফাঁকে আপনার {language} ভাষার ভুল শুধরে দেবেন।',
+  'home.introWriting':
+    'একটি বিষয় বেছে নিয়ে মেসেঞ্জারের মতো লিখে কথা বলুন। সঙ্গী লিখে উত্তর দেবেন আর ফাঁকে ফাঁকে আপনার {language} ভাষার ভুল শুধরে দেবেন, বানানও।',
   'home.categories': 'বিষয়ের ক্যাটাগরি',
   'home.deleteTopic': '{title} বিষয়টি মুছুন',
   'home.ownTitle': 'নিজের একটি বিষয়',
@@ -114,6 +116,8 @@ const bn: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'এই কথোপকথনের সঙ্গে ',
   'practice.savedAfter': ' পাতায় সংরক্ষিত হয়েছে। চাইলে কথা চালিয়ে যান, আর নতুন সারাংশ পেতে আবার শেষ করুন।',
   'practice.startSpeaking': 'বলা শুরু করুন',
+  'practice.writeMessage': '{language} ভাষায় বার্তা লিখুন',
+  'practice.send': 'পাঠান',
   'practice.askAgain': 'উত্তরটি আবার চান',
   'practice.wrapUp': 'শেষ করুন',
   'practice.notFound': 'এই বিষয়টি নেই।',
@@ -127,7 +131,7 @@ const bn: Record<keyof typeof en, string> = {
 
   'review.title': 'কেমন হলো',
   'review.summary': 'সারাংশ',
-  'review.turns': 'যতবার বলেছেন',
+  'review.turns': 'আপনার বার্তা',
   'review.corrections': 'সংশোধন',
   'review.clarity': 'স্পষ্টতা',
   'review.pace': 'শব্দ/মিনিট',
@@ -273,7 +277,7 @@ const bn: Record<keyof typeof en, string> = {
   'history.intro':
     'আপনার কথোপকথনগুলো চলার সঙ্গে সঙ্গেই এই ডিভাইসে সংরক্ষিত হয়।',
   'history.none': 'এখনো কোনো কথোপকথন নেই। কোনো কথোপকথনে কিছু বললেই তা এখানে দেখা যাবে।',
-  'history.turns': '{n} বার বলেছেন',
+  'history.turns': 'আপনার {n}টি বার্তা',
   'history.corrections': '{n}টি সংশোধন',
   'history.delete': '{title} কথোপকথনটি মুছুন',
   'history.back': '‹ ইতিহাস',

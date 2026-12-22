@@ -71,6 +71,8 @@ const ko: Record<keyof typeof en, string> = {
   'home.headline1': '말문이 막히나요?',
   'home.headline2': '도움이 가고 있어요.',
   'home.intro': '주제를 고르고 소리 내어 이야기해 보세요. 상대가 음성으로 답하고, 내 {language}를 바로바로 고쳐 줍니다.',
+  'home.introWriting':
+    '주제를 고르고 메신저처럼 글로 이야기해 보세요. 상대가 글로 답하고, 내 {language}를 철자까지 바로바로 고쳐 줍니다.',
   'home.categories': '주제 카테고리',
   'home.deleteTopic': '주제 {title} 삭제',
   'home.ownTitle': '내 주제',
@@ -110,6 +112,8 @@ const ko: Record<keyof typeof en, string> = {
   'practice.savedBefore': '이 대화와 함께 ',
   'practice.savedAfter': '에 저장했습니다. 더 이야기한 뒤 다시 마무리하면 새 요약을 받을 수 있습니다.',
   'practice.startSpeaking': '말하기 시작',
+  'practice.writeMessage': '{language}로 메시지 쓰기',
+  'practice.send': '보내기',
   'practice.askAgain': '답 다시 요청',
   'practice.wrapUp': '마무리',
   'practice.notFound': '없는 주제입니다.',
@@ -123,7 +127,7 @@ const ko: Record<keyof typeof en, string> = {
 
   'review.title': '대화 돌아보기',
   'review.summary': '요약',
-  'review.turns': '말한 횟수',
+  'review.turns': '주고받은 횟수',
   'review.corrections': '교정',
   'review.clarity': '명료도',
   'review.pace': '분당 단어',
@@ -265,7 +269,7 @@ const ko: Record<keyof typeof en, string> = {
   'history.intro':
     '대화는 하는 대로 이 기기에 저장됩니다.',
   'history.none': '아직 대화가 없습니다. 대화에서 한마디라도 하면 여기에 나타납니다.',
-  'history.turns': '{n}번 말함',
+  'history.turns': '{n}번 주고받음',
   'history.corrections': '교정 {n}개',
   'history.delete': '대화 {title} 삭제',
   'history.back': '‹ 기록',

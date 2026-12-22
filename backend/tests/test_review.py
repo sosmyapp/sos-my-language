@@ -103,3 +103,13 @@ def test_saying_more_drops_the_review_because_it_no_longer_covers_the_conversati
     client.post(f"/api/conversations/{conversation_id}/review")
     client.post(f"/api/conversations/{conversation_id}/messages", json={"text": "With my friend."})
     assert client.get(f"/api/conversations/{conversation_id}").json()["review"] is None
+
+def test_the_review_knows_whether_the_conversation_was_spoken_or_written(client, model):
+    client.post(f"/api/conversations/{held(client, 'I go to the beach.')}/review")
+    assert "spoken conversation" in model.system and "speech-recognition transcripts" in model.system
+    started = client.post("/api/conversations", json={"topic_id": 1, "mode": "writing"}).json()
+    client.post(f"/api/conversations/{started['id']}/messages", json={"text": "I go to the beach."})
+    client.post(f"/api/conversations/{started['id']}/reply")
+    client.post(f"/api/conversations/{started['id']}/review")
+    assert "written conversation" in model.system and "speech-recognition" not in model.system
+    assert "speaking" not in model.system and "spelling" in model.system

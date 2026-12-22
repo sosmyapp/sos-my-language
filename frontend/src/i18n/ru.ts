@@ -75,6 +75,8 @@ const ru: Record<keyof typeof en, string> = {
   'home.headline2': 'Помощь уже в пути.',
   'home.intro':
     'Выберите тему и поговорите о ней вслух. Собеседник отвечает голосом и по ходу разговора исправляет ваш {language}.',
+  'home.introWriting':
+    'Выберите тему и переписывайтесь, как в мессенджере. Собеседник отвечает письменно и по ходу разговора исправляет ваш {language}, включая правописание.',
   'home.categories': 'Категории тем',
   'home.deleteTopic': 'Удалить тему {title}',
   'home.ownTitle': 'Своя тема',
@@ -114,6 +116,8 @@ const ru: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Сохранено вместе с этим разговором в разделе «',
   'practice.savedAfter': '». Если хотите, говорите дальше, а потом подведите итог ещё раз — он будет новым.',
   'practice.startSpeaking': 'Начать говорить',
+  'practice.writeMessage': 'Напишите сообщение. Язык: {language}',
+  'practice.send': 'Отправить',
   'practice.askAgain': 'Запросить ответ ещё раз',
   'practice.wrapUp': 'Подвести итог',
   'practice.notFound': 'Такой темы нет.',

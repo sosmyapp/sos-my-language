@@ -40,8 +40,8 @@ describe('the texts of the pages', () => {
     expect(t('history.turns', { n: 1 })).toBe('1 turn')
     expect(t('history.turns', { n: 3 })).toBe('3 turns')
     yours('Korean')
-    expect(t('history.turns', { n: 1 })).toBe('1번 말함')
-    expect(t('history.turns', { n: 3 })).toBe('3번 말함')
+    expect(t('history.turns', { n: 1 })).toBe('1번 주고받음')
+    expect(t('history.turns', { n: 3 })).toBe('3번 주고받음')
   })
 
   it('name the languages taught and the speech models', () => {

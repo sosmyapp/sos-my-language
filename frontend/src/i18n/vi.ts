@@ -73,6 +73,8 @@ const vi: Record<keyof typeof en, string> = {
   'home.headline2': 'Cứu viện tới ngay đây.',
   'home.intro':
     'Chọn một chủ đề rồi nói thành tiếng. Người đối thoại trả lời bằng giọng nói và sửa {language} cho bạn ngay trong lúc trò chuyện.',
+  'home.introWriting':
+    'Chọn một chủ đề rồi trò chuyện bằng cách nhắn tin. Người đối thoại nhắn lại và sửa {language} cho bạn ngay trong lúc trò chuyện, kể cả chính tả.',
   'home.categories': 'Nhóm chủ đề',
   'home.deleteTopic': 'Xóa chủ đề {title}',
   'home.ownTitle': 'Chủ đề của riêng bạn',
@@ -112,6 +114,8 @@ const vi: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Đã lưu cùng cuộc trò chuyện này trong mục ',
   'practice.savedAfter': '. Bạn cứ nói tiếp nếu muốn, rồi tổng kết lần nữa để có bản tóm tắt mới.',
   'practice.startSpeaking': 'Bắt đầu nói',
+  'practice.writeMessage': 'Viết tin nhắn bằng {language}',
+  'practice.send': 'Gửi',
   'practice.askAgain': 'Yêu cầu trả lời lại',
   'practice.wrapUp': 'Tổng kết',
   'practice.notFound': 'Chủ đề này không tồn tại.',
@@ -125,7 +129,7 @@ const vi: Record<keyof typeof en, string> = {
 
   'review.title': 'Nhìn lại cuộc trò chuyện',
   'review.summary': 'Tóm tắt',
-  'review.turns': 'Lượt nói',
+  'review.turns': 'Số lượt',
   'review.corrections': 'Lỗi đã sửa',
   'review.clarity': 'Độ rõ',
   'review.pace': 'Từ/phút',
@@ -271,7 +275,7 @@ const vi: Record<keyof typeof en, string> = {
   'history.intro':
     'Các cuộc trò chuyện của bạn, được lưu trên thiết bị này ngay trong lúc bạn nói.',
   'history.none': 'Chưa có cuộc trò chuyện nào. Chúng sẽ xuất hiện ở đây khi bạn đã nói điều gì đó trong một cuộc trò chuyện.',
-  'history.turns': '{n} lượt nói',
+  'history.turns': '{n} lượt',
   'history.corrections': '{n} lỗi đã sửa',
   'history.delete': 'Xóa cuộc trò chuyện {title}',
   'history.back': '‹ Lịch sử',

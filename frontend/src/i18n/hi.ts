@@ -75,6 +75,8 @@ const hi: Record<keyof typeof en, string> = {
   'home.headline2': 'मदद आ रही है।',
   'home.intro':
     'कोई टॉपिक चुनें और उस पर खुलकर बोलें। आपका पार्टनर बोलकर जवाब देता है और साथ-साथ आपकी {language} सुधारता जाता है।',
+  'home.introWriting':
+    'कोई टॉपिक चुनें और मैसेंजर की तरह लिखकर बातचीत करें। आपका पार्टनर लिखकर जवाब देता है और साथ-साथ आपकी {language} सुधारता जाता है, वर्तनी भी।',
   'home.categories': 'टॉपिक की श्रेणियां',
   'home.deleteTopic': 'टॉपिक {title} मिटाएं',
   'home.ownTitle': 'आपका अपना टॉपिक',
@@ -114,6 +116,8 @@ const hi: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'सारांश इस बातचीत के साथ ',
   'practice.savedAfter': ' में सेव हो गया है। चाहें तो बात जारी रखें, और नए सारांश के लिए बातचीत फिर से समेटें।',
   'practice.startSpeaking': 'बोलना शुरू करें',
+  'practice.writeMessage': '{language} में मैसेज लिखें',
+  'practice.send': 'भेजें',
   'practice.askAgain': 'जवाब दोबारा मांगें',
   'practice.wrapUp': 'बातचीत समेटें',
   'practice.notFound': 'यह टॉपिक मौजूद नहीं है।',
@@ -127,7 +131,7 @@ const hi: Record<keyof typeof en, string> = {
 
   'review.title': 'कैसा रहा',
   'review.summary': 'सारांश',
-  'review.turns': 'कितनी बार बोले',
+  'review.turns': 'आपके संदेश',
   'review.corrections': 'सुधार',
   'review.clarity': 'स्पष्टता',
   'review.pace': 'शब्द/मिनट',
@@ -273,7 +277,7 @@ const hi: Record<keyof typeof en, string> = {
   'history.intro':
     'आपकी बातचीत जैसे-जैसे होती है, इसी डिवाइस पर सेव होती जाती है।',
   'history.none': 'अभी कोई बातचीत नहीं है। किसी बातचीत में आपके कुछ बोलते ही वह यहां दिखने लगेगी।',
-  'history.turns': '{n} बार बोले',
+  'history.turns': 'आपके {n} संदेश',
   'history.corrections': '{n} सुधार',
   'history.delete': 'बातचीत {title} मिटाएं',
   'history.back': '‹ इतिहास',

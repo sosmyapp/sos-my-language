@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { api } from '../api'
+import ModeMark from '../components/ModeMark.vue'
 import MorseSignal from '../components/MorseSignal.vue'
 import { startedOn } from '../history'
 import type { ConversationSummary } from '../types'
@@ -64,7 +65,7 @@ onMounted(async () => {
                 {{ tc(c.title) }}
               </h2>
               <p class="text-sm text-base-content/60">
-                {{ startedOn(c.started_at) }} · {{ t('history.turns', { n: c.turns }) }} ·
+                <ModeMark :mode="c.mode" /> {{ startedOn(c.started_at) }} · {{ t('history.turns', { n: c.turns }) }} ·
                 {{ t('history.corrections', { n: c.corrections }) }}
               </p>
             </RouterLink>

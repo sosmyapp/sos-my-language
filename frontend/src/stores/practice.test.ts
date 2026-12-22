@@ -58,7 +58,7 @@ describe('practice', () => {
     ])
     // The conversation is saved as it happens: started on the first thing said, then each line.
     expect(backend.calls).toEqual(['/transcribe', '/conversations', '/conversations/7/messages', '/conversations/7/reply'])
-    expect(backend.sent['/conversations']).toEqual({ topic_id: 1 })
+    expect(backend.sent['/conversations']).toEqual({ topic_id: 1, mode: 'speaking' })
     expect(backend.sent['/conversations/7/messages']).toEqual({
       text: 'I go to the beach.',
       delivery: { clarity: 80, unclear_words: ['beach'], words_per_minute: null },
@@ -75,7 +75,7 @@ describe('practice', () => {
     store.begin({ ...TOPIC, category: 'Exam', levels: ['A2', 'B1'] }, 'B1')
     expect(store.level).toBe('B1')
     await store.say(AUDIO)
-    expect(backend.sent['/conversations']).toEqual({ topic_id: 1, level: 'B1' })
+    expect(backend.sent['/conversations']).toEqual({ topic_id: 1, mode: 'speaking', level: 'B1' })
   })
 
   const task = (opener: string, card: ExamTask['card'] = null): ExamTask => ({ exam: 'B1 Preliminary', part: 'Part 2', seconds: 60, opener, card })
@@ -251,5 +251,43 @@ describe('practice', () => {
     await pending
     expect(store.review).toBeNull()
     expect(store.phase).toBe('idle')
+  })
+
+  it('sends what the learner wrote, without transcribing or measuring anything', async () => {
+    const backend = fakeBackend({ '/conversations/7/reply': [200, { reply: 'Nice! Who with?', correction: CORRECTION }] })
+    const store = usePracticeStore()
+    store.begin(TOPIC, null, 'writing')
+    expect(await store.write('  I go to\nthe beach. ')).toBe('Nice! Who with?')
+    // One line of the conversation, as each is told to the partner.
+    expect(store.messages.slice(1)).toEqual([
+      { role: 'learner', text: 'I go to the beach.', correction: CORRECTION, delivery: null },
+      { role: 'tutor', text: 'Nice! Who with?' },
+    ])
+    expect(backend.calls).toEqual(['/conversations', '/conversations/7/messages', '/conversations/7/reply'])
+    expect(backend.sent['/conversations']).toEqual({ topic_id: 1, mode: 'writing' })
+    expect(backend.sent['/conversations/7/messages']).toEqual({ text: 'I go to the beach.', delivery: null })
+  })
+
+  it('sends nothing empty, and nothing more while the reply to the last line is missing', async () => {
+    const backend = fakeBackend({ '/conversations/7/reply': [502, { detail: 'No model is configured.' }] })
+    const store = usePracticeStore()
+    store.begin(TOPIC, null, 'writing')
+    expect(await store.write('  ')).toBeNull()
+    expect(backend.calls).toEqual([])
+    await store.write('Hello.')
+    await store.write('Hello?')
+    expect(store.messages.map((m) => m.text)).toEqual([TOPIC.opener, 'Hello.'])
+  })
+
+  it('is under way once the learner has said something, when the mode has to stay', async () => {
+    fakeBackend({ '/conversations/7/reply': [200, { reply: 'Nice!', correction: null }] })
+    const store = usePracticeStore()
+    store.begin(TOPIC, null, 'writing')
+    expect(store.underWay).toBe(false)
+    await store.write('Hello.')
+    expect(store.underWay).toBe(true)
+    store.begin(TOPIC)
+    expect(store.underWay).toBe(false)
+    expect(store.mode).toBe('speaking')
   })
 })

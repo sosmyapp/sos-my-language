@@ -74,6 +74,8 @@ const it: Record<keyof typeof en, string> = {
   'home.headline2': 'Arrivano i soccorsi.',
   'home.intro':
     'Scegli un argomento e parlane ad alta voce. Il partner ti risponde a voce e corregge man mano i tuoi errori in {language}.',
+  'home.introWriting':
+    'Scegli un argomento e parlane per iscritto, come in una chat. Il partner ti risponde per iscritto e corregge man mano i tuoi errori in {language}, ortografia compresa.',
   'home.categories': 'Categorie di argomenti',
   'home.deleteTopic': "Elimina l'argomento {title}",
   'home.ownTitle': 'Un argomento tutto tuo',
@@ -114,6 +116,8 @@ const it: Record<keyof typeof en, string> = {
   'practice.savedAfter':
     ' insieme a questa conversazione. Se vuoi, continua a parlare e concludi di nuovo per averne uno nuovo.',
   'practice.startSpeaking': 'Inizia a parlare',
+  'practice.writeMessage': 'Scrivi un messaggio in {language}',
+  'practice.send': 'Invia',
   'practice.askAgain': 'Chiedi di nuovo la risposta',
   'practice.wrapUp': 'Concludi',
   'practice.notFound': 'Questo argomento non esiste.',

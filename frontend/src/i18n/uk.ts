@@ -76,6 +76,8 @@ const uk: Record<keyof typeof en, string> = {
   'home.headline2': 'Допомога вже поспішає.',
   'home.intro':
     'Оберіть тему й поговоріть про неї вголос. Співрозмовник відповідає голосом і одразу виправляє ваші помилки. Мова розмови — {language}.',
+  'home.introWriting':
+    'Оберіть тему й листуйтеся, як у месенджері. Співрозмовник відповідає письмово й одразу виправляє ваші помилки, зокрема правопис. Мова розмови — {language}.',
   'home.categories': 'Категорії тем',
   'home.deleteTopic': 'Видалити тему «{title}»',
   'home.ownTitle': 'Власна тема',
@@ -115,6 +117,8 @@ const uk: Record<keyof typeof en, string> = {
   'practice.savedBefore': 'Збережено разом із цією розмовою в розділі «',
   'practice.savedAfter': '». Якщо хочете, говоріть далі, а потім завершіть ще раз, щоб отримати новий підсумок.',
   'practice.startSpeaking': 'Почати говорити',
+  'practice.writeMessage': 'Напишіть повідомлення ({language})',
+  'practice.send': 'Надіслати',
   'practice.askAgain': 'Отримати відповідь ще раз',
   'practice.wrapUp': 'Завершити',
   'practice.notFound': 'Такої теми немає.',

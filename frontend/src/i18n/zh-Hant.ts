@@ -71,6 +71,8 @@ const zhHant: Record<keyof typeof en, string> = {
   'home.headline1': '話到嘴邊說不出來?',
   'home.headline2': '救援馬上到。',
   'home.intro': '選一個主題,開口聊聊看。夥伴會用語音回應,邊聊邊幫你訂正{language}。',
+  'home.introWriting':
+    '選一個主題,像傳訊息一樣用文字聊聊看。夥伴會用文字回覆,邊聊邊幫你訂正{language},包括拼寫。',
   'home.categories': '主題分類',
   'home.deleteTopic': '刪除主題「{title}」',
   'home.ownTitle': '自訂主題',
@@ -110,6 +112,8 @@ const zhHant: Record<keyof typeof en, string> = {
   'practice.savedBefore': '已和這段對話一起存到「',
   'practice.savedAfter': '」。想繼續聊也可以,之後再總結一次就會有新的摘要。',
   'practice.startSpeaking': '開始說話',
+  'practice.writeMessage': '用{language}寫訊息',
+  'practice.send': '傳送',
   'practice.askAgain': '重新取得回覆',
   'practice.wrapUp': '總結',
   'practice.notFound': '這個主題不存在。',
@@ -123,7 +127,7 @@ const zhHant: Record<keyof typeof en, string> = {
 
   'review.title': '這次表現如何',
   'review.summary': '摘要',
-  'review.turns': '發言次數',
+  'review.turns': '對話輪數',
   'review.corrections': '訂正',
   'review.clarity': '清晰度',
   'review.pace': '每分鐘單字數',
@@ -265,7 +269,7 @@ const zhHant: Record<keyof typeof en, string> = {
   'history.intro':
     '你的對話會邊進行邊儲存在這台裝置上。',
   'history.none': '還沒有對話。只要在對話中開口說過話,就會出現在這裡。',
-  'history.turns': '發言 {n} 次',
+  'history.turns': '{n} 輪對話',
   'history.corrections': '{n} 則訂正',
   'history.delete': '刪除對話「{title}」',
   'history.back': '‹ 紀錄',

@@ -76,6 +76,8 @@ const pl: Record<keyof typeof en, string> = {
   'home.headline2': 'Pomoc już w drodze.',
   'home.intro':
     'Wybierz temat i porozmawiaj o nim na głos. Rozmówca odpowiada głosem i na bieżąco poprawia Twoje błędy. Język rozmowy: {language}.',
+  'home.introWriting':
+    'Wybierz temat i popisz o nim jak w komunikatorze. Rozmówca odpisuje i na bieżąco poprawia Twoje błędy, także w pisowni. Język rozmowy: {language}.',
   'home.categories': 'Kategorie tematów',
   'home.deleteTopic': 'Usuń temat: {title}',
   'home.ownTitle': 'Własny temat',
@@ -116,6 +118,8 @@ const pl: Record<keyof typeof en, string> = {
   'practice.savedAfter':
     '. Jeśli chcesz, rozmawiaj dalej, a potem podsumuj jeszcze raz, żeby dostać nowe podsumowanie.',
   'practice.startSpeaking': 'Zacznij mówić',
+  'practice.writeMessage': 'Napisz wiadomość. Język: {language}',
+  'practice.send': 'Wyślij',
   'practice.askAgain': 'Poproś o odpowiedź jeszcze raz',
   'practice.wrapUp': 'Podsumuj',
   'practice.notFound': 'Ten temat nie istnieje.',

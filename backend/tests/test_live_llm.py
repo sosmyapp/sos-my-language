@@ -280,3 +280,14 @@ def test_a_misspelled_sentence_is_wrong_only_when_it_was_written(client):
     written = checked["writing"].json()
     assert written["correct"] is False
     assert "should" in written["improved"] and re.search("[가-힣]", written["explanation"])
+
+
+def test_a_misspelled_message_is_corrected_in_a_written_conversation(client):
+    started = client.post("/api/conversations", json={"topic_id": 1, "mode": "writing"}).json()
+    said = "It was realy busy, but I had a good time with my freinds."
+    client.post(f"/api/conversations/{started['id']}/messages", json={"text": said})
+    response = client.post(f"/api/conversations/{started['id']}/reply")
+    assert response.status_code == 200, response.text
+    correction = response.json()["correction"]
+    assert correction is not None
+    assert "really" in correction["improved"] and "friends" in correction["improved"]

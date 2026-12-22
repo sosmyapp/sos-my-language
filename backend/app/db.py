@@ -423,7 +423,9 @@ CREATE TABLE IF NOT EXISTS conversations (
     background TEXT,
     -- The CEFR level it is held at, as the speaking part of the language's exam asks; NULL for
     -- one held slightly above the learner, as before levels were given.
-    level TEXT
+    level TEXT,
+    -- 'speaking' or 'writing': how the learner takes part in it, from its first line to its last.
+    mode TEXT NOT NULL DEFAULT 'speaking'
 );
 
 -- One line of a conversation, in the order they were said. The delivery columns and the
@@ -664,6 +666,12 @@ def _add_level_to_conversations(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE conversations ADD COLUMN level TEXT")
 
 
+def _add_mode_to_conversations(conn: sqlite3.Connection) -> None:
+    """For a database from before conversations were held in writing: those in it were spoken."""
+    if "mode" not in [column["name"] for column in conn.execute("PRAGMA table_info(conversations)")]:
+        conn.execute("ALTER TABLE conversations ADD COLUMN mode TEXT NOT NULL DEFAULT 'speaking'")
+
+
 def _add_mode_to_pattern_progress(conn: sqlite3.Connection) -> None:
     """For a database from before patterns were practised in writing: what is there was spoken.
     The mode is part of the table's key, which SQLite cannot change, so the table is made anew."""
@@ -705,6 +713,7 @@ def init_db() -> None:
         _add_lines_to_saved_words(conn)
         _add_reading_lines_to_saved_words(conn)
         _add_level_to_conversations(conn)
+        _add_mode_to_conversations(conn)
         _add_mode_to_pattern_progress(conn)
         _refresh_exam_tasks(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the

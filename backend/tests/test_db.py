@@ -49,3 +49,13 @@ def test_progress_from_before_writing_is_kept_as_speaking():
             "last_correct": 4, "last_total": 5, "practiced_at": "2026-12-01T10:00:00Z",
         }
     ]
+
+
+def test_conversations_from_before_writing_are_kept_as_spoken():
+    with get_connection() as conn:
+        conn.execute("ALTER TABLE conversations DROP COLUMN mode")
+        conn.execute("INSERT INTO conversations (target, title, situation) VALUES ('en', 'Small talk', 'A chat.')")
+    init_db()
+    init_db()
+    with get_connection() as conn:
+        assert [row["mode"] for row in conn.execute("SELECT mode FROM conversations")] == ["speaking"]
