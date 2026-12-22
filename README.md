@@ -19,6 +19,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 ## Features
 - **Several languages in one app**: choose the language to practise on the first start, and go over to another at any time from the navigation bar. Each language has its own topics, videos, patterns, corrections, history, voices, and speech recognition, and what you did in one is kept while you practise another.
 - **Speaking first**: you answer by voice, not by typing; what you said is transcribed for you.
+- **Or in writing**: switch conversations and sentence patterns from Speaking to Writing, and you type instead, with your spelling corrected too.
 - **Listening first**: your partner's reply is read aloud, and its text stays hidden until you ask for it.
 - **Corrections as you go**: after each thing you say, the most valuable fix is shown with the better sentence and why, and you can hear the better sentence.
 - **How clearly you spoke**: each line shows a clarity score, the words that were hard to recognize, and your pace.
@@ -240,6 +241,13 @@ Each topic sets a situation (small talk, ordering at a café, a meeting at work,
 opening line. The home page shows the built-in topics one category at a time; the ones under
 Opinions have no role to play and ask you to talk at more length about what you think. After each thing you say, the LLM gets the conversation so far and returns your
 partner's next line together with at most one correction of what you just said.
+
+**Speaking | Writing** on the home page, and on a conversation until you have said something in
+it, chooses how you take part; it is the same choice as on the Patterns page. In writing the
+conversation goes as in a messenger: your partner's lines are shown at once and read aloud only
+when you ask, you type yours, and spelling, accents, capital letters, spaces, and punctuation
+are corrected too. A conversation is spoken or written from its first line to its last, its
+summary takes that into account, and History marks it 🎤 or ✏️.
 
 Under Exam are the tasks of the speaking part of the language's exam (Goethe-Zertifikat,
 Cambridge English, DELE, ТРКИ, TOPIK): questions about you, planning something together, a short
