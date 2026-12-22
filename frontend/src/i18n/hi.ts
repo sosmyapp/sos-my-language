@@ -250,6 +250,7 @@ const hi: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'यहां आपकी बातचीत के सुधार, पैटर्न के अभ्यास में गलत हुए वाक्य, और वीडियो के वे वाक्य मिलते हैं जो सुनकर बोलते समय सही नहीं निकले। बेहतर वाक्य सुनें, फिर उसे तब तक खुद बोलें जब तक वह सही न निकले।',
+  'corrections.introWriting': 'यहां आपकी बातचीत के सुधार और पैटर्न के अभ्यास में गलत हुए वाक्य मिलते हैं। बेहतर वाक्य छिपा हुआ है: कटे हुए वाक्य को खुद सही करके लिखें, वर्तनी भी।',
   'corrections.none':
     'अभी कोई सुधार नहीं है। बातचीत में, पैटर्न के अभ्यास में या वीडियो के वाक्य सुनकर बोलते समय जो सुधार मिलेंगे, वे यहां दिखेंगे।',
   'corrections.expressions': 'अभिव्यक्तियाँ',
@@ -259,10 +260,15 @@ const hi: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'अभी वीडियो का कोई वाक्य नहीं है। वीडियो के बाद बोलते समय जो वाक्य पूरा सुनाई नहीं दिया, वह यहाँ रखा जाता है।',
   'corrections.counts': '{remaining} का अभ्यास बाकी · {practiced} सही बोले गए',
+  'corrections.countsWritten': '{remaining} का अभ्यास बाकी · {practiced} सही लिखे गए',
   'corrections.showPracticed': 'जो सही बोले जा चुके हैं, वे भी दिखाएं',
+  'corrections.showWritten': 'जो सही लिखे जा चुके हैं, वे भी दिखाएं',
   'corrections.allDone': 'यहां का हर वाक्य कम से कम एक बार सही बोला जा चुका है।',
+  'corrections.allWritten': 'यहां का हर वाक्य कम से कम एक बार सही लिखा जा चुका है।',
   'corrections.sayIt': 'बोलें',
+  'corrections.writeIt': 'लिखें',
   'corrections.saidRight': 'सही बोला ×{n}',
+  'corrections.writtenRight': 'सही लिखा ×{n}',
   'corrections.from': '“{title}” से',
   'corrections.fromDeleted': '“{title}” से (मिटाया जा चुका)',
   'corrections.removeForGood': 'हमेशा के लिए हटाएं',
@@ -273,6 +279,7 @@ const hi: Record<keyof typeof en, string> = {
   'corrections.missing': ' · छूट गया:',
   'corrections.wrongOrder': ' · शब्द तो सब हैं, पर इस क्रम में नहीं',
   'corrections.countIt': 'मैंने सही बोला — इसे गिनें',
+  'corrections.countWritten': 'मेरा वाक्य भी सही है — इसे गिनें',
 
   'history.intro':
     'आपकी बातचीत जैसे-जैसे होती है, इसी डिवाइस पर सेव होती जाती है।',

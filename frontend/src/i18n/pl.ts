@@ -252,6 +252,7 @@ const pl: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Poprawki z Twoich rozmów, zdania z ćwiczenia wzorców, w których pojawił się błąd, oraz zdania z filmów, których nie udało Ci się dobrze powtórzyć. Posłuchaj lepszej wersji zdania, a potem mów je na głos, aż wyjdzie dobrze.',
+  'corrections.introWriting': 'Poprawki z Twoich rozmów i zdania z ćwiczenia wzorców, w których pojawił się błąd. Lepsza wersja jest ukryta: popraw samodzielnie przekreślone zdanie, także pisownię.',
   'corrections.none':
     'Nie ma jeszcze żadnych poprawek. Pojawią się tutaj, gdy dostaniesz je w rozmowie, podczas ćwiczenia wzorców albo przy powtarzaniu zdań z filmu.',
   'corrections.expressions': 'Wyrażenia',
@@ -261,10 +262,15 @@ const pl: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Nie ma jeszcze zdań z filmów. Tutaj trafia zdanie z filmu, które przy powtarzaniu nie zostało usłyszane w całości.',
   'corrections.counts': 'Do przećwiczenia: {remaining} · Powiedziane dobrze: {practiced}',
+  'corrections.countsWritten': 'Do przećwiczenia: {remaining} · Napisane dobrze: {practiced}',
   'corrections.showPracticed': 'Pokaż też te powiedziane już dobrze',
+  'corrections.showWritten': 'Pokaż też te napisane już dobrze',
   'corrections.allDone': 'Wszystko tutaj zostało już przynajmniej raz powiedziane dobrze.',
+  'corrections.allWritten': 'Wszystko tutaj zostało już przynajmniej raz napisane dobrze.',
   'corrections.sayIt': 'Powiedz to',
+  'corrections.writeIt': 'Napisz to',
   'corrections.saidRight': 'Powiedziane dobrze ×{n}',
+  'corrections.writtenRight': 'Napisane dobrze ×{n}',
   'corrections.from': 'Źródło: „{title}”',
   'corrections.fromDeleted': 'Źródło: „{title}” (usunięto)',
   'corrections.removeForGood': 'Usuń na stałe',
@@ -275,6 +281,7 @@ const pl: Record<keyof typeof en, string> = {
   'corrections.missing': ' · brakuje:',
   'corrections.wrongOrder': ' · słowa są, ale w innej kolejności',
   'corrections.countIt': 'Było dobrze — zalicz',
+  'corrections.countWritten': 'Moje też jest dobre — zalicz',
 
   'history.intro':
     'Twoje rozmowy, zapisywane na bieżąco na tym urządzeniu.',

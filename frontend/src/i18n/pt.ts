@@ -249,6 +249,7 @@ const pt: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'As correções das suas conversas, as frases que você errou na prática de padrões e as frases de vídeos que não saíram certas quando você as repetiu. Ouça a frase melhorada e depois diga você, até sair certo.',
+  'corrections.introWriting': 'As correções das suas conversas e as frases que você errou na prática de padrões. A frase melhorada está escondida: corrija você a riscada, inclusive a ortografia.',
   'corrections.none':
     'Nenhuma correção ainda. Elas aparecem aqui quando você as recebe em uma conversa, na prática de padrões ou ao repetir as frases de um vídeo.',
   'corrections.expressions': 'Expressões',
@@ -258,10 +259,15 @@ const pt: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Ainda não há frases de vídeos. Uma frase de um vídeo que não foi ouvida por inteiro quando você a repetiu fica guardada aqui.',
   'corrections.counts': '{remaining} para praticar · {practiced} já acertadas',
+  'corrections.countsWritten': '{remaining} para praticar · {practiced} bem escritas',
   'corrections.showPracticed': 'Mostrar as que você já acertou',
+  'corrections.showWritten': 'Mostrar as que você já escreveu certo',
   'corrections.allDone': 'Você já acertou tudo o que está aqui pelo menos uma vez.',
+  'corrections.allWritten': 'Você já escreveu certo tudo o que está aqui pelo menos uma vez.',
   'corrections.sayIt': 'Dizer',
+  'corrections.writeIt': 'Escrever',
   'corrections.saidRight': 'Acertos ×{n}',
+  'corrections.writtenRight': 'Escrita certa ×{n}',
   'corrections.from': 'De “{title}”',
   'corrections.fromDeleted': 'De “{title}” (apagado)',
   'corrections.removeForGood': 'Remover de vez',
@@ -272,6 +278,7 @@ const pt: Record<keyof typeof en, string> = {
   'corrections.missing': ' · faltou:',
   'corrections.wrongOrder': ' · as palavras estão aí, mas em outra ordem',
   'corrections.countIt': 'Eu disse certo — contar como acerto',
+  'corrections.countWritten': 'A minha também está certa — contar como acerto',
 
   'history.intro':
     'Suas conversas, salvas neste dispositivo à medida que acontecem.',

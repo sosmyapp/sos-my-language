@@ -250,6 +250,7 @@ const it: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Le correzioni delle tue conversazioni, le frasi sbagliate negli esercizi sulle strutture e le frasi dei video che non hai ripetuto bene. Ascolta la frase corretta, poi dilla tu finché non ti viene bene.',
+  'corrections.introWriting': 'Le correzioni delle tue conversazioni e le frasi sbagliate negli esercizi sulle strutture. La frase corretta è nascosta: correggi tu quella barrata, ortografia compresa.',
   'corrections.none':
     'Ancora nessuna correzione. Compaiono qui quando ne ricevi in una conversazione, negli esercizi sulle strutture o ripetendo le frasi di un video.',
   'corrections.expressions': 'Espressioni',
@@ -259,10 +260,15 @@ const it: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Ancora nessuna frase dai video. Qui si conserva una frase di un video che non si è sentita tutta quando l’hai ripetuta.',
   'corrections.counts': 'Da esercitare: {remaining} · Dette bene: {practiced}',
+  'corrections.countsWritten': 'Da esercitare: {remaining} · Scritte bene: {practiced}',
   'corrections.showPracticed': 'Mostra anche quelle già dette bene',
+  'corrections.showWritten': 'Mostra anche quelle già scritte bene',
   'corrections.allDone': 'Qui hai già detto bene tutto almeno una volta.',
+  'corrections.allWritten': 'Qui hai già scritto bene tutto almeno una volta.',
   'corrections.sayIt': 'Dilla',
+  'corrections.writeIt': 'Scrivila',
   'corrections.saidRight': 'Detta bene ×{n}',
+  'corrections.writtenRight': 'Scritta bene ×{n}',
   'corrections.from': 'Da “{title}”',
   'corrections.fromDeleted': 'Da “{title}” (non più presente)',
   'corrections.removeForGood': 'Rimuovi definitivamente',
@@ -273,6 +279,7 @@ const it: Record<keyof typeof en, string> = {
   'corrections.missing': ' · mancano:',
   'corrections.wrongOrder': " · le parole ci sono, ma non in quest'ordine",
   'corrections.countIt': "L'ho detta bene: contala",
+  'corrections.countWritten': 'Anche la mia è giusta: contala',
 
   'history.intro':
     'Le tue conversazioni, salvate su questo dispositivo man mano che le fai.',

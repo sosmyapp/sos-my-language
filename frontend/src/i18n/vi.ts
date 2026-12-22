@@ -248,6 +248,7 @@ const vi: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Những chỗ được sửa trong các cuộc trò chuyện, những câu bạn nói sai khi luyện mẫu câu, và những câu trong video bạn nói theo chưa đúng. Hãy nghe câu đúng hơn, rồi tự nói cho đến khi nói đúng.',
+  'corrections.introWriting': 'Những chỗ được sửa trong các cuộc trò chuyện và những câu bạn làm sai khi luyện mẫu câu. Câu đúng hơn được ẩn đi: hãy tự sửa câu bị gạch, kể cả chính tả.',
   'corrections.none':
     'Chưa có câu nào cần sửa. Chúng sẽ xuất hiện ở đây khi bạn được sửa lỗi trong một cuộc trò chuyện, khi luyện mẫu câu, hoặc khi nói theo các câu trong video.',
   'corrections.expressions': 'Cách diễn đạt',
@@ -257,10 +258,15 @@ const vi: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Chưa có câu nào từ video. Câu trong video mà bạn nói theo chưa được nghe trọn vẹn sẽ được giữ ở đây.',
   'corrections.counts': '{remaining} câu cần luyện · {practiced} câu đã nói đúng',
+  'corrections.countsWritten': '{remaining} câu cần luyện · {practiced} câu đã viết đúng',
   'corrections.showPracticed': 'Hiện cả những câu đã nói đúng',
+  'corrections.showWritten': 'Hiện cả những câu đã viết đúng',
   'corrections.allDone': 'Mọi câu ở đây bạn đều đã nói đúng ít nhất một lần.',
+  'corrections.allWritten': 'Mọi câu ở đây bạn đều đã viết đúng ít nhất một lần.',
   'corrections.sayIt': 'Nói câu này',
+  'corrections.writeIt': 'Viết câu này',
   'corrections.saidRight': 'Đã nói đúng ×{n}',
+  'corrections.writtenRight': 'Đã viết đúng ×{n}',
   'corrections.from': 'Từ “{title}”',
   'corrections.fromDeleted': 'Từ “{title}” (đã xóa)',
   'corrections.removeForGood': 'Gỡ vĩnh viễn',
@@ -271,6 +277,7 @@ const vi: Record<keyof typeof en, string> = {
   'corrections.missing': ' · thiếu:',
   'corrections.wrongOrder': ' · đủ từ, nhưng chưa đúng thứ tự',
   'corrections.countIt': 'Tôi nói đúng rồi — tính là đúng',
+  'corrections.countWritten': 'Câu của tôi cũng đúng — tính là đúng',
 
   'history.intro':
     'Các cuộc trò chuyện của bạn, được lưu trên thiết bị này ngay trong lúc bạn nói.',

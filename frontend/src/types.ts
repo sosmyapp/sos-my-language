@@ -138,6 +138,8 @@ export interface SavedCorrection {
   /** How many times the better sentence was said right, and when it last was. */
   practiced: number
   practiced_at: string | null
+  /** How many times it was written right. */
+  written: number
 }
 
 /** How sentences are practised: said aloud, or written. */

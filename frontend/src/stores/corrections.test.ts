@@ -1,7 +1,8 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CorrectionKind, SavedCorrection } from '../types'
-import { source, useCorrectionsStore } from './corrections'
+import { source, useCorrectionsStore, withoutAnswer } from './corrections'
+import { useSettingsStore } from './settings'
 
 const saved = (id: string, improved: string, practiced = 0, kind: CorrectionKind = 'expression'): SavedCorrection => ({
   id,
@@ -17,6 +18,7 @@ const saved = (id: string, improved: string, practiced = 0, kind: CorrectionKind
   explanation: 'Past tense.',
   practiced,
   practiced_at: practiced ? '2026-11-21T09:00:00Z' : null,
+  written: 0,
 })
 const LIST = [saved('m5', "I'm excited."), saved('p2', 'I went to the beach.', 1)]
 const AUDIO = new Blob(['audio'])
@@ -87,7 +89,7 @@ describe('corrections', () => {
     const store = useCorrectionsStore()
     await store.load()
     await store.attempt('m5', AUDIO)
-    expect(backend.sent['/corrections/m5/attempts']).toEqual({ text: 'I am excited.' })
+    expect(backend.sent['/corrections/m5/attempts']).toEqual({ text: 'I am excited.', mode: 'speaking' })
     expect(store.results['m5']).toEqual({ heard: 'I am excited.', matched: true, missing: [] })
     expect(store.items[0].practiced).toBe(1)
     expect(store.remaining).toBe(0)
@@ -136,7 +138,7 @@ describe('corrections', () => {
     store.results['m5'] = { heard: 'I am excite it.', matched: false, missing: ['excited'] }
     await store.countAnyway('m5')
     // The better sentence itself is sent, which always matches.
-    expect(backend.sent['/corrections/m5/attempts']).toEqual({ text: "I'm excited." })
+    expect(backend.sent['/corrections/m5/attempts']).toEqual({ text: "I'm excited.", mode: 'speaking' })
     expect(store.results['m5']).toEqual({ heard: 'I am excite it.', matched: true, missing: [] })
     expect(store.items[0].practiced).toBe(1)
   })
@@ -152,6 +154,68 @@ describe('corrections', () => {
     replies['/corrections/p2'] = [204, null]
     await store.remove('p2')
     expect(store.items.map((c) => c.id)).toEqual(['m5'])
+  })
+})
+
+describe('corrections in writing', () => {
+  const MARKED = [{ text: 'Im', right: false }, { text: 'excited.', right: true }]
+
+  it('counts what was written apart from what was said', async () => {
+    const shadowed = saved('s3', 'A sentence of a video.', 1, 'shadowing')
+    const backend = fakeBackend({
+      '/corrections': [200, [...LIST, shadowed]],
+      '/corrections/p2/attempts': [200, { matched: true, missing: [], marked: [], practiced: 1 }],
+    })
+    useSettingsStore().mode = 'writing'
+    const store = useCorrectionsStore()
+    await store.load()
+    // Said right once, but not written yet; the sentences of videos are only said.
+    expect(store.left).toEqual({ expression: 2, shadowing: 0 })
+    await store.write('p2', ' I went to the beach. ')
+    expect(backend.sent['/corrections/p2/attempts']).toEqual({ text: 'I went to the beach.', mode: 'writing' })
+    expect(store.items[1]).toMatchObject({ practiced: 1, written: 1 })
+    expect(store.remaining).toBe(1)
+    store.kind = 'shadowing'
+    expect(store.mode).toBe('speaking')
+  })
+
+  it('shows which words are not right, and lets the learner count another right answer', async () => {
+    const replies: Record<string, [number, unknown]> = {
+      '/corrections': [200, LIST],
+      '/corrections/m5/attempts': [200, { matched: false, missing: [], marked: MARKED, practiced: 0 }],
+    }
+    const backend = fakeBackend(replies)
+    useSettingsStore().mode = 'writing'
+    const store = useCorrectionsStore()
+    await store.load()
+    await store.write('m5', 'Im excited.')
+    expect(store.results['m5']).toMatchObject({ heard: 'Im excited.', matched: false, marked: MARKED })
+    replies['/corrections/m5/attempts'] = [200, { matched: true, missing: [], marked: [], practiced: 1 }]
+    await store.countAnyway('m5')
+    expect(backend.sent['/corrections/m5/attempts']).toEqual({ text: "I'm excited.", mode: 'writing' })
+    expect(store.items[0].written).toBe(1)
+  })
+
+  it('does not check an empty text', async () => {
+    const backend = fakeBackend({ '/corrections': [200, LIST] })
+    const store = useCorrectionsStore()
+    await store.load()
+    await store.write('m5', '  ')
+    expect(backend.calls).toEqual(['/corrections'])
+  })
+})
+
+describe('an explanation shown while the answer is hidden', () => {
+  it('does not quote the whole answer, with or without its last mark', () => {
+    const answer = "I'd like a glass of water, please."
+    expect(withoutAnswer(`'${answer}'라고 써야 합니다.`, answer)).toBe("'＿＿＿'라고 써야 합니다.")
+    expect(withoutAnswer("Say “I'd like a glass of water, please” here.", answer)).toBe('Say “＿＿＿” here.')
+  })
+
+  it('is left alone where it only names a word of the answer', () => {
+    expect(withoutAnswer("Use 'went', the past of 'go'.", 'I went home.')).toBe("Use 'went', the past of 'go'.")
+    // An answer of a word or two is what the explanation is about: hiding it would leave nothing to go by.
+    expect(withoutAnswer("Use 'went', the past of 'go'.", 'went')).toBe("Use 'went', the past of 'go'.")
   })
 })
 

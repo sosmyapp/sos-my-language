@@ -248,6 +248,7 @@ const ja: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     '会話で直された文、パターン練習で間違えた文、動画のあとについて言うときにうまく言えなかった文がここに集まります。よりよい文を聞いて、正しく言えるまで自分で言ってみましょう。',
+  'corrections.introWriting': '会話で直された文と、パターン練習で間違えた文がここに集まります。よりよい文は隠れています。線で消された文を、つづりまで正しく自分で書き直してみましょう。',
   'corrections.none':
     '添削はまだありません。会話やパターン練習をしたり、動画の文をあとについて言ったりすると、ここに表示されます。',
   'corrections.expressions': '表現',
@@ -257,10 +258,15 @@ const ja: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'まだ動画の文はありません。動画のあとについて言ったとき、すべて聞き取れなかった文がここに集まります。',
   'corrections.counts': '練習する文 {remaining}件 · 正しく言えた文 {practiced}件',
+  'corrections.countsWritten': '練習する文 {remaining}件 · 正しく書けた文 {practiced}件',
   'corrections.showPracticed': '正しく言えた文も表示',
+  'corrections.showWritten': '正しく書けた文も表示',
   'corrections.allDone': 'ここにある文は、すべて一度は正しく言えています。',
+  'corrections.allWritten': 'ここにある文は、すべて一度は正しく書けています。',
   'corrections.sayIt': '言ってみる',
+  'corrections.writeIt': '書いてみる',
   'corrections.saidRight': '正しく言えた ×{n}',
+  'corrections.writtenRight': '正しく書けた ×{n}',
   'corrections.from': '「{title}」より',
   'corrections.fromDeleted': '「{title}」より（削除済み）',
   'corrections.removeForGood': '完全に外す',
@@ -271,6 +277,7 @@ const ja: Record<keyof typeof en, string> = {
   'corrections.missing': ' · 抜けている単語:',
   'corrections.wrongOrder': ' · 単語はそろっていますが、順番が違います',
   'corrections.countIt': '正しく言えた — カウントする',
+  'corrections.countWritten': '自分の文も正しい — カウントする',
 
   'history.intro':
     '会話は、話すたびにこのデバイスに保存されます。',

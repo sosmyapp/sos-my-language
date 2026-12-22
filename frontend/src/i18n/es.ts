@@ -250,6 +250,7 @@ const es: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Las correcciones de tus conversaciones, las frases que fallaste al practicar patrones y las frases de un video que no te salieron bien al repetirlas. Escucha la frase mejorada y dila tú hasta que te salga bien.',
+  'corrections.introWriting': 'Las correcciones de tus conversaciones y las frases que fallaste al practicar patrones. La frase mejorada está oculta: corrige tú la tachada, también la ortografía.',
   'corrections.none':
     'Aún no hay correcciones. Aparecerán aquí cuando las recibas en una conversación, al practicar patrones o al repetir las frases de un video.',
   'corrections.expressions': 'Expresiones',
@@ -259,10 +260,15 @@ const es: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Todavía no hay frases de vídeos. Aquí se guarda una frase de un vídeo que no se oyó entera al repetirla.',
   'corrections.counts': '{remaining} por practicar · {practiced} bien dichas',
+  'corrections.countsWritten': '{remaining} por practicar · {practiced} bien escritas',
   'corrections.showPracticed': 'Mostrar las que ya dijiste bien',
+  'corrections.showWritten': 'Mostrar las que ya escribiste bien',
   'corrections.allDone': 'Todo lo que hay aquí ya lo dijiste bien al menos una vez.',
+  'corrections.allWritten': 'Todo lo que hay aquí ya lo escribiste bien al menos una vez.',
   'corrections.sayIt': 'Decirla',
+  'corrections.writeIt': 'Escribirla',
   'corrections.saidRight': 'Bien dicha ×{n}',
+  'corrections.writtenRight': 'Bien escrita ×{n}',
   'corrections.from': 'De “{title}”',
   'corrections.fromDeleted': 'De “{title}” (eliminado)',
   'corrections.removeForGood': 'Quitar definitivamente',
@@ -273,6 +279,7 @@ const es: Record<keyof typeof en, string> = {
   'corrections.missing': ' · falta:',
   'corrections.wrongOrder': ' · están todas las palabras, pero no en ese orden',
   'corrections.countIt': 'La dije bien — contarla',
+  'corrections.countWritten': 'La mía también está bien — contarla',
 
   'history.intro':
     'Tus conversaciones se guardan en este dispositivo a medida que hablas.',

@@ -254,6 +254,7 @@ const de: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Die Korrekturen aus deinen Gesprächen, die Sätze, die beim Üben der Muster nicht gestimmt haben, und die Sätze aus Videos, die du nicht richtig nachgesprochen hast. Hör dir den besseren Satz an und sag ihn dann selbst, bis er sitzt.',
+  'corrections.introWriting': 'Die Korrekturen aus deinen Gesprächen und die Sätze, die beim Üben der Muster nicht gestimmt haben. Der bessere Satz ist verdeckt: Verbessere den durchgestrichenen selbst, auch die Rechtschreibung.',
   'corrections.none':
     'Noch keine Korrekturen. Sie erscheinen hier, sobald du im Gespräch, beim Üben der Muster oder beim Nachsprechen von Videosätzen welche bekommst.',
   'corrections.expressions': 'Ausdrücke',
@@ -263,10 +264,15 @@ const de: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Noch keine Sätze aus Videos. Ein Satz aus einem Video, der beim Nachsprechen nicht ganz zu hören war, wird hier aufbewahrt.',
   'corrections.counts': '{remaining} zu üben · {practiced} richtig gesagt',
+  'corrections.countsWritten': '{remaining} zu üben · {practiced} richtig geschrieben',
   'corrections.showPracticed': 'Auch die schon richtig gesagten anzeigen',
+  'corrections.showWritten': 'Auch die schon richtig geschriebenen anzeigen',
   'corrections.allDone': 'Alles hier hast du mindestens einmal richtig gesagt.',
+  'corrections.allWritten': 'Alles hier hast du mindestens einmal richtig geschrieben.',
   'corrections.sayIt': 'Sagen',
+  'corrections.writeIt': 'Schreiben',
   'corrections.saidRight': 'Richtig gesagt ×{n}',
+  'corrections.writtenRight': 'Richtig geschrieben ×{n}',
   'corrections.from': 'Aus „{title}“',
   'corrections.fromDeleted': 'Aus „{title}“ (gelöscht)',
   'corrections.removeForGood': 'Endgültig entfernen',
@@ -277,6 +283,7 @@ const de: Record<keyof typeof en, string> = {
   'corrections.missing': ' · es fehlt:',
   'corrections.wrongOrder': ' · die Wörter stimmen, aber nicht die Reihenfolge',
   'corrections.countIt': 'Ich habe es richtig gesagt – mitzählen',
+  'corrections.countWritten': 'Mein Satz stimmt auch – mitzählen',
 
   'history.intro':
     'Deine Gespräche. Sie werden laufend auf diesem Gerät gespeichert.',

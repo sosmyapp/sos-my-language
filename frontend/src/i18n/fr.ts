@@ -250,6 +250,7 @@ const fr: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Les corrections de vos conversations, les phrases manquées dans les exercices de structures et les phrases de vidéo que vous n’avez pas bien répétées. Écoutez la bonne phrase, puis dites-la vous-même jusqu’à ce qu’elle sorte juste.',
+  'corrections.introWriting': 'Les corrections de vos conversations et les phrases manquées dans les exercices de structures. La bonne phrase est cachée : corrigez vous-même celle qui est barrée, orthographe comprise.',
   'corrections.none':
     'Pas encore de corrections. Elles apparaissent ici au fil de vos conversations, de vos exercices de structures ou quand vous répétez les phrases d’une vidéo.',
   'corrections.expressions': 'Expressions',
@@ -259,10 +260,15 @@ const fr: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Pas encore de phrases de vidéos. Une phrase de vidéo qui n’a pas été entendue en entier quand vous l’avez répétée est gardée ici.',
   'corrections.counts': '{remaining} à travailler · {practiced} bien dites',
+  'corrections.countsWritten': '{remaining} à travailler · {practiced} bien écrites',
   'corrections.showPracticed': 'Afficher celles déjà bien dites',
+  'corrections.showWritten': 'Afficher celles déjà bien écrites',
   'corrections.allDone': 'Tout ce qui est ici a été bien dit au moins une fois.',
+  'corrections.allWritten': 'Tout ce qui est ici a été bien écrit au moins une fois.',
   'corrections.sayIt': 'Dire la phrase',
+  'corrections.writeIt': 'Écrire la phrase',
   'corrections.saidRight': 'Bien dite ×{n}',
+  'corrections.writtenRight': 'Bien écrite ×{n}',
   'corrections.from': 'Source : « {title} »',
   'corrections.fromDeleted': 'Source : « {title} » (source supprimée)',
   'corrections.removeForGood': 'Retirer définitivement',
@@ -273,6 +279,7 @@ const fr: Record<keyof typeof en, string> = {
   'corrections.missing': ' · il manque :',
   'corrections.wrongOrder': ' · les mots y sont, mais pas dans cet ordre',
   'corrections.countIt': 'Je l’ai bien dite — la compter',
+  'corrections.countWritten': 'La mienne est juste aussi — la compter',
 
   'history.intro':
     'Vos conversations, enregistrées sur cet appareil au fur et à mesure.',
