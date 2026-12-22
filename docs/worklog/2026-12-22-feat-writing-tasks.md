@@ -24,6 +24,8 @@ exam of each language, going by exam papers.
 - **Corrections page**: the fixes to texts are practised with the others. They outlive the text.
 - **Pages**: a list with the form for a new task, and the page of a task with a length counter, an
   optional timer, and a draft saved as it is written. Texts in all 19 languages.
+- **After a first look**: tasks of one level no longer share a name (German B1 had two emails, Russian
+  B2 three letters; a test keeps it so), and the topic field says what it is for and that it may be left empty.
 - **Menu**: with nine links the row no longer fits at 1024 px in most languages, so it folds below
   1152 px, and the bar is as wide as that.
 - `README.md` and `README.ko.md`.
