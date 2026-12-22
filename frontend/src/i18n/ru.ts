@@ -250,6 +250,7 @@ const ru: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Здесь собраны исправления из ваших разговоров, предложения, в которых вы ошиблись при работе с шаблонами, и предложения из видео, которые не получилось верно повторить. Послушайте правильный вариант, а затем говорите его сами, пока не получится.',
+  'corrections.introWriting': 'Здесь собраны исправления из ваших разговоров и предложения, в которых вы ошиблись при работе с шаблонами. Правильный вариант скрыт: исправьте зачёркнутое предложение сами, включая правописание.',
   'corrections.none':
     'Исправлений пока нет. Они появятся здесь, когда вы получите их в разговоре, при работе с шаблонами или при повторении предложений из видео.',
   'corrections.expressions': 'Выражения',
@@ -259,10 +260,17 @@ const ru: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Предложений из видео пока нет. Здесь сохраняется предложение из видео, которое при повторении было услышано не полностью.',
   'corrections.counts': 'Осталось отработать: {remaining} · сказано верно: {practiced}',
+  'corrections.countsWritten': 'Осталось отработать: {remaining} · написано верно: {practiced}',
   'corrections.showPracticed': 'Показать и те, что уже сказаны верно',
+  'corrections.showWritten': 'Показать и те, что уже написаны верно',
   'corrections.allDone': 'Всё, что здесь есть, вы уже хотя бы раз сказали верно.',
+  'corrections.allWritten': 'Всё, что здесь есть, вы уже хотя бы раз написали верно.',
   'corrections.sayIt': 'Сказать',
+  'corrections.showHint': 'Показать подсказку',
+  'corrections.gap': 'пропущено слово',
+  'corrections.writeIt': 'Написать',
   'corrections.saidRight': 'Сказано верно ×{n}',
+  'corrections.writtenRight': 'Написано верно ×{n}',
   'corrections.from': 'Источник: «{title}»',
   'corrections.fromDeleted': 'Источник: «{title}» (удалено)',
   'corrections.removeForGood': 'Убрать навсегда',
@@ -273,6 +281,7 @@ const ru: Record<keyof typeof en, string> = {
   'corrections.missing': ' · не хватает:',
   'corrections.wrongOrder': ' · слова все на месте, но порядок другой',
   'corrections.countIt': 'Сказано верно — засчитать',
+  'corrections.countWritten': 'Мой вариант тоже верный — засчитать',
 
   'history.intro':
     'Ваши разговоры. Они сохраняются на этом устройстве по ходу беседы.',

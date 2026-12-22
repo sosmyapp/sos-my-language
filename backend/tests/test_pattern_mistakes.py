@@ -78,9 +78,9 @@ def test_a_mistake_is_practised_by_saying_the_better_sentence(client, judge):
     check(client)
     mistake = client.get("/api/corrections").json()[0]
     missed = client.post(f"/api/corrections/{mistake['id']}/attempts", json={"text": "I should have leave earlier"})
-    assert missed.json() == {"matched": False, "missing": ["left"], "practiced": 0}
+    assert missed.json() == {"matched": False, "missing": ["left"], "marked": [], "practiced": 0}
     said = client.post(f"/api/corrections/{mistake['id']}/attempts", json={"text": "I should've left earlier."})
-    assert said.json() == {"matched": True, "missing": [], "practiced": 1}
+    assert said.json() == {"matched": True, "missing": [], "marked": [], "practiced": 1}
     kept = client.get("/api/corrections").json()[0]
     assert kept["practiced"] == 1 and kept["practiced_at"].endswith("Z")
 
@@ -110,3 +110,12 @@ def test_a_correction_can_be_removed_from_the_list(client, judge):
     assert client.get("/api/corrections").json() == []
     assert client.delete(f"/api/corrections/{mistake['id']}").status_code == 404
     assert client.delete("/api/corrections/nonsense").status_code == 404
+
+
+def test_a_sentence_got_wrong_again_has_to_be_written_again_too(client, judge):
+    check(client)
+    mistake = client.get("/api/corrections").json()[0]
+    right = {"text": mistake["improved"], "mode": "writing"}
+    assert client.post(f"/api/corrections/{mistake['id']}/attempts", json=right).json()["practiced"] == 1
+    check(client, said="I should left earlier.")
+    assert client.get("/api/corrections").json()[0]["written"] == 0

@@ -250,6 +250,7 @@ const id: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Di sini terkumpul koreksi dari percakapanmu, kalimat yang salah saat latihan pola, dan kalimat video yang belum tepat saat kamu tirukan. Dengarkan kalimat yang lebih baik, lalu ucapkan sendiri sampai benar.',
+  'corrections.introWriting': 'Di sini terkumpul koreksi dari percakapanmu dan kalimat yang salah saat latihan pola. Kalimat yang lebih baik disembunyikan: betulkan sendiri kalimat yang dicoret, termasuk ejaannya.',
   'corrections.none':
     'Belum ada koreksi. Koreksi muncul di sini saat kamu mendapatkannya dalam percakapan, latihan pola, atau ketika menirukan kalimat video.',
   'corrections.expressions': 'Ungkapan',
@@ -259,10 +260,17 @@ const id: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Belum ada kalimat dari video. Kalimat video yang tidak terdengar utuh saat kamu menirukannya disimpan di sini.',
   'corrections.counts': '{remaining} perlu dilatih · {practiced} sudah benar',
+  'corrections.countsWritten': '{remaining} perlu dilatih · {practiced} sudah ditulis benar',
   'corrections.showPracticed': 'Tampilkan juga yang sudah benar',
+  'corrections.showWritten': 'Tampilkan juga yang sudah ditulis benar',
   'corrections.allDone': 'Semua yang ada di sini sudah pernah kamu ucapkan dengan benar.',
+  'corrections.allWritten': 'Semua yang ada di sini sudah pernah kamu tulis dengan benar.',
   'corrections.sayIt': 'Ucapkan',
+  'corrections.showHint': 'Lihat petunjuk',
+  'corrections.gap': 'ada kata yang kurang',
+  'corrections.writeIt': 'Tulis',
   'corrections.saidRight': 'Benar ×{n}',
+  'corrections.writtenRight': 'Ditulis benar ×{n}',
   'corrections.from': 'Dari “{title}”',
   'corrections.fromDeleted': 'Dari “{title}” (sudah dihapus)',
   'corrections.removeForGood': 'Buang permanen',
@@ -273,6 +281,7 @@ const id: Record<keyof typeof en, string> = {
   'corrections.missing': ' · yang kurang:',
   'corrections.wrongOrder': ' · katanya lengkap, tapi urutannya berbeda',
   'corrections.countIt': 'Ucapanku sudah benar — hitung saja',
+  'corrections.countWritten': 'Kalimatku juga benar — hitung saja',
 
   'history.intro':
     'Percakapanmu, tersimpan di perangkat ini selagi kamu mengobrol.',

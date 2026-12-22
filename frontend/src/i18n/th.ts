@@ -248,6 +248,7 @@ const th: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'รวมข้อแก้ไขจากบทสนทนา ประโยคที่คุณตอบผิดตอนฝึกรูปประโยค และประโยคในวิดีโอที่คุณพูดตามได้ไม่ครบ ฟังประโยคที่ดีกว่า แล้วพูดเองจนกว่าจะถูก',
+  'corrections.introWriting': 'รวมข้อแก้ไขจากบทสนทนาและประโยคที่คุณตอบผิดตอนฝึกรูปประโยค ประโยคที่ดีกว่าซ่อนอยู่ ลองแก้ประโยคที่ขีดฆ่าด้วยตัวเอง รวมถึงการสะกดด้วย',
   'corrections.none':
     'ยังไม่มีข้อแก้ไข ข้อแก้ไขจะมาอยู่ที่นี่เมื่อคุณได้รับจากบทสนทนา การฝึกรูปประโยค หรือการพูดตามประโยคในวิดีโอ',
   'corrections.expressions': 'สำนวน',
@@ -257,10 +258,17 @@ const th: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'ยังไม่มีประโยคจากวิดีโอ ประโยคในวิดีโอที่พูดตามแล้วฟังได้ไม่ครบจะเก็บไว้ที่นี่',
   'corrections.counts': 'ต้องฝึก {remaining} · พูดถูกแล้ว {practiced}',
+  'corrections.countsWritten': 'ต้องฝึก {remaining} · เขียนถูกแล้ว {practiced}',
   'corrections.showPracticed': 'แสดงข้อที่พูดถูกแล้วด้วย',
+  'corrections.showWritten': 'แสดงข้อที่เขียนถูกแล้วด้วย',
   'corrections.allDone': 'ทุกข้อในหน้านี้พูดถูกแล้วอย่างน้อยหนึ่งครั้ง',
+  'corrections.allWritten': 'ทุกข้อในหน้านี้เขียนถูกแล้วอย่างน้อยหนึ่งครั้ง',
   'corrections.sayIt': 'พูด',
+  'corrections.showHint': 'ดูคำใบ้',
+  'corrections.gap': 'ขาดคำตรงนี้',
+  'corrections.writeIt': 'เขียน',
   'corrections.saidRight': 'พูดถูก ×{n}',
+  'corrections.writtenRight': 'เขียนถูก ×{n}',
   'corrections.from': 'จาก “{title}”',
   'corrections.fromDeleted': 'จาก “{title}” (ลบแล้ว)',
   'corrections.removeForGood': 'นำออกถาวร',
@@ -271,6 +279,7 @@ const th: Record<keyof typeof en, string> = {
   'corrections.missing': ' · คำที่ขาด:',
   'corrections.wrongOrder': ' · คำครบแล้ว แต่ลำดับยังไม่ถูก',
   'corrections.countIt': 'ฉันพูดถูกแล้ว — นับให้ด้วย',
+  'corrections.countWritten': 'ของฉันก็ถูกเหมือนกัน — นับให้ด้วย',
 
   'history.intro':
     'บทสนทนาของคุณจะบันทึกไว้ในอุปกรณ์เครื่องนี้ระหว่างที่คุย',

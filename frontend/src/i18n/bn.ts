@@ -250,6 +250,7 @@ const bn: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'কথোপকথনে পাওয়া সংশোধন, প্যাটার্ন অনুশীলনে ভুল হওয়া বাক্য, আর ভিডিও শুনে বলতে গিয়ে যেসব বাক্য ঠিকমতো হয়নি — সব এখানে। ভালো বাক্যটি শুনুন, তারপর ঠিক না হওয়া পর্যন্ত নিজে বলুন।',
+  'corrections.introWriting': 'কথোপকথনে পাওয়া সংশোধন আর প্যাটার্ন অনুশীলনে ভুল হওয়া বাক্য এখানে। ভালো বাক্যটি লুকানো আছে: কাটা বাক্যটি নিজে শুধরে লিখুন, বানানও।',
   'corrections.none':
     'এখনো কোনো সংশোধন নেই। কথোপকথনে, প্যাটার্ন অনুশীলনে বা ভিডিওর বাক্য শুনে বলার সময় সংশোধন পেলে তা এখানে দেখা যাবে।',
   'corrections.expressions': 'প্রকাশভঙ্গি',
@@ -259,10 +260,17 @@ const bn: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'এখনও ভিডিওর কোনো বাক্য নেই। ভিডিওর পরে বলার সময় যে বাক্য পুরোটা শোনা যায়নি, তা এখানে রাখা হয়।',
   'corrections.counts': 'অনুশীলন বাকি {remaining}টি · ঠিক বলেছেন {practiced}টি',
+  'corrections.countsWritten': 'অনুশীলন বাকি {remaining}টি · ঠিক লিখেছেন {practiced}টি',
   'corrections.showPracticed': 'যেগুলো ঠিক বলা হয়ে গেছে, সেগুলোও দেখান',
+  'corrections.showWritten': 'যেগুলো ঠিক লেখা হয়ে গেছে, সেগুলোও দেখান',
   'corrections.allDone': 'এখানকার সবগুলোই অন্তত একবার ঠিকভাবে বলেছেন।',
+  'corrections.allWritten': 'এখানকার সবগুলোই অন্তত একবার ঠিকভাবে লিখেছেন।',
   'corrections.sayIt': 'বলুন',
+  'corrections.showHint': 'ইঙ্গিত দেখুন',
+  'corrections.gap': 'এখানে শব্দ বাদ পড়েছে',
+  'corrections.writeIt': 'লিখুন',
   'corrections.saidRight': 'ঠিক বলেছেন ×{n}',
+  'corrections.writtenRight': 'ঠিক লিখেছেন ×{n}',
   'corrections.from': '“{title}” থেকে',
   'corrections.fromDeleted': '“{title}” থেকে (মুছে ফেলা হয়েছে)',
   'corrections.removeForGood': 'চিরতরে সরান',
@@ -273,6 +281,7 @@ const bn: Record<keyof typeof en, string> = {
   'corrections.missing': ' · বাদ পড়েছে:',
   'corrections.wrongOrder': ' · শব্দগুলো আছে, তবে ক্রমটা ঠিক নয়',
   'corrections.countIt': 'আমি ঠিকই বলেছি — গুনে নিন',
+  'corrections.countWritten': 'আমারটিও ঠিক — গুনে নিন',
 
   'history.intro':
     'আপনার কথোপকথনগুলো চলার সঙ্গে সঙ্গেই এই ডিভাইসে সংরক্ষিত হয়।',

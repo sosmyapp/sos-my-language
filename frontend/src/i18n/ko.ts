@@ -243,6 +243,7 @@ const ko: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     '대화에서 받은 교정, 패턴 연습에서 틀린 문장, 영상을 따라 말할 때 다 들리지 않은 문장이 여기에 모입니다. 더 나은 문장을 듣고, 맞게 나올 때까지 직접 말해 보세요.',
+  'corrections.introWriting': '대화에서 받은 교정과 패턴 연습에서 틀린 문장이 여기에 모입니다. 더 나은 문장은 가려져 있으니, 줄 그은 문장을 철자까지 맞게 직접 고쳐 써 보세요.',
   'corrections.none': '아직 교정이 없습니다. 대화나 패턴 연습을 하거나 영상의 문장을 따라 말하면 여기에 쌓입니다.',
   'corrections.expressions': '표현',
   'corrections.shadowing': '따라 말하기',
@@ -251,10 +252,17 @@ const ko: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     '아직 영상 문장이 없습니다. 영상의 문장을 따라 말할 때 다 들리지 않은 문장이 여기에 모입니다.',
   'corrections.counts': '연습할 것 {remaining}개 · 맞게 말한 것 {practiced}개',
+  'corrections.countsWritten': '연습할 것 {remaining}개 · 맞게 쓴 것 {practiced}개',
   'corrections.showPracticed': '이미 맞게 말한 것도 보기',
+  'corrections.showWritten': '이미 맞게 쓴 것도 보기',
   'corrections.allDone': '여기 있는 문장은 모두 한 번 이상 맞게 말했습니다.',
+  'corrections.allWritten': '여기 있는 문장은 모두 한 번 이상 맞게 썼습니다.',
   'corrections.sayIt': '말하기',
+  'corrections.showHint': '힌트 보기',
+  'corrections.gap': '단어 빠짐',
+  'corrections.writeIt': '고쳐 쓰기',
   'corrections.saidRight': '맞게 말함 ×{n}',
+  'corrections.writtenRight': '맞게 씀 ×{n}',
   'corrections.from': '출처: “{title}”',
   'corrections.fromDeleted': '출처: “{title}” (삭제됨)',
   'corrections.removeForGood': '완전히 빼기',
@@ -265,6 +273,7 @@ const ko: Record<keyof typeof en, string> = {
   'corrections.missing': ' · 빠진 단어:',
   'corrections.wrongOrder': ' · 단어는 다 있지만 순서가 다릅니다',
   'corrections.countIt': '맞게 말했어요 — 인정하기',
+  'corrections.countWritten': '내 문장도 맞아요 — 인정하기',
 
   'history.intro':
     '대화는 하는 대로 이 기기에 저장됩니다.',

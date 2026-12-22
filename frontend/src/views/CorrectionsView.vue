@@ -1,14 +1,20 @@
 <script setup lang="ts">
 import LookupText from '../components/LookupText.vue'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import ModeSwitch from '../components/ModeSwitch.vue'
 import MorseSignal from '../components/MorseSignal.vue'
+import WritingField from '../components/WritingField.vue'
 import { micProblem, useRecorder } from '../composables/useRecorder'
 import { useSpeech } from '../composables/useSpeech'
-import { source, useCorrectionsStore } from '../stores/corrections'
+import { source, useCorrectionsStore, withoutAnswer } from '../stores/corrections'
+import { useSettingsStore } from '../stores/settings'
 import { t, tc } from '../i18n'
+import type { SavedCorrection } from '../types'
 
-// Every correction from the saved conversations, pattern practice, and shadowing, to practise by saying the better sentence aloud.
+// Every correction from the saved conversations, pattern practice, and shadowing, to practise by saying the better sentence aloud or,
+// for the expressions, by writing it.
 const store = useCorrectionsStore()
+const settings = useSettingsStore()
 const speech = useSpeech()
 const recorder = useRecorder()
 
@@ -19,8 +25,53 @@ const speaking = ref<string | null>(null)
 const confirming = ref<string | null>(null)
 const showPracticed = ref(false)
 
+// In writing the better sentence is hidden, or it would only be copied: it is shown once it was
+// written right, or on request, and hidden again to write it from memory.
+const isWriting = computed(() => store.mode === 'writing')
+const writing = ref<string | null>(null) // The correction being written.
+const text = ref('')
+const revealed = reactive(new Set<string>())
+// Those whose explanation was asked for: it often names the answer, so it is a hint, not shown at once.
+const hinted = reactive(new Set<string>())
+const field = ref<InstanceType<typeof WritingField>[] | null>(null)
+const hidden = (c: SavedCorrection) =>
+  isWriting.value && !revealed.has(c.id) && (writing.value === c.id || !store.results[c.id]?.matched)
+
+async function startWriting(id: string) {
+  writing.value = id
+  text.value = ''
+  // Once the answer was seen, it is written from memory: without the hint too.
+  if (revealed.delete(id) || store.results[id]?.matched) hinted.delete(id)
+  delete store.results[id]
+  await nextTick()
+  field.value?.[0]?.focus()
+}
+
+async function checkWriting(id: string) {
+  if (busy.value) return
+  store.error = ''
+  await store.write(id, text.value)
+  if (store.results[id]?.matched) writing.value = null
+}
+
+function reveal(id: string) {
+  revealed.add(id)
+  writing.value = null
+}
+
+// What was tried in one mode says nothing about the other.
+watch(
+  () => settings.mode,
+  () => {
+    writing.value = null
+    revealed.clear()
+    hinted.clear()
+    store.results = {}
+  },
+)
+
 // A correction said right during this visit stays where it is, so its result can be read.
-const shown = computed(() => store.ofKind.filter((c) => showPracticed.value || c.practiced === 0 || store.results[c.id]))
+const shown = computed(() => store.ofKind.filter((c) => showPracticed.value || store.times(c) === 0 || store.results[c.id]))
 const practiced = computed(() => store.ofKind.length - store.remaining)
 // Better expressions from conversations and patterns, apart from sentences of videos not said right after them.
 const TABS = [
@@ -68,9 +119,13 @@ onBeforeUnmount(() => {
 
 <template>
   <main class="mx-auto max-w-3xl p-4 sm:p-6">
-    <h1 class="text-2xl font-semibold">{{ t('nav.corrections') }}</h1>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-2xl font-semibold">{{ t('nav.corrections') }}</h1>
+      <!-- The sentences of videos are only said. -->
+      <ModeSwitch :mode="store.mode" :disabled="busy || store.kind === 'shadowing'" />
+    </div>
     <p class="text-sm text-base-content/70">
-      {{ t('corrections.intro') }}
+      {{ t(isWriting ? 'corrections.introWriting' : 'corrections.intro') }}
     </p>
 
     <div v-if="store.loading" class="flex justify-center py-16">
@@ -106,15 +161,15 @@ onBeforeUnmount(() => {
       </p>
 
       <div v-else-if="store.items.length" class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span>{{ t('corrections.counts', { remaining: store.remaining, practiced }) }}</span>
+        <span>{{ t(isWriting ? 'corrections.countsWritten' : 'corrections.counts', { remaining: store.remaining, practiced }) }}</span>
         <label v-if="practiced" class="label cursor-pointer gap-2">
           <input v-model="showPracticed" type="checkbox" class="toggle toggle-sm" />
-          {{ t('corrections.showPracticed') }}
+          {{ t(isWriting ? 'corrections.showWritten' : 'corrections.showPracticed') }}
         </label>
       </div>
 
       <p v-if="store.ofKind.length && !shown.length" class="mt-4 text-base-content/70">
-        {{ t('corrections.allDone') }}
+        {{ t(isWriting ? 'corrections.allWritten' : 'corrections.allDone') }}
       </p>
 
       <ul class="mt-3 grid gap-3">
@@ -131,21 +186,42 @@ onBeforeUnmount(() => {
             <template v-else>
               <p v-if="c.prompt" class="text-sm text-base-content/70">{{ c.prompt }}</p>
               <p class="text-base-content/60 line-through">{{ c.original }}</p>
-              <p class="text-lg font-medium text-success"><LookupText :text="c.improved" /></p>
-              <p class="text-sm text-base-content/70">{{ c.explanation }}</p>
+              <p v-if="!hidden(c)" class="text-lg font-medium text-success"><LookupText :text="c.improved" /></p>
+              <p v-if="!hidden(c) || hinted.has(c.id)" class="text-sm text-base-content/70">{{ hidden(c) ? withoutAnswer(c.explanation, c.improved) : c.explanation }}</p>
             </template>
 
+            <WritingField
+              v-if="writing === c.id"
+              ref="field"
+              v-model="text"
+              :label="t('drill.writeIn', { language: settings.learningName })"
+              :readonly="store.checking === c.id"
+              @enter="checkWriting(c.id)"
+            />
+
             <div class="flex flex-wrap items-center gap-2">
-              <button class="btn btn-sm" @click="speech.speak(c.improved)">{{ t('common.hearIt') }}</button>
-              <button v-if="speaking === c.id" class="btn btn-error btn-sm" @click="stop">
+              <button v-if="!hidden(c)" class="btn btn-sm" @click="speech.speak(c.improved)">{{ t('common.hearIt') }}</button>
+              <template v-if="isWriting">
+                <button v-if="writing === c.id" class="btn btn-primary btn-sm" :disabled="busy || !text.trim()" @click="checkWriting(c.id)">
+                  {{ t('drill.check') }}
+                </button>
+                <button v-else class="btn btn-primary btn-sm" :disabled="busy" @click="startWriting(c.id)">{{ t('corrections.writeIt') }}</button>
+                <button v-if="hidden(c) && c.explanation && !hinted.has(c.id)" class="btn btn-ghost btn-sm" @click="hinted.add(c.id)">
+                  {{ t('corrections.showHint') }}
+                </button>
+                <button v-if="hidden(c)" class="btn btn-ghost btn-sm" :disabled="busy" @click="reveal(c.id)">{{ t('drill.showAnswer') }}</button>
+              </template>
+              <button v-else-if="speaking === c.id" class="btn btn-error btn-sm" @click="stop">
                 <span class="inline-block size-2 animate-pulse rounded-full bg-current"></span>
                 {{ t('common.stop') }}
               </button>
               <button v-else class="btn btn-primary btn-sm" :disabled="busy" @click="start(c.id)">{{ t('corrections.sayIt') }}</button>
               <span v-if="store.checking === c.id" class="flex items-center gap-2 text-sm text-base-content/60">
-                <MorseSignal animated /> {{ t('common.listening') }}
+                <MorseSignal animated /> {{ t(isWriting ? 'drill.checking' : 'common.listening') }}
               </span>
-              <span v-if="c.practiced" class="badge badge-success badge-soft">{{ t('corrections.saidRight', { n: c.practiced }) }}</span>
+              <span v-if="store.times(c)" class="badge badge-success badge-soft">
+                {{ t(isWriting ? 'corrections.writtenRight' : 'corrections.saidRight', { n: store.times(c) }) }}
+              </span>
               <RouterLink v-if="source(c)" class="link ml-auto text-xs text-base-content/60" :to="source(c)!">
                 {{ t('corrections.from', { title: tc(c.title) }) }}
               </RouterLink>
@@ -154,13 +230,29 @@ onBeforeUnmount(() => {
                 <button class="btn btn-error btn-xs" @click="remove(c.id)">{{ t('corrections.removeForGood') }}</button>
                 <button class="btn btn-ghost btn-xs" @click="confirming = null">{{ t('common.keep') }}</button>
               </template>
-              <button v-else class="btn btn-ghost btn-xs" :aria-label="t('corrections.removeOne', { sentence: c.improved })" @click="confirming = c.id">
+              <button v-else class="btn btn-ghost btn-xs" :aria-label="t('corrections.removeOne', { sentence: hidden(c) ? c.original : c.improved })" @click="confirming = c.id">
                 {{ t('corrections.remove') }}
               </button>
             </div>
 
             <div v-if="store.results[c.id] && store.checking !== c.id && speaking !== c.id" class="text-sm" aria-live="polite">
               <p v-if="store.results[c.id].matched" class="font-medium text-success">{{ t('corrections.thatsIt') }}</p>
+              <template v-else-if="isWriting">
+                <p>
+                  <span class="text-base-content/60">{{ t('drill.youWrote') }}</span>
+                  <template v-for="(piece, i) in store.results[c.id].marked" :key="i">
+                    {{ ' ' }}<span v-if="piece.right">{{ piece.text }}</span
+                    ><mark v-else-if="piece.text" class="bg-transparent font-semibold text-error underline decoration-wavy">{{ piece.text }}</mark
+                    ><span v-else class="badge badge-error badge-soft badge-sm">{{
+                      revealed.has(c.id) ? `+ ${piece.missing}` : t('corrections.gap')
+                    }}</span>
+                  </template>
+                </p>
+                <!-- There can be another right way to put it, which only the learner can tell from the answer. -->
+                <button v-if="revealed.has(c.id)" class="btn btn-ghost btn-xs mt-1" :disabled="busy" @click="store.countAnyway(c.id)">
+                  {{ t('corrections.countWritten') }}
+                </button>
+              </template>
               <template v-else>
                 <p>
                   <span class="text-base-content/60">{{ t('corrections.heard') }}</span> {{ store.results[c.id].heard }}

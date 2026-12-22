@@ -74,9 +74,9 @@ def test_a_sentence_said_differently_does_not_count_and_names_the_missing_words(
     held(client, tutor, BEACH)
     correction_id = client.get("/api/corrections").json()[0]["id"]
     result = attempt(client, correction_id, "I go to the beach.")
-    assert result == {"matched": False, "missing": ["went"], "practiced": 0}
+    assert result == {"matched": False, "missing": ["went"], "marked": [], "practiced": 0}
     # All the words, but not in that order.
-    assert attempt(client, correction_id, "To the beach I went.") == {"matched": False, "missing": [], "practiced": 0}
+    assert attempt(client, correction_id, "To the beach I went.") == {"matched": False, "missing": [], "marked": [], "practiced": 0}
     assert client.get("/api/corrections").json()[0]["practiced_at"] is None
 
 
@@ -99,3 +99,35 @@ def test_deleting_a_conversation_removes_its_corrections(client, tutor):
     conversation_id = held(client, tutor, BEACH)
     client.delete(f"/api/conversations/{conversation_id}")
     assert client.get("/api/corrections").json() == []
+
+def write(client, correction_id: str, text: str) -> dict:
+    response = client.post(f"/api/corrections/{correction_id}/attempts", json={"text": text, "mode": "writing"})
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def written_pieces(result: dict) -> list[tuple[str, bool]]:
+    return [(piece["text"], piece["right"]) for piece in result["marked"]]
+
+
+def test_writing_the_better_sentence_is_counted_apart_from_saying_it(client, tutor):
+    held(client, tutor, BEACH)
+    correction_id = client.get("/api/corrections").json()[0]["id"]
+    attempt(client, correction_id, "I went to the beach.")
+    for text in ("I went to the beach.", " I  went to the beach"):
+        assert write(client, correction_id, text)["matched"] is True
+    saved = client.get("/api/corrections").json()[0]
+    assert (saved["practiced"], saved["written"]) == (1, 2)
+
+
+def test_a_sentence_written_differently_does_not_count_and_marks_the_words(client, tutor):
+    held(client, tutor, BEACH)
+    correction_id = client.get("/api/corrections").json()[0]["id"]
+    result = write(client, correction_id, "i went to teh beach")
+    assert (result["matched"], result["practiced"]) == (False, 0)
+    assert written_pieces(result) == [("i", False), ("went", True), ("to", True), ("teh", False), ("beach", True)]
+    # A place where words are missing is an empty piece, which names them for when the answer is shown.
+    result = write(client, correction_id, "I went beach.")
+    assert written_pieces(result) == [("I", True), ("went", True), ("", False), ("beach.", True)]
+    assert [piece["missing"] for piece in result["marked"]] == ["", "", "to the", ""]
+    assert client.get("/api/corrections").json()[0]["written"] == 0

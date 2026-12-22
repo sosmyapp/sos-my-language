@@ -250,6 +250,7 @@ const tr: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Sohbetlerindeki düzeltmeler, kalıp çalışırken yanlış yaptığın cümleler ve bir videoda ardından doğru söyleyemediğin cümleler burada. Daha iyi cümleyi dinle, sonra doğru çıkana kadar kendin söyle.',
+  'corrections.introWriting': 'Sohbetlerindeki düzeltmeler ve kalıp çalışırken yanlış yaptığın cümleler burada. Daha iyi cümle gizli: üstü çizili olanı yazımıyla birlikte kendin düzelt.',
   'corrections.none':
     'Henüz düzeltme yok. Sohbet ederken, kalıp çalışırken ya da bir videonun cümlelerini ardından söylerken düzeltme aldıkça burada görünür.',
   'corrections.expressions': 'İfadeler',
@@ -259,10 +260,17 @@ const tr: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Henüz videolardan cümle yok. Bir videonun ardından söylediğinde tamamı duyulmayan cümle burada saklanır.',
   'corrections.counts': '{remaining} çalışılacak · {practiced} doğru söylendi',
+  'corrections.countsWritten': '{remaining} çalışılacak · {practiced} doğru yazıldı',
   'corrections.showPracticed': 'Doğru söylenmiş olanları da göster',
+  'corrections.showWritten': 'Doğru yazılmış olanları da göster',
   'corrections.allDone': 'Buradaki her şey en az bir kez doğru söylendi.',
+  'corrections.allWritten': 'Buradaki her şey en az bir kez doğru yazıldı.',
   'corrections.sayIt': 'Söyle',
+  'corrections.showHint': 'İpucu göster',
+  'corrections.gap': 'burada eksik var',
+  'corrections.writeIt': 'Yaz',
   'corrections.saidRight': 'Doğru söylendi ×{n}',
+  'corrections.writtenRight': 'Doğru yazıldı ×{n}',
   'corrections.from': 'Kaynak: “{title}”',
   'corrections.fromDeleted': 'Kaynak: “{title}” (silindi)',
   'corrections.removeForGood': 'Kalıcı olarak kaldır',
@@ -273,6 +281,7 @@ const tr: Record<keyof typeof en, string> = {
   'corrections.missing': ' · eksik:',
   'corrections.wrongOrder': ' · kelimeler tamam ama sıraları farklı',
   'corrections.countIt': 'Doğru söyledim — say',
+  'corrections.countWritten': 'Benimki de doğru — say',
 
   'history.intro':
     'Sohbetlerin, sen konuştukça bu cihaza kaydedilir.',

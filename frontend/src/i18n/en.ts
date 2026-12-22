@@ -246,6 +246,7 @@ export default {
 
   'corrections.intro':
     'The fixes from your conversations, the sentences you got wrong in pattern practice, and the sentences of a video you did not say right after it. Listen to the better sentence, then say it yourself until it comes out right.',
+  'corrections.introWriting': 'The fixes from your conversations and the sentences you got wrong in pattern practice. The better sentence is hidden: put the crossed-out one right yourself, spelling included.',
   'corrections.none':
     "No corrections yet. They appear here as you get them in a conversation, in pattern practice, or saying a video's sentences after it.",
   'corrections.expressions': 'Expressions',
@@ -255,10 +256,17 @@ export default {
   'corrections.noShadowing':
     'No sentences from videos yet. A sentence that was not all heard when you said it after a video is kept here.',
   'corrections.counts': '{remaining} to practise · {practiced} said right',
+  'corrections.countsWritten': '{remaining} to practise · {practiced} written right',
   'corrections.showPracticed': 'Show the ones already said right',
+  'corrections.showWritten': 'Show the ones already written right',
   'corrections.allDone': 'Everything here has been said right at least once.',
+  'corrections.allWritten': 'Everything here has been written right at least once.',
   'corrections.sayIt': 'Say it',
+  'corrections.showHint': 'Show a hint',
+  'corrections.gap': 'missing here',
+  'corrections.writeIt': 'Write it',
   'corrections.saidRight': 'Said right ×{n}',
+  'corrections.writtenRight': 'Written right ×{n}',
   'corrections.from': 'From “{title}”',
   'corrections.fromDeleted': 'From “{title}” (deleted)',
   'corrections.removeForGood': 'Remove for good',
@@ -269,6 +277,7 @@ export default {
   'corrections.missing': ' · missing:',
   'corrections.wrongOrder': ' · the words are there, but not in that order',
   'corrections.countIt': 'I said it right — count it',
+  'corrections.countWritten': 'Mine is right too — count it',
 
   'history.intro':
     'Your conversations, saved on this device as you have them.',

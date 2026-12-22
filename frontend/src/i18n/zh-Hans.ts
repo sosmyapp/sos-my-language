@@ -243,6 +243,7 @@ const zhHans: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     '这里收集了对话中得到的纠错、句型练习里说错的句子，以及跟读视频时没说对的句子。先听听更好的说法，再自己说，直到说对为止。',
+  'corrections.introWriting': '这里收集了对话中得到的纠错和句型练习里做错的句子。更好的说法先藏起来了：请自己把划掉的句子改对，拼写也算在内。',
   'corrections.none': '还没有纠错。在对话、句型练习或视频跟读中得到的纠错都会出现在这里。',
   'corrections.expressions': '表达',
   'corrections.shadowing': '跟读',
@@ -251,10 +252,17 @@ const zhHans: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     '还没有视频中的句子。跟读视频时没有全部听清的句子会收集在这里。',
   'corrections.counts': '待练习 {remaining} · 已说对 {practiced}',
+  'corrections.countsWritten': '待练习 {remaining} · 已写对 {practiced}',
   'corrections.showPracticed': '显示已经说对的',
+  'corrections.showWritten': '显示已经写对的',
   'corrections.allDone': '这里的句子都至少说对过一次了。',
+  'corrections.allWritten': '这里的句子都至少写对过一次了。',
   'corrections.sayIt': '说一遍',
+  'corrections.showHint': '看提示',
+  'corrections.gap': '这里少了词',
+  'corrections.writeIt': '写一遍',
   'corrections.saidRight': '已说对 ×{n}',
+  'corrections.writtenRight': '已写对 ×{n}',
   'corrections.from': '来自“{title}”',
   'corrections.fromDeleted': '来自“{title}”（已删除）',
   'corrections.removeForGood': '彻底移除',
@@ -265,6 +273,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'corrections.missing': ' · 缺少：',
   'corrections.wrongOrder': ' · 词都有了，但顺序不对',
   'corrections.countIt': '我说对了——记为已说对',
+  'corrections.countWritten': '我写的也对——记为已写对',
 
   'history.intro':
     '你的对话会边聊边保存在这台设备上。',

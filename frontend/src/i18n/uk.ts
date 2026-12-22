@@ -251,6 +251,7 @@ const uk: Record<keyof typeof en, string> = {
 
   'corrections.intro':
     'Тут зібрано виправлення з ваших розмов, речення, у яких ви помилилися під час практики шаблонів, і речення з відео, які вам не вдалося правильно повторити. Послухайте кращий варіант, а потім кажіть його самі, доки не вийде правильно.',
+  'corrections.introWriting': 'Тут зібрано виправлення з ваших розмов і речення, у яких ви помилилися під час практики шаблонів. Кращий варіант приховано: виправте закреслене речення самі, зокрема правопис.',
   'corrections.none':
     'Виправлень ще немає. Вони з’являтимуться тут, коли ви отримуватимете їх у розмові, під час практики шаблонів або повторюючи речення з відео.',
   'corrections.expressions': 'Вирази',
@@ -260,10 +261,17 @@ const uk: Record<keyof typeof en, string> = {
   'corrections.noShadowing':
     'Речень із відео поки немає. Тут зберігається речення з відео, яке під час повторення було почуто не повністю.',
   'corrections.counts': 'Практикувати: {remaining} · сказано правильно: {practiced}',
+  'corrections.countsWritten': 'Практикувати: {remaining} · написано правильно: {practiced}',
   'corrections.showPracticed': 'Показувати вже сказані правильно',
+  'corrections.showWritten': 'Показувати вже написані правильно',
   'corrections.allDone': 'Усе тут ви вже сказали правильно принаймні раз.',
+  'corrections.allWritten': 'Усе тут ви вже написали правильно принаймні раз.',
   'corrections.sayIt': 'Сказати',
+  'corrections.showHint': 'Показати підказку',
+  'corrections.gap': 'пропущено слово',
+  'corrections.writeIt': 'Написати',
   'corrections.saidRight': 'Правильно ×{n}',
+  'corrections.writtenRight': 'Написано правильно ×{n}',
   'corrections.from': 'Із «{title}»',
   'corrections.fromDeleted': 'Із «{title}» (видалено)',
   'corrections.removeForGood': 'Вилучити назавжди',
@@ -274,6 +282,7 @@ const uk: Record<keyof typeof en, string> = {
   'corrections.missing': ' · бракує:',
   'corrections.wrongOrder': ' · усі слова є, але в іншому порядку',
   'corrections.countIt': 'Сказано правильно — зарахувати',
+  'corrections.countWritten': 'Мій варіант теж правильний — зарахувати',
 
   'history.intro':
     'Ваші розмови. Вони зберігаються на цьому пристрої, поки ви спілкуєтеся.',

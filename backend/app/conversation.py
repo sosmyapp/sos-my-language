@@ -110,10 +110,19 @@ def alike(words: list[str], other: list[str]) -> bool:
     return "".join(words) == "".join(other)
 
 
+# The marks a sentence may end with, whose absence alone is no mistake in writing.
+END_MARKS = ".!?。"
+
+
+def as_written(text: str) -> str:
+    """A text as written, letter by letter, whatever way its spaces and letters were typed."""
+    return " ".join(unicodedata.normalize("NFC", text).replace("’", "'").split())
+
+
 def written_alike(text: str, answer: str) -> bool:
     """Whether a sentence is written as the answer is, letter by letter; only its last mark may be missing."""
-    text, answer = (" ".join(unicodedata.normalize("NFC", s).replace("’", "'").split()) for s in (text, answer))
-    return text in (answer, answer.rstrip(".!?。"))
+    text, answer = as_written(text), as_written(answer)
+    return text in (answer, answer.rstrip(END_MARKS))
 
 
 # How the tutor speaks in a conversation held at no level.

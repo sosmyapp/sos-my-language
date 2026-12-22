@@ -29,7 +29,7 @@ It brings together [SOS My English](https://github.com/sosmyapp/sos-my-english) 
 - **Study with YouTube videos**: paste a link and listen to the video one sentence at a time or straight through, with repeat, slower speeds, the text hidden or shown, and a translation into your language turned on or off. Save its text as Markdown or PDF, or print it. Say a sentence after the speaker to see which words came through, and search all your videos for a phrase to hear how it is used. Mark an expression in a sentence to turn it into a pattern of your own and practise it. Videos are tagged with a level from A1 to C2 and can be listed level by level, and a video can suggest others like it at a similar level.
 - **Read at your level**: have a text written in the language you practise, at your level (A1 to C2) or another, on a topic you type, pick from suggestions (from the exam's topics or from any area of life), or leave to chance. The kind of text changes from one to the next (a story, a news article, an email, a dialogue…), and each has the words worth learning at its level underlined. Hear a text read aloud sentence by sentence, see each sentence's translation under it, and save it as Markdown or PDF, or print it, with the translation and the meanings of its words. Texts are kept to read again.
 - **Your own topics**: add the situations you need (a job interview, renting a car, a call with a client) next to the built-in ones.
-- **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud until it comes out right.
+- **Practise your corrections**: every fix is collected on the Corrections page, where you say the better sentence aloud, or put the wrong one right in writing, until it comes out right.
 - **Tap a word, keep it**: tap a word in a correction or in your partner's lines to see what it means in that sentence, explained in your language. Save it, and it is kept on the Words page with its sentence; a word saved from a video or a text leads back to its place in it.
 - **History**: every conversation is saved as you have it, with its corrections, so you can read it and hear it again.
 - **In your language**: corrections are explained in Korean, Japanese, Chinese, Spanish, and more, while the conversation stays in the language you practise. The pages themselves (menus, buttons, the built-in topics, what each pattern is for) are shown in your language too. Outside English and Korean they were translated by AI and have not been checked by a native speaker.
@@ -467,7 +467,17 @@ recording is transcribed locally like any other line, and the words are compared
 sentence: punctuation and capitals are ignored, short forms equal their words ("I'm" and "I am",
 "geht's" and "geht es"), and the sentence may be part of something longer. A match is counted ("Said right ×2"); otherwise the page shows what was heard
 and which words were missing. Speech recognition mishears too, so a try can be counted by hand.
-No LLM is used for this. A correction can be removed from the list; one from a conversation
+No LLM is used for this.
+
+With **Writing** chosen, the better sentence of an expression is hidden, and you put the crossed-out one
+right yourself; "Show a hint" shows the explanation, which often names the answer. What you write is compared letter by letter, so spelling,
+capitals, and punctuation count (only the mark at the very end does not); the words that are not
+right are underlined, and a label stands where some are missing (with the answer shown, it names them). "Show the answer" shows the better
+sentence, after which a sentence that is right in another way can be counted by hand; writing it again
+hides it again. Right answers in writing are counted apart from those in speaking. The sentences
+of videos are only practised by speaking.
+
+A correction can be removed from the list; one from a conversation
 stays in that conversation. Deleting a conversation removes its corrections. In pattern
 practice, a new wrong try at the same sentence replaces the earlier one, and an answer that was
 only shown, not tried, is not kept. In shadowing, likewise, a new try at the same sentence that
