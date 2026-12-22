@@ -2,10 +2,12 @@
 feedback on it."""
 
 import json
+import re
 
 import pytest
 
 from app import writings
+from app.db import get_connection, init_db
 from app.languages import LANGUAGES, LEVELS
 from app.languages.base import WRITING_KINDS
 from app.languages.german import GERMAN
@@ -39,13 +41,17 @@ def model(monkeypatch):
 
     def complete(system, user, **params):
         complete.calls.append((system, user))
-        reply = complete.feedback if "The learner's text:" in user else complete.task
+        if "The learner's text:" in user:
+            reply = complete.feedback
+        else:
+            reply = complete.topics if system.startswith("You suggest") else complete.task
         if isinstance(reply, Exception):
             raise reply
         return json.dumps(reply)
 
     complete.calls = []
     complete.task, complete.feedback = TASK, FEEDBACK
+    complete.topics = {"topics": ["비 오는 날", " ", "첫 출근"]}
     monkeypatch.setattr(writings, "complete", complete)
     return complete
 
@@ -57,6 +63,14 @@ def reads_korean(client):
 
 def begin(client, level="B1", task=0, topic=""):
     return client.post("/api/writings", json={"level": level, "task": task, "topic": topic})
+
+
+# The kinds of free writing, by their place in the list.
+DIARY, STORY, OPINION, EXPLANATION, REVIEW, ANYTHING = range(6)
+
+
+def begin_free(client, task=DIARY, level="B1", topic=""):
+    return client.post("/api/writings", json={"level": level, "task": task, "free": True, "topic": topic})
 
 
 def hand_in(client, writing_id, text=TEXT):
@@ -287,3 +301,102 @@ def test_the_corrections_outlive_the_writing(client, model):
     client.delete(f"/api/writings/{writing['id']}")
     (kept,) = client.get("/api/corrections").json()
     assert kept["writing"] is None and kept["title"] == TASK["title"]
+
+
+# --- Free writing ------------------------------------------------------------------------------
+
+
+def test_the_same_kinds_of_free_writing_are_there_at_every_level(client, korean):
+    levels = client.get("/api/writing-tasks").json()["levels"]
+    for level in levels:
+        assert [task["kind"] for task in level["free"]] == [
+            "A diary entry", "A story", "An opinion", "An explanation", "A review", "Anything",
+        ]
+        assert all(task["part"] == "" and task["minutes"] == 0 for task in level["free"])
+        # Every kind but the last has a length to go by, that grows with the level.
+        assert [task["least"] > 0 for task in level["free"]] == [True] * 5 + [False]
+    lengths = [level["free"][0]["least"] for level in levels]
+    assert lengths == sorted(set(lengths))
+
+
+def test_an_idea_for_free_writing_has_no_points_and_no_time(client, model):
+    response = begin_free(client, STORY, topic="A lost umbrella")
+    assert response.status_code == 201, response.text
+    writing = response.json()
+    assert (writing["free"], writing["kind"], writing["part"], writing["minutes"]) == (True, "A story", "", 0)
+    assert writing["task"]["instructions"] and writing["task"]["points"] == writing["task"]["material"] == []
+    system, user = model.calls[0]
+    assert not re.search(r"\bexam\b", system) and "A lost umbrella" in user
+
+
+def test_a_task_of_the_exam_is_not_free_writing(client, model):
+    assert begin(client).json()["free"] is False
+
+
+def test_anything_can_be_written_without_a_task(client, model):
+    response = begin_free(client, ANYTHING)
+    assert response.status_code == 201, response.text
+    assert response.json()["task"]["instructions"] == [] and response.json()["title"] == ""
+    assert model.calls == []
+
+
+def test_what_was_written_without_a_task_is_named_after_its_first_line(client, model):
+    writing = begin_free(client, ANYTHING).json()
+    client.put(f"/api/writings/{writing['id']}", json={"text": "\n  " + "word " * 30 + "\nMore."})
+    (listed,) = client.get("/api/writings").json()
+    assert listed["title"].startswith("word word") and listed["title"].endswith("…") and len(listed["title"]) <= 61
+    hand_in(client, writing["id"], "Hi Sam,\nI not came.")
+    model_fix = client.get("/api/corrections").json()
+    assert all(fix["title"] == "Hi Sam," for fix in model_fix) and model_fix
+
+
+def test_the_feedback_on_free_writing_is_not_about_a_task(client, model):
+    done = hand_in(client, begin_free(client, DIARY).json()["id"]).json()
+    assert done["feedback"]["points"] == [] and done["feedback"]["corrections"]
+    system, user = model.calls[1]
+    assert not re.search(r"\bexam\b", system) and "their own text" in system
+    assert TASK["instructions"][0] in user
+
+
+def test_the_topics_suggested_suit_the_kind_and_are_others_than_before(client, model):
+    body = {"level": "A2", "task": REVIEW, "shown": ["A film about bees"]}
+    response = client.post("/api/writings/suggestions", json=body)
+    assert response.status_code == 200, response.text
+    assert response.json()["topics"] == ["비 오는 날", "첫 출근"]
+    system, user = model.calls[0]
+    assert "review" in system.lower() and "Korean" in system and "A film about bees" in user
+
+
+def test_topics_that_could_not_be_suggested_are_reported(client, model):
+    model.topics = LLMError("The model is busy.")
+    response = client.post("/api/writings/suggestions", json={"level": "A2", "task": DIARY})
+    assert response.status_code == 502 and "The model is busy." in response.json()["detail"]
+
+
+@pytest.mark.parametrize("task", [ANYTHING, 99])
+def test_topics_are_suggested_only_for_a_kind_that_has_one(client, model, task):
+    assert client.post("/api/writings/suggestions", json={"level": "A2", "task": task}).status_code == 404
+
+
+def test_texts_from_before_free_writing_are_tasks_of_the_exam(client, model):
+    writing = begin(client).json()
+    with get_connection() as conn:
+        # Made as it was: older versions of SQLite cannot drop a column of a table with comments.
+        columns = "id, target, level, part, kind, least, most, minutes, title, task, text, feedback, created_at"
+        conn.executescript(
+            f"""
+            CREATE TABLE older AS SELECT {columns} FROM writings;
+            DROP TABLE writings;
+            CREATE TABLE writings (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, level TEXT NOT NULL, part TEXT NOT NULL,
+                kind TEXT NOT NULL, least INTEGER NOT NULL, most INTEGER, minutes INTEGER NOT NULL,
+                title TEXT NOT NULL, task TEXT NOT NULL, text TEXT NOT NULL DEFAULT '', feedback TEXT,
+                created_at TEXT NOT NULL DEFAULT ''
+            );
+            INSERT INTO writings SELECT * FROM older;
+            DROP TABLE older;
+            """
+        )
+    init_db()
+    init_db()
+    assert client.get(f"/api/writings/{writing['id']}").json() == writing

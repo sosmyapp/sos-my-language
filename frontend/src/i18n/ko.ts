@@ -417,6 +417,14 @@ const ko: Record<keyof typeof en, string> = {
   'writings.words': '{n}단어',
   'writings.characters': '{n}자',
   'writings.minutes': '{n}분',
+  'writings.scope': '무엇을 쓸지',
+  'writings.scopeExam': '시험 과제',
+  'writings.scopeFree': '자유 쓰기',
+  'writings.introFree': '시험과 관계없이 쓰고 싶은 글을 {language}로 써 보세요. 피드백과 교정을 받을 수 있습니다. 쓴 글은 여기에 남습니다.',
+  'writings.getIdea': '글감 받기',
+  'writings.makingIdea': '글감을 찾는 중입니다… 1분쯤 걸릴 수 있습니다.',
+  'writings.start': '바로 쓰기',
+  'writings.anythingHint': '무엇이든 자유롭게 쓰세요. 실제로 보낼 이메일도 좋습니다.',
   'writing.all': '‹ 모든 과제',
   'writing.own': '내 언어로 보기',
   'writing.material': '먼저 읽을 글',
@@ -438,6 +446,7 @@ const ko: Record<keyof typeof en, string> = {
   'writing.correctionsHint': '교정 페이지에서 연습할 수 있습니다.',
   'writing.noCorrections': '고칠 곳이 없습니다.',
   'writing.example': '모범 답안',
+  'writing.rewritten': '더 자연스럽게 고쳐 쓴 내 글',
   'writing.byAI': 'AI가 쓴 피드백입니다. 연습용 참고이며 시험 점수가 아닙니다.',
 }
 

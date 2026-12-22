@@ -642,7 +642,8 @@ CREATE TABLE IF NOT EXISTS reading_word_meanings (
 
 -- A task to write a text for, like one of the exam of a CEFR level, made by the model, and what
 -- the learner wrote. `part`, `kind`, `least`, `most`, and `minutes` are those of the exam's task
--- (`WritingTask`); `task` is JSON: what the learner is asked to write. `feedback` is JSON, written
+-- (`WritingTask`). `free` is 1 for free writing, which is not like a task of an exam: it has no part
+-- and no time, and `title` is empty where there is no task at all. `task` is JSON: what the learner is asked to write. `feedback` is JSON, written
 -- when the text is handed in; until then the text is a draft.
 CREATE TABLE IF NOT EXISTS writings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -650,6 +651,7 @@ CREATE TABLE IF NOT EXISTS writings (
     level TEXT NOT NULL,
     part TEXT NOT NULL,
     kind TEXT NOT NULL,
+    free INTEGER NOT NULL DEFAULT 0,
     least INTEGER NOT NULL,
     most INTEGER,
     minutes INTEGER NOT NULL,
@@ -739,6 +741,12 @@ def _add_dictation_to_video_lines(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE video_lines ADD COLUMN written INTEGER NOT NULL DEFAULT 0")
 
 
+def _add_free_to_writings(conn: sqlite3.Connection) -> None:
+    """For a database from before free writing: the texts in it were for tasks like those of an exam."""
+    if "free" not in [column["name"] for column in conn.execute("PRAGMA table_info(writings)")]:
+        conn.execute("ALTER TABLE writings ADD COLUMN free INTEGER NOT NULL DEFAULT 0")
+
+
 def _add_mode_to_pattern_progress(conn: sqlite3.Connection) -> None:
     """For a database from before patterns were practised in writing: what is there was spoken.
     The mode is part of the table's key, which SQLite cannot change, so the table is made anew."""
@@ -784,6 +792,7 @@ def init_db() -> None:
         _add_mode_to_pattern_progress(conn)
         _add_written_to_corrections(conn)
         _add_dictation_to_video_lines(conn)
+        _add_free_to_writings(conn)
         _refresh_exam_tasks(conn)
         # Every language has the built-in topics, each with its own opening lines. Only the
         # missing ones are inserted: an insert that is ignored still uses up an id. A title the

@@ -428,6 +428,14 @@ const tr: Record<keyof typeof en, string> = {
   'writings.words': '{n} kelime',
   'writings.characters': '{n} karakter',
   'writings.minutes': '{n} dk',
+  'writings.scope': 'Ne yazılacağı',
+  'writings.scopeExam': 'Sınav görevleri',
+  'writings.scopeFree': 'Serbest yazma',
+  'writings.introFree': 'Sınavla ilgisi olmadan istediğini yaz (dil: {language}). Geri bildirim ve düzeltmeler alırsın. Her metin burada saklanır.',
+  'writings.getIdea': 'Fikir al',
+  'writings.makingIdea': 'Fikir aranıyor… bir dakika kadar sürebilir.',
+  'writings.start': 'Yazmaya başla',
+  'writings.anythingHint': 'İstediğini yaz, örneğin gerçekten göndermek istediğin bir e-posta.',
   'writing.all': '‹ Tüm görevler',
   'writing.own': 'Kendi dilimde',
   'writing.material': 'Önce bunu oku',
@@ -449,6 +457,7 @@ const tr: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'Bunları düzeltmeler sayfasında çalışabilirsin.',
   'writing.noCorrections': 'Düzeltilecek bir şey yok.',
   'writing.example': 'Örnek bir cevap',
+  'writing.rewritten': 'Metninin daha doğal hâli',
   'writing.byAI': 'Yapay zekâ tarafından yazıldı: alıştırma için bir rehberdir, sınav notu değildir.',
 }
 

@@ -429,6 +429,14 @@ const uk: Record<keyof typeof en, string> = {
   'writings.words': 'Слів: {n}',
   'writings.characters': 'Знаків: {n}',
   'writings.minutes': '{n} хв',
+  'writings.scope': 'Що писати',
+  'writings.scopeExam': 'Завдання іспиту',
+  'writings.scopeFree': 'Вільне письмо',
+  'writings.introFree': 'Пишіть про що хочете, без зв’язку з іспитом (мова: {language}). Ви отримаєте відгук і виправлення. Кожен текст зберігається тут.',
+  'writings.getIdea': 'Отримати ідею',
+  'writings.makingIdea': 'Шукаємо ідею… це може тривати до хвилини.',
+  'writings.start': 'Почати писати',
+  'writings.anythingHint': 'Пишіть що завгодно, наприклад лист, який ви справді хочете надіслати.',
   'writing.all': '‹ Усі завдання',
   'writing.own': 'Моєю мовою',
   'writing.material': 'Спочатку прочитайте',
@@ -450,6 +458,7 @@ const uk: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'Їх можна відпрацювати на сторінці виправлень.',
   'writing.noCorrections': 'Виправляти нічого.',
   'writing.example': 'Приклад відповіді',
+  'writing.rewritten': 'Ваш текст, але природніше',
   'writing.byAI': 'Написано ШІ: це орієнтир для практики, а не оцінка за іспит.',
 }
 

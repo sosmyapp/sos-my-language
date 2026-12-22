@@ -91,7 +91,7 @@ onBeforeUnmount(() => {
     <article v-else-if="writing" class="mt-2">
       <header>
         <h1 class="text-2xl font-semibold">
-          {{ writing.title }}
+          {{ writing.title || tc(writing.kind) }}
           <span class="badge badge-primary badge-soft badge-sm align-middle">{{ writing.level }}</span>
         </h1>
         <p class="text-sm text-base-content/70">
@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
         </p>
       </header>
 
-      <section class="card card-border mt-4 bg-base-100" :aria-label="t('writings.task')">
+      <section v-if="writing.task.instructions.length" class="card card-border mt-4 bg-base-100" :aria-label="t('writings.task')">
         <div class="card-body gap-3">
           <label v-if="writing.task.own" class="label cursor-pointer gap-2 self-end text-sm">
             <input v-model="inOwn" type="checkbox" class="toggle toggle-sm" />
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
             <span v-if="timed" class="font-medium tabular-nums" :class="left <= 0 ? 'text-error' : ''" role="timer">
               {{ left > 0 ? clock(left) : t('writing.timeUp') }}
             </span>
-            <label class="label cursor-pointer gap-2">
+            <label v-if="writing.minutes" class="label cursor-pointer gap-2">
               <input type="checkbox" class="toggle toggle-sm" :checked="timed" :disabled="checking" @change="toggleTimer" />
               {{ t('writing.timer') }} ({{ t('writings.minutes', { n: writing.minutes }) }})
             </label>
@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
         <div class="mt-2 flex flex-wrap items-center gap-3 text-sm">
           <span>
             <strong class="tabular-nums">{{ length(written) }}</strong>
-            <span class="text-base-content/60"> / {{ lengthAsked(writing.least, writing.most) }}</span>
+            <span v-if="writing.least" class="text-base-content/60"> / {{ lengthAsked(writing.least, writing.most) }}</span>
           </span>
           <template v-if="!writing.feedback">
             <span v-if="saved" class="text-base-content/60">{{ t('writing.saved') }}</span>

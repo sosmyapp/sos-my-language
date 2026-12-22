@@ -49,7 +49,7 @@ const notes = computed(() => [
     </template>
 
     <template v-if="feedback.example.length">
-      <h3 class="mt-6 text-lg font-semibold">{{ t('writing.example') }}</h3>
+      <h3 class="mt-6 text-lg font-semibold">{{ t(writing.free ? 'writing.rewritten' : 'writing.example') }}</h3>
       <div class="card card-border mt-2 bg-base-100">
         <div class="card-body gap-3 leading-relaxed">
           <p v-for="(paragraph, p) in feedback.example" :key="p">

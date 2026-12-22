@@ -417,6 +417,14 @@ const zhHans: Record<keyof typeof en, string> = {
   'writings.words': '{n} 词',
   'writings.characters': '{n} 字',
   'writings.minutes': '{n} 分钟',
+  'writings.scope': '写什么',
+  'writings.scopeExam': '考试任务',
+  'writings.scopeFree': '自由写作',
+  'writings.introFree': '与考试无关，用{language}写自己想写的内容，并获得反馈和修改。写过的文章都保存在这里。',
+  'writings.getIdea': '获取灵感',
+  'writings.makingIdea': '正在寻找灵感……可能需要一分钟左右。',
+  'writings.start': '开始写',
+  'writings.anythingHint': '想写什么都可以，比如一封真正要发的邮件。',
   'writing.all': '‹ 所有任务',
   'writing.own': '用我的语言显示',
   'writing.material': '请先阅读',
@@ -438,6 +446,7 @@ const zhHans: Record<keyof typeof en, string> = {
   'writing.correctionsHint': '可以在批改页面练习这些内容。',
   'writing.noCorrections': '没有需要改正的地方。',
   'writing.example': '参考范文',
+  'writing.rewritten': '更自然的写法：你的文章',
   'writing.byAI': '由 AI 撰写：供练习参考，不是考试分数。',
 }
 

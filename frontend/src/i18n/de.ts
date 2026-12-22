@@ -435,6 +435,14 @@ const de: Record<keyof typeof en, string> = {
   'writings.words': '{n} Wörter',
   'writings.characters': '{n} Zeichen',
   'writings.minutes': '{n} Min.',
+  'writings.scope': 'Was du schreibst',
+  'writings.scopeExam': 'Prüfungsaufgaben',
+  'writings.scopeFree': 'Freies Schreiben',
+  'writings.introFree': 'Schreib auf {language}, was du möchtest, ganz ohne Prüfung. Du bekommst Feedback und Korrekturen. Jeder Text bleibt hier.',
+  'writings.getIdea': 'Idee holen',
+  'writings.makingIdea': 'Eine Idee wird gesucht … das kann bis zu einer Minute dauern.',
+  'writings.start': 'Losschreiben',
+  'writings.anythingHint': 'Schreib, was du möchtest, zum Beispiel eine E-Mail, die du wirklich verschicken willst.',
   'writing.all': '‹ Alle Aufgaben',
   'writing.own': 'In meiner Sprache',
   'writing.material': 'Lies das zuerst',
@@ -456,6 +464,7 @@ const de: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'Du kannst sie auf der Seite Korrekturen üben.',
   'writing.noCorrections': 'Nichts zu korrigieren.',
   'writing.example': 'Eine Beispielantwort',
+  'writing.rewritten': 'Dein Text, natürlicher formuliert',
   'writing.byAI': 'Von einer KI geschrieben: eine Hilfe zum Üben, keine Prüfungsnote.',
 }
 

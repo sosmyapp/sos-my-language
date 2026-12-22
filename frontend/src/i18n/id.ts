@@ -428,6 +428,14 @@ const id: Record<keyof typeof en, string> = {
   'writings.words': '{n} kata',
   'writings.characters': '{n} karakter',
   'writings.minutes': '{n} menit',
+  'writings.scope': 'Apa yang ditulis',
+  'writings.scopeExam': 'Tugas ujian',
+  'writings.scopeFree': 'Menulis bebas',
+  'writings.introFree': 'Tulis apa saja dalam {language}, tanpa kaitan dengan ujian. Kamu mendapat umpan balik dan koreksi. Setiap teks disimpan di sini.',
+  'writings.getIdea': 'Ambil ide',
+  'writings.makingIdea': 'Mencari ide… bisa sampai satu menit.',
+  'writings.start': 'Mulai menulis',
+  'writings.anythingHint': 'Tulis apa saja, misalnya email yang benar-benar ingin kamu kirim.',
   'writing.all': '‹ Semua tugas',
   'writing.own': 'Dalam bahasaku',
   'writing.material': 'Baca ini dulu',
@@ -449,6 +457,7 @@ const id: Record<keyof typeof en, string> = {
   'writing.correctionsHint': 'Kamu bisa melatihnya di halaman Koreksi.',
   'writing.noCorrections': 'Tidak ada yang perlu dikoreksi.',
   'writing.example': 'Contoh jawaban',
+  'writing.rewritten': 'Teksmu, dengan bahasa yang lebih alami',
   'writing.byAI': 'Ditulis oleh AI: panduan untuk berlatih, bukan nilai ujian.',
 }
 
