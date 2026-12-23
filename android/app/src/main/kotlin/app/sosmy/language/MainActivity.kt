@@ -26,6 +26,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
+import java.io.IOException
 import java.util.concurrent.Executors
 
 /** Shows the pages, answers their requests, and does for them what a browser would. */
@@ -34,6 +35,7 @@ class MainActivity : ComponentActivity() {
     private val requests = Executors.newFixedThreadPool(8)
     private val voice by lazy { Voice(this) }
     private val ear by lazy { Ear(this) }
+    private val updater by lazy { Updater(applicationContext) }
     // The answers to requests to listen, until the learner has said whether the microphone may be used.
     private val asking = mutableListOf<(Boolean) -> Unit>()
 
@@ -138,10 +140,47 @@ class MainActivity : ComponentActivity() {
             if (message.has("silence")) voice.stop() else ear.forget()
             return answer(204)
         }
+        if (message.has("update")) {
+            return update(message.getString("update")) { status, body -> runOnUiThread { answer(status, body) } }
+        }
         val body = if (message.isNull("body")) null else message.getString("body")
         requests.execute {
             val answered = Backend.handle(message.getString("method"), message.getString("path"), body)
             runOnUiThread { answer(answered.status, String(answered.body)) }
+        }
+    }
+
+    /** Does a step of an update. Which file is downloaded is never the pages' to say. */
+    private fun update(step: String, answer: (Int, String) -> Unit) {
+        if (step == "cancel") {
+            updater.cancel()
+            return answer(204, "")
+        }
+        requests.execute {
+            try {
+                if (step == "check") {
+                    val found = updater.check()
+                    val body = JSONObject().put("current", updater.current)
+                    if (found != null) body.put("version", found.version).put("notes", found.notes)
+                    answer(200, body.toString())
+                } else {
+                    val file = updater.download { percent ->
+                        runOnUiThread { if (!isDestroyed) web.evaluateJavascript("window.sosProgress && window.sosProgress($percent)", null) }
+                    }
+                    runOnUiThread {
+                        try {
+                            if (!isDestroyed) startActivity(updater.installer(file))
+                            answer(204, "")
+                        } catch (e: ActivityNotFoundException) {
+                            Log.w(TAG, "No app to install with", e)
+                            answer(502, "")
+                        }
+                    }
+                }
+            } catch (e: IOException) {
+                Log.w(TAG, "The update failed", e)
+                answer(502, "")
+            }
         }
     }
 
@@ -184,7 +223,7 @@ class MainActivity : ComponentActivity() {
         private fun exists(file: String): Boolean = try {
             assets.open("pages/$file").close()
             true
-        } catch (_: java.io.IOException) {
+        } catch (_: IOException) {
             false
         }
 

@@ -2,12 +2,14 @@
 import { APP_VERSION, checkForUpdate, type Release } from '../version'
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
+import UpdateProgress from '../components/UpdateProgress.vue'
 import { useSpeech } from '../composables/useSpeech'
 import { isNative } from '../native'
 import { shareAddress, shareLink, tagged } from '../share'
 import { megabytes, useModelsStore } from '../stores/models'
 import { useOtherAppsStore } from '../stores/otherApps'
 import { LANGUAGES, LEVELS, useSettingsStore } from '../stores/settings'
+import { useUpdateStore } from '../stores/update'
 import type { Level, LLMSettings, Theme } from '../types'
 import { languageName, t, voiceLabel } from '../i18n'
 
@@ -193,6 +195,9 @@ onMounted(async () => {
   await store.loadLLM()
   if (store.llm) show(store.llm)
 })
+
+// The Android app's own update, which it also offers as it opens (UpdateDialog).
+const phone = useUpdateStore()
 
 // The version of the app, and a newer one when the learner looked for it. In the desktop app the
 // app itself is asked, and installs it (or opens its download page) when the learner says so.
@@ -487,7 +492,20 @@ async function checkUpdates() {
           <h2 class="card-title">{{ t('settings.version') }}</h2>
           <p class="text-sm text-base-content/70">{{ t('settings.currentVersion', { version: APP_VERSION }) }}</p>
         </div>
-        <button class="btn self-start" :disabled="checking" @click="checkUpdates">
+        <template v-if="isNative()">
+          <button class="btn self-start" :disabled="phone.status === 'checking' || phone.status === 'downloading'" @click="phone.check({ asked: true })">
+            {{ phone.status === 'checking' ? t('settings.checking') : t('settings.checkUpdates') }}
+          </button>
+          <div v-if="phone.offer && phone.status !== 'checking'" role="status" class="alert alert-info alert-soft flex-wrap">
+            <span class="grow">{{ t('settings.newVersion', { version: phone.offer.version }) }}</span>
+            <button v-if="phone.status === 'downloading'" class="btn btn-sm" @click="phone.later()">{{ t('common.cancel') }}</button>
+            <button v-else class="btn btn-info btn-sm" @click="phone.install()">{{ t('update.install') }}</button>
+          </div>
+          <div v-else-if="phone.status === 'latest'" role="status" class="alert alert-success alert-soft">{{ t('settings.upToDate') }}</div>
+          <div v-if="phone.status === 'uncheckable'" role="alert" class="alert alert-error alert-soft">{{ t('settings.checkFailed', { error: phone.error }) }}</div>
+          <UpdateProgress />
+        </template>
+        <button v-else class="btn self-start" :disabled="checking" @click="checkUpdates">
           {{ checking ? t('settings.checking') : t('settings.checkUpdates') }}
         </button>
         <div v-if="update" role="status" class="alert alert-info alert-soft flex-wrap">

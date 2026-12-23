@@ -113,8 +113,8 @@ The Android app runs on the phone alone, without a computer, and differs from th
   saved to a file or printed.
 - The AI model is one of Google Gemini, Anthropic Claude, OpenAI, or OpenRouter, as LiteLLM does
   not run on Android.
-- It does not look for new versions: install a newer `.apk` over it, and your data is kept. Its
-  data is removed with the app and is not part of Android's backups.
+- It installs new versions through Android's own screen (see [Updates](#updates)). Its data is
+  removed with the app and is not part of Android's backups.
 
 On Intel Macs there is no installer yet; [run it from source](#run-from-source).
 
@@ -137,8 +137,7 @@ The installed app asks GitHub for the latest release when it starts. When there 
 it offers to update: one click downloads it, replaces the app, and opens it again, with your
 settings kept. You can also choose **SOS My Language → Check for Updates…**, or **Check for
 updates** at the bottom of Settings, which also shows the version you have and says what it
-found in your language, with a button to update and restart. On Android it gives a link to
-download the new version.
+found in your language, with a button to update and restart.
 
 - The download is checked against the SHA-256 that GitHub reports for the release file, and only
   files from this repository's releases are accepted. The app is not signed by Apple, so that
@@ -146,6 +145,10 @@ download the new version.
 - After an update macOS may ask for microphone access again.
 - If the app cannot replace itself (for example, it was not moved to Applications), it opens the
   download page instead.
+- On Android, **Download and install** downloads the new version, checks it in the same way, and
+  opens Android's own screen to install it, which also refuses a file signed with another key. The
+  first time, Android asks you to allow SOS My Language to install apps. Versions up to 0.17.0 do
+  not do this: install a newer `.apk` over them once.
 - On Windows the app tells you about a new version and opens the download page; run the new
   installer over the old version. Your data is kept.
 - On Linux it does the same: install the new `.deb` over the old one, or replace the AppImage
