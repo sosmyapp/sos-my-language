@@ -35,7 +35,7 @@ The first launch downloads Python and the Python packages, and then the speech m
 
 ## Install (Android 8.0 or later, 64-bit ARM)
 1. Download \`SOS-My-Language-${tag#v}.apk\` below on the phone and open it. It is added to this page a few minutes after the macOS files.
-2. Android asks whether to allow installing from your browser or file manager; allow it, then install. A newer version is installed the same way; your data is kept.
+2. Android asks whether to allow installing from your browser or file manager; allow it, then install. The app offers newer versions by itself as it opens; your data is kept. v0.17.0 and earlier do not: install this file over them once.
 
 Intel Macs have no installer yet; the app can be run from source there (see the README).
 

@@ -15,7 +15,7 @@ The Android app never shows an update dialog, so updating it is laborious. In `s
 - **Android**: `Updates.kt` decides which release is an update and checks the download against the SHA-256 GitHub reports; `Updater.kt` looks for it, downloads it, checks its package and version, and opens Android's installer. The manifest gains `REQUEST_INSTALL_PACKAGES` and a `FileProvider` for the downloaded file alone. `MainActivity` answers the pages' `update` messages; the pages cannot say which file is downloaded.
 - **Pages**: `UpdateDialog` offers a new version as the app opens and closes with the phone's back button. In Settings, **Check for updates** installs from there too. The texts are in every language of the pages.
 - The desktop app and the browser keep `checkForUpdate` in `version.ts`; the new store is for the Android app only.
-- Both READMEs describe it. Versions up to 0.17.0 lack the updater, so the first version with it has to be installed by hand once.
+- Both READMEs and the release notes describe it. Versions up to 0.17.0 lack the updater, so the first version with it has to be installed by hand once.
 
 ## Verification
 
