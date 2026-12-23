@@ -17,6 +17,7 @@ declare global {
   interface Window {
     sosNative?: Port
     sosBack?: () => boolean
+    sosProgress?: (percent: number) => void
   }
 }
 
@@ -43,6 +44,12 @@ function send(message: object): Promise<Answer> {
 /** Makes a request of the pages to the app, as `fetch` makes one to the server. */
 export async function nativeFetch(path: string, init: RequestInit): Promise<Response> {
   const { status, body } = await send({ method: init.method ?? 'GET', path, body: init.body ?? null })
+  return new Response(status === 204 ? null : body, { status })
+}
+
+/** Has the app do a step of an update of itself: look for one, install it, or stop doing so. */
+export async function updateStep(step: 'check' | 'install' | 'cancel'): Promise<Response> {
+  const { status, body } = await send({ update: step })
   return new Response(status === 204 ? null : body, { status })
 }
 

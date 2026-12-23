@@ -5,11 +5,13 @@ import BrandMark from './components/BrandMark.vue'
 import LanguagePicker from './components/LanguagePicker.vue'
 import ModelDownloads from './components/ModelDownloads.vue'
 import NavMenu from './components/NavMenu.vue'
+import UpdateDialog from './components/UpdateDialog.vue'
 import WordPopover from './components/WordPopover.vue'
 import { t } from './i18n'
 import { isNative, openVoiceSettings } from './native'
 import { useModelsStore } from './stores/models'
 import { useSettingsStore } from './stores/settings'
+import { useUpdateStore } from './stores/update'
 
 const settings = useSettingsStore()
 const router = useRouter()
@@ -44,6 +46,7 @@ watch(
 
 // The learner's own language comes first: the question that follows is asked in it.
 onMounted(async () => {
+  void useUpdateStore().check()
   await settings.load()
   await settings.loadLanguages()
 })
@@ -96,5 +99,6 @@ onMounted(async () => {
     <div v-else-if="settings.error" role="alert" class="alert alert-error alert-soft mx-auto mt-4 max-w-3xl">
       {{ settings.error }}
     </div>
+    <UpdateDialog />
   </div>
 </template>
