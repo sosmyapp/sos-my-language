@@ -2,6 +2,7 @@
 import { APP_VERSION, checkForUpdate, type Release } from '../version'
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
+import BackupSettings from '../components/BackupSettings.vue'
 import UpdateProgress from '../components/UpdateProgress.vue'
 import { useSpeech } from '../composables/useSpeech'
 import { isNative } from '../native'
@@ -441,6 +442,8 @@ async function checkUpdates() {
         </div>
       </form>
     </section>
+
+    <BackupSettings />
 
     <section class="card mt-4 bg-base-100 shadow-sm">
       <div class="card-body gap-4">

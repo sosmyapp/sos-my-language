@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 os.environ["SOS_MY_LANGUAGE_PLAIN"] = "1"
 
 from . import (  # noqa: E402
+    backup,
     corrections,
     history,
     llm,
@@ -49,6 +50,7 @@ ROUTES = [
     route
     for router in (
         own,
+        backup.router,
         corrections.router,
         history.router,
         other_apps.router,

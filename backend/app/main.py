@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from .backup import router as backup_router
 from .corrections import router as corrections_router
 from . import llm, via_litellm
 from .db import init_db
@@ -40,6 +41,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="sos-my-language", lifespan=lifespan)
+app.include_router(backup_router)
 app.include_router(corrections_router)
 app.include_router(history_router)
 app.include_router(models_router)

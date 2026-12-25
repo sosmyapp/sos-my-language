@@ -114,7 +114,7 @@ The Android app runs on the phone alone, without a computer, and differs from th
 - The AI model is one of Google Gemini, Anthropic Claude, OpenAI, or OpenRouter, as LiteLLM does
   not run on Android.
 - It installs new versions through Android's own screen (see [Updates](#updates)). Its data is
-  removed with the app and is not part of Android's backups.
+  removed with the app (choose **Export backup** under Settings first) and is not part of Android's backups.
 
 On Intel Macs there is no installer yet; [run it from source](#run-from-source).
 
@@ -127,7 +127,8 @@ Linux, `~/.config/SOS My Language/`):
 - `venv/`, `uv-cache/`, `python/` — the Python packages and Python itself, set up on the first launch
 - `cache/` — what the Python packages keep for themselves
 
-To back up or move your conversations, copy `data/`. Nothing is written to shared caches such
+To back up what you keep or move it to another device, use **Export backup** under Settings (see
+[Moving to another device](#moving-to-another-device)). Nothing is written to shared caches such
 as `~/.cache`, except, on Linux, the small caches that the desktop's own libraries keep for every
 app (fonts, graphics). Deleting the app leaves this folder in
 place, so to uninstall completely, move the app to the Trash and then delete that folder.
@@ -153,6 +154,22 @@ found in your language, with a button to update and restart.
   installer over the old version. Your data is kept.
 - On Linux it does the same: install the new `.deb` over the old one, or replace the AppImage
   file with the new one. Your data is kept.
+
+### Moving to another device
+Under Settings → **Backup**, choose **Export backup**, copy the file to the other device, and
+choose **Import backup** there. It works between the desktop and Android apps, either way.
+
+- The file (`sos-my-language-backup.json`) holds what you keep in every language you practise: your
+  own topics, conversations with their corrections and reviews, videos with their subtitles,
+  readings, writings, words, patterns and your progress on them, and your settings. It is not encrypted.
+  The AI model and its API key are left out: enter them again on the other device. So are the
+  speech models and the choice of voice.
+- Importing adds to what is there and removes nothing, so the same file can be imported twice. A
+  sentence counts as practised as often as on the device where you practised it more. A conversation
+  or a draft that went on elsewhere goes on here; one that went on differently on both devices
+  stays as it is here. A draft gives way to the same text handed in on the other device.
+- What you removed on one device comes back when you import a file that still holds it.
+- The settings are replaced only if you check **Also replace the settings of this device**.
 
 ## First setup
 The first thing the app asks is **which language you want to practise**. Nothing is downloaded
