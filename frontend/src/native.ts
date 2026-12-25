@@ -92,3 +92,6 @@ export async function heard(): Promise<Transcript> {
 
 /** Stops listening, and drops what was heard. */
 export const stopListening = (): void => void send({ deaf: true })
+
+/** Has the phone ask where to save a text as a file, and save it there. */
+export const saveNative = (name: string, text: string, type: string): void => void send({ save: { name, text, type } })
