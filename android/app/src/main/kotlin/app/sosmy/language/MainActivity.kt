@@ -5,11 +5,14 @@ import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.util.Log
 import android.view.ViewGroup.LayoutParams
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -26,6 +29,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
+import java.io.File
 import java.io.IOException
 import java.util.concurrent.Executors
 
@@ -45,6 +49,34 @@ class MainActivity : ComponentActivity() {
         waiting.forEach { it(allowed) }
     }
 
+    // The file being saved, until the learner has said where; Android may close the app meanwhile.
+    private val toSave by lazy { File(cacheDir, "to-save") }
+
+    private val save = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val file = result.data?.data
+        if (result.resultCode == RESULT_OK && file != null && toSave.exists()) {
+            requests.execute {
+                try {
+                    contentResolver.openOutputStream(file, "wt")?.use { out -> toSave.inputStream().use { it.copyTo(out) } }
+                } catch (e: Exception) {
+                    // The folder's own app can fail in any way; the learner finds no file.
+                    Log.w(TAG, "The file could not be saved", e)
+                }
+                toSave.delete()
+            }
+        } else {
+            toSave.delete()
+        }
+    }
+
+    // What waits for the file the learner chooses.
+    private var choosing: ValueCallback<Array<Uri>>? = null
+
+    private val choose = registerForActivityResult(ActivityResultContracts.GetContent()) { file ->
+        choosing?.onReceiveValue(if (file == null) null else arrayOf(file))
+        choosing = null
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,6 +93,7 @@ class MainActivity : ComponentActivity() {
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false
         web.webViewClient = Client()
+        web.webChromeClient = Chrome()
 
         val frame = FrameLayout(this)
         frame.addView(web, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -132,6 +165,10 @@ class MainActivity : ComponentActivity() {
         if (message.has("heard")) {
             return ear.heard { status, text -> answer(status, JSONObject().put("text", text).toString()) }
         }
+        message.optJSONObject("save")?.let { file ->
+            saveFile(file)
+            return answer(204)
+        }
         if (message.has("voices")) {
             openVoices()
             return answer(204)
@@ -202,6 +239,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Asks where to save a file of the pages; it is written once the learner has said. */
+    private fun saveFile(file: JSONObject) {
+        toSave.writeText(file.getString("text"))
+        val ask = Intent(Intent.ACTION_CREATE_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType(file.getString("type"))
+            .putExtra(Intent.EXTRA_TITLE, file.getString("name"))
+        try {
+            save.launch(ask)
+        } catch (e: ActivityNotFoundException) {
+            toSave.delete()
+            Log.w(TAG, "No app to save files with", e)
+        }
+    }
+
     private fun goBack() {
         web.evaluateJavascript("!!(window.sosBack && window.sosBack())") { handled ->
             if (handled == "true") return@evaluateJavascript
@@ -241,6 +293,21 @@ class MainActivity : ComponentActivity() {
                 }
             }
             return true
+        }
+    }
+
+    private inner class Chrome : WebChromeClient() {
+        override fun onShowFileChooser(view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+            choosing?.onReceiveValue(null)
+            choosing = callback
+            return try {
+                // Any file: a phone may not know the type of a backup that came by mail.
+                choose.launch("*/*")
+                true
+            } catch (_: ActivityNotFoundException) {
+                choosing = null
+                false
+            }
         }
     }
 
