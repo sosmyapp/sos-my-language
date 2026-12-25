@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { t } from '../i18n'
 import { useVideosStore } from '../stores/videos'
 import { fileName } from '../markdown'
+import { saveFile } from '../saveFile'
 import { toMarkdown, transcript } from '../transcript'
 import type { Video } from '../types'
 
@@ -32,13 +33,7 @@ const sheet = computed(() =>
 )
 
 function saveMarkdown() {
-  const url = URL.createObjectURL(new Blob([toMarkdown(sheet.value)], { type: 'text/markdown;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = fileName(props.video.title, 'md')
-  link.click()
-  // The download reads the file after the click.
-  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  saveFile(fileName(props.video.title, 'md'), toMarkdown(sheet.value), 'text/markdown;charset=utf-8')
 }
 
 async function savePdf() {

@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { t } from '../i18n'
 import { fileName } from '../markdown'
+import { saveFile } from '../saveFile'
 import { readingMarkdown, readingSheet, type ReadingParts } from '../readingSheet'
 import { useReadingsStore } from '../stores/readings'
 import type { Reading } from '../types'
@@ -43,14 +44,7 @@ const sheet = computed(() =>
 )
 
 function saveMarkdown() {
-  const markdown = readingMarkdown(sheet.value, headings.value)
-  const url = URL.createObjectURL(new Blob([markdown], { type: 'text/markdown;charset=utf-8' }))
-  const link = document.createElement('a')
-  link.href = url
-  link.download = fileName(props.reading.title, 'md')
-  link.click()
-  // The download reads the file after the click.
-  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  saveFile(fileName(props.reading.title, 'md'), readingMarkdown(sheet.value, headings.value), 'text/markdown;charset=utf-8')
 }
 
 async function savePdf() {
