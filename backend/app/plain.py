@@ -170,13 +170,14 @@ def _fields(model: type["BaseModel"]) -> dict[str, tuple[Any, Constraints]]:
     return fields
 
 
-def _ordered(model: type["BaseModel"]) -> list[str]:
+@cache
+def _ordered(model: type["BaseModel"]) -> tuple[str, ...]:
     """The names of the fields in the order they are written, those of the base first."""
     names: dict[str, None] = {}
     for base in reversed(model.__mro__):
         if base is not BaseModel and issubclass(base, BaseModel):
             names.update(dict.fromkeys(name for name in get_type_hints(base) if name in _fields(model)))
-    return list(names)
+    return tuple(names)
 
 
 class BaseModel:
